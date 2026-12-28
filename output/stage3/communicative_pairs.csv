@@ -1,0 +1,11 @@
+pair_rtl,right_first,left_second,count,expected,pmi,npmi,median_dx_px,sample_folios,note
+G46A -> G05,G46A,G05,41,12.59,1.703,0.196,1.0,"8v:L10, 18v:L9, 19v:L5, 22r:L2, 22r:L6, 22r:L8, 24r:L6, 29v:L3",7-hook -> open crescent (separate communicative pair)
+G46A -> G03,G46A,G03,25,12.85,0.961,0.102,0.0,"18v:L8, 18v:L10, 19r:L13, 19v:L4, 19v:L4, 19v:L7, 20r:L4, 24r:L7",7-hook -> closed-loop 9 (separate communicative pair)
+G46B -> G03,G46B,G03,31,33.49,-0.112,-0.012,3.0,"4v:L9, 6r:L4, 9v:L7, 11r:L3, 14v:L7, 20r:L12, 21r:L3, 45r:L4",5/S-sign -> closed-loop 9 (separate communicative pair)
+G46B -> G05,G46B,G05,39,32.82,0.249,0.028,5.0,"3v:L13, 11r:L3, 16v:L12, 21v:L12, 39r:L4, 46r:L7, 67v:L2, 72r:L9",5/S-sign -> open crescent (separate communicative pair)
+G20A -> G20A,G20A,G20A,306,22.22,3.784,0.651,-1.0,"1v:L5, 1v:L8, 2r:L6, 2v:L10, 2v:L11, 3r:L6, 3r:L10, 3r:L12",doubled clean Z-foot motif (possible numeral/tally or stem)
+G20A -> G20B,G20A,G20B,136,22.71,2.582,0.37,-1.0,"1v:L3, 2r:L2, 2r:L6, 2r:L6, 2r:L7, 2r:L8, 2r:L9, 2r:L10",directional clean Z-foot -> branched R/K motif
+G10 -> G16,G10,G16,64,3.61,4.148,0.514,7.0,"1r:L1, 1r:L2, 1r:L5, 1v:L6, 2v:L8, 2v:L8, 2v:L12, 3v:L7",dotted-i -> w-hook prefix of recurring 3-sign formula
+G16 -> G03,G16,G03,131,13.92,3.234,0.46,1.0,"1r:L1, 1r:L2, 1r:L4, 1r:L5, 1v:L6, 2v:L7, 2v:L8, 2v:L12",w-hook -> closed-loop 9 suffix of recurring 3-sign formula
+G09 -> G16,G09,G16,54,4.54,3.571,0.43,8.0,"2v:L7, 3v:L3, 3v:L4, 4v:L12, 7r:L7, 9v:L3, 9v:L7, 10v:L2",vertical-stem -> w-hook collocation
+G33 -> G19,G33,G19,35,4.36,3.005,0.336,-1.0,"1v:L5, 1v:L10, 1v:L12, 1v:L14, 17v:L5, 46r:L7, 69v:L4, 89v:L5",loop-hook -> crescent collocation

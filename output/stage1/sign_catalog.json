@@ -1,0 +1,380 @@
+{
+  "G01": {
+    "short_name": "Closed Wedge (∇)",
+    "description": "Downward-pointing triangular wedge with flat top bar and right vertical leg (horned ∀ variants flagged on watchlist).",
+    "keywords": "wedge delta triangle nabla upside down A G01",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G02": {
+    "short_name": "Dotted Right Arc (·))",
+    "description": "Curved right-facing bracket with an inner left dot; also appears as a component in split-ligature sensitivity passes.",
+    "keywords": "dot arc crescent bracket right G02",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G03": {
+    "short_name": "Closed-Bowl 9",
+    "description": "Rounded upper bowl descending into a curved right stem; strongly precedes G01 (646x) and follows G16.",
+    "keywords": "nine 9 loop bowl closed round G03",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G04": {
+    "short_name": "Tall Right Arc",
+    "description": "Tall right-facing curved stroke sweeping down and inward at the base; elevated line-initial bias (1.77x).",
+    "keywords": "arc curve right parenthesis tall hook G04",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G05": {
+    "short_name": "Open Crescent ())",
+    "description": "Compact open right-curving crescent stroke; pairs communicatively after G46A and adjacent to G01.",
+    "keywords": "crescent parenthesis ) open curve arc G05",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G06": {
+    "short_name": "Closed Oval (o)",
+    "description": "Compact hollow circle/oval ring with even stroke weight; third most frequent confirmed sign.",
+    "keywords": "oval circle ring o zero loop round G06",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G07": {
+    "short_name": "Vertical Stem (|)",
+    "description": "Single upright vertical bar stroke; #1 most frequent confirmed sign (frequently doubles as ||).",
+    "keywords": "vertical stem bar line stick I | G07",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G08": {
+    "short_name": "Zigzag N",
+    "description": "Three-stroke angular zigzag with two verticals linked by a diagonal; frequently follows G20B.",
+    "keywords": "zigzag N angular diagonal three-stroke G08",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G09": {
+    "short_name": "Tall Slanted Stem",
+    "description": "Narrow tall upright/slightly angled stroke; strongest line-initial bias among high-frequency signs (3.06x).",
+    "keywords": "tall stem slant bar initial line-start G09",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G10": {
+    "short_name": "Straight Dotted-i",
+    "description": "Straight vertical stem topped by a distinct dot; strong line-initial (2.49x) and line-final (2.21x) bias, pairs with G16.",
+    "keywords": "dotted i straight stem dot vertical G10",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G11": {
+    "short_name": "Wide Right Crescent",
+    "description": "Taller open right-facing curve; strong line-initial bias (2.68x).",
+    "keywords": "crescent wide right curve arc initial G11",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G12": {
+    "short_name": "Ring / Dotted-Arc Mix",
+    "description": "Folio 1r rounded ring/loop cluster (currently mixes o and standalone ·) pending upcoming standalone ·) promotion).",
+    "keywords": "ring oval o dotted arc mix G12",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G13": {
+    "short_name": "Heavy Vertical Knot",
+    "description": "Compact multi-looped upright knot (Folio 1r exemplar partially obscured by ink blot); elevated line-final lift.",
+    "keywords": "knot blot heavy loop vertical G13",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G14": {
+    "short_name": "Pretzel Knot",
+    "description": "Wide continuous horizontal figure-eight/pretzel knot; cc=1 protected ligature recurring 708x across corpus.",
+    "keywords": "pretzel knot ligature figure-eight infinity wide G14",
+    "status": "folio1r",
+    "token_class": "ligature"
+  },
+  "G15": {
+    "short_name": "Angled Corner Hook (⌟)",
+    "description": "Sharp L/corner wedge pointing bottom-right (includes nested-triangle Folio 1r forms).",
+    "keywords": "corner hook L angle wedge triangle delta G15",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G16": {
+    "short_name": "Wide W-Loop",
+    "description": "Broad U/W-shaped double-curved bowl with flared upper tips; strongly follows G10/G09 and precedes G03.",
+    "keywords": "W loop bowl wide double-curve U G16",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G17": {
+    "short_name": "Closed Eye (( · ))",
+    "description": "Symmetric opposing arcs enclosing a centered pupil dot; unified across 447 folios (715+ confirmed; colon/mini variants tracked).",
+    "keywords": "eye pupil dot bracket arcs symmetric (.) (·) G17",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G18": {
+    "short_name": "Curled Spiral",
+    "description": "Tightly curled inward spiral/S-swirl; pairs strongly before G14 and after G20B.",
+    "keywords": "spiral swirl curl S loop G18",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G19": {
+    "short_name": "Left Crescent (()",
+    "description": "Left-facing open curve with thickened lower tip; frequently follows G08 and G33.",
+    "keywords": "left crescent parenthesis ( curve arc G19",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G20A": {
+    "short_name": "Clean Z-Foot (乙)",
+    "description": "Crisp 2-stroke Z/乙-shaped sign split from G20; forms runs strictly capped at 1–3x (304 pairs, 39 triples, 0 quads) after G56.",
+    "keywords": "Z foot z-char 乙 clean split numeral run G20A G20",
+    "status": "split",
+    "token_class": "glyph"
+  },
+  "G20B": {
+    "short_name": "Branched K-Hook (Я)",
+    "description": "Multi-branched K/Я-shaped hook sign split from G20; frequently follows G20A and precedes G08.",
+    "keywords": "K hook branched Я split G20B G20",
+    "status": "split",
+    "token_class": "glyph"
+  },
+  "G21": {
+    "short_name": "Double-Loop Ribbon",
+    "description": "Arching twin-loop ribbon meeting at a lower vertex; pairs strongly after G34.",
+    "keywords": "ribbon double loop arch twin G21",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G22": {
+    "short_name": "Crossed T-Hook",
+    "description": "Right vertical stem with a curved left-reaching crossbar hooking downward.",
+    "keywords": "T hook crossbar stem curved G22",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G23": {
+    "short_name": "Slanted Wedge-Loop",
+    "description": "Tilted triangular loop with open lower-left tail; elevated line-final lift (1.62x).",
+    "keywords": "slanted wedge loop tilted triangle G23",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G24": {
+    "short_name": "Angular M-Hook",
+    "description": "Angular double-bar zigzag flanked by a right vertical leg; pairs after G05.",
+    "keywords": "M hook angular zigzag double-bar G24",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G25": {
+    "short_name": "Sweeping Cross-Loop",
+    "description": "Wide continuous horizontal cross/infinity-loop ligature (cc=1 protected); elevated line-final lift (1.60x).",
+    "keywords": "cross loop infinity sweeping ligature wide G25",
+    "status": "folio1r",
+    "token_class": "ligature"
+  },
+  "G26": {
+    "short_name": "High Arch Hook (Γ)",
+    "description": "Tall curved left vertical rising into an overarching upper roof.",
+    "keywords": "arch roof gamma Γ hook tall G26",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G27": {
+    "short_name": "Narrow 9-Loop",
+    "description": "Slim small-bowled 9-like vertical hook; strong line-initial bias (2.13x).",
+    "keywords": "narrow nine 9 loop slim hook initial G27",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G28": {
+    "short_name": "Tight Spiral 9",
+    "description": "Heavy curled upper loop with short descending stem; strong line-final bias (2.68x).",
+    "keywords": "spiral nine 9 curl heavy final G28",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G29": {
+    "short_name": "Compact Filled Wedge",
+    "description": "Small dark wedge/loop form; strongest combined boundary bias (2.91x initial, 4.53x final).",
+    "keywords": "compact dark wedge boundary initial final G29",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G30": {
+    "short_name": "Wide Arch (∩)",
+    "description": "Broad curving top arch descending into a right leg with small left tick.",
+    "keywords": "wide arch bridge cap ∩ dome G30",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G31": {
+    "short_name": "Short Flagged Stem",
+    "description": "Compact right vertical stem carrying a small left triangular flag.",
+    "keywords": "flag stem triangle compact short G31",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G32": {
+    "short_name": "Wide Horizontal Wedge",
+    "description": "Broad flat-topped triangular/D-shaped horizontal bowl.",
+    "keywords": "wide horizontal wedge flat D bowl G32",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G33": {
+    "short_name": "Curled Wave Knot",
+    "description": "Wide undulating double-loop stroke curving across baseline; pairs strongly between G06 and G19.",
+    "keywords": "wave knot curl double loop undulating G33",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G34": {
+    "short_name": "Multi-Legged Top-Bar",
+    "description": "Tall top-barred ligature spanning 3–4 vertical legs (Priority-1 unified with detached right leg); line-final lift 1.78x.",
+    "keywords": "top bar multi-leg three-legged four-legged ligature table gate G34",
+    "status": "folio1r",
+    "token_class": "ligature"
+  },
+  "G35": {
+    "short_name": "Sweeping Double-Wave",
+    "description": "Extra-wide continuous double-wave flourish arching across baseline (cc=1 protected ligature); follows G04/G05.",
+    "keywords": "double wave sweeping flourish ligature wide squiggle G35",
+    "status": "folio1r",
+    "token_class": "ligature"
+  },
+  "G39": {
+    "short_name": "Crossed Arch Loop",
+    "description": "Horizontal loop/arch crossed by an upright/angled stem with right leg.",
+    "keywords": "crossed arch loop stem horizontal G39",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G40": {
+    "short_name": "Wide Twin-Hook",
+    "description": "Broad low-slung horizontal stroke with upward left and right hooks.",
+    "keywords": "twin hook wide boat cradle low G40",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G41": {
+    "short_name": "Diagonal Hairline Sweep",
+    "description": "Long sweeping left-margin diagonal hairline ending in a wedge hook (Folio 1r L04 ligature).",
+    "keywords": "diagonal hairline sweep flourish margin ligature G41",
+    "status": "folio1r",
+    "token_class": "ligature"
+  },
+  "G42": {
+    "short_name": "Stacked Double-Loop (8)",
+    "description": "Narrow tall figure-eight / stacked double loop; rare boundary-biased sign.",
+    "keywords": "eight 8 stacked double loop narrow G42",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G43": {
+    "short_name": "Double Diagonal Slash (\\\\)",
+    "description": "Twin parallel diagonal strokes; occurs almost exclusively at line-final position.",
+    "keywords": "double slash diagonal parallel final \\\\ G43",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G44": {
+    "short_name": "Tall S-Curve",
+    "description": "Slender upright S-shaped serpentine stroke.",
+    "keywords": "S curve tall serpentine slender G44",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G45": {
+    "short_name": "Open Y-Stem",
+    "description": "Small forked upper cup atop a short descending stem.",
+    "keywords": "Y stem fork cup open G45",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G46A": {
+    "short_name": "Tall 7-Hook (୨)",
+    "description": "Tall angled 7-hook / curved-top sign split from G46; pairs strongly with G05 (+1.70 PMI) and G03 (+0.96 PMI), line-final 1.72x.",
+    "keywords": "7 hook seven ୨ tall angled split communicative G46A G46",
+    "status": "split",
+    "token_class": "glyph"
+  },
+  "G46B": {
+    "short_name": "Compact S-Sign (5)",
+    "description": "Curled 5/S-shaped sign split from G46; high-frequency (732x) with neutral pairing before G03/G05.",
+    "keywords": "5 five S sign compact curved split G46B G46",
+    "status": "split",
+    "token_class": "glyph"
+  },
+  "G47": {
+    "short_name": "Crossed Crescent (¢)",
+    "description": "Left-facing curve bisected by an upright/crossbar stroke.",
+    "keywords": "crossed crescent cent ¢ curve bar G47",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G48": {
+    "short_name": "Small Cross (+)",
+    "description": "Compact upright cross/plus mark; elevated line-final bias (2.25x).",
+    "keywords": "cross plus + small final G48",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G49": {
+    "short_name": "Large Open Right Arc",
+    "description": "Sweeping right-facing curve with lower-left tick; strong line-initial bias (2.67x).",
+    "keywords": "large arc right open curve initial G49",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G50": {
+    "short_name": "Sloping Right Arch",
+    "description": "Long diagonal-to-vertical arching stroke curving rightward.",
+    "keywords": "sloping arch diagonal curve right G50",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G51": {
+    "short_name": "Forked Diagonal (Y)",
+    "description": "Slanted forked stroke with small upper-right dot/spur.",
+    "keywords": "forked diagonal Y spur dot G51",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G52": {
+    "short_name": "Hooked Flag-Bar",
+    "description": "Horizontal upper loop/bar perched on a right descending vertical stem.",
+    "keywords": "hooked flag bar stem loop G52",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G53": {
+    "short_name": "Crossed 7-Bar",
+    "description": "Wide horizontal top bar meeting a slanted stem with a mid-crossbar.",
+    "keywords": "crossed 7 seven bar stem G53",
+    "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G55": {
+    "short_name": "Overarching Canopy",
+    "description": "Wide scalloped overarching top-bar ligature spanning over an inner lower curve (Folio 1r L06).",
+    "keywords": "overarching canopy top-bar scalloped ligature G55",
+    "status": "folio1r",
+    "token_class": "ligature"
+  },
+  "G56": {
+    "short_name": "Curved Dotted-i Lead-In",
+    "description": "S-curved stem topped by a dot (promoted from 93r L4); 78% followed by 1–2 G20A signs (#1 corpus PMI +4.27), line-initial 2.06x.",
+    "keywords": "curved dotted i lead-in prefix numeral promoted G56",
+    "status": "promoted",
+    "token_class": "glyph"
+  }
+}

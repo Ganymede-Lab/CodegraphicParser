@@ -1,0 +1,128 @@
+# CodegraphicParser — Development & Paleographic Audit Notes
+
+Chronological engineering log, paleographic observations, bug fixes, human-in-the-loop sign audit decisions, and active roadmap for the **Rohonc Codex** (`MS K 114`, Library of the Hungarian Academy of Sciences) computer vision and statistical cryptanalysis pipeline.
+
+---
+
+## 1. Guiding Principles & Guardrails
+
+1. **Neutral Sign IDs Only:** Every canonical token carries a neutral label (`G01`–`G56`, `G20A`/`G20B`, `G46A`/`G46B`). Unicode lookalikes (`∇`, `乙`, `Я`, `୨`, `( · )`, `·)`) are strictly casual visual shorthand for human review — never phonetic or linguistic assumptions.
+2. **Human-in-the-Loop Promotion:** Unseen clusters (`needs_human`) are never auto-promoted into the confirmed corpus without visual inspection across multiple folios.
+3. **Clean Separation of Concerns:** Non-textual elements (`UNDER` underlines, `DOT_C` multi-dot rosettes, `ORNAM` colophon ornaments, `ILLUS` framed illustrations, `NOISE`) are routed to sidecar tables and act as hard adjacency barriers for bigram statistics.
+4. **Wide-Cut Guardrails (`src/wide_split_guard.py`):**
+   - **Rule 1 (Closed-Knot & Similarity Gate):** Protect `cc == 1` continuous strokes / closed knots (via `cv2.RETR_CCOMP` contour hierarchy) against automatic vertical projection cuts unless explicitly human-flagged; reject any automatic split where both child similarities fall below `sim >= 0.65` (`dist <= 0.35`).
+   - **Rule 2 (Interior Cut Margin Guard):** Every automatic horizontal split coordinate `cut_x` must sit inside `[0.25 * W, 0.75 * W]` so edge valleys never strand tiny tail fragments (e.g., Folio 1r `L03 R06`).
+
+---
+
+## 2. Stage 1 — Folio 1r Segmentation & Deterministic Edge-Case Audit
+
+### Scripts & Outputs
+- `src/inspect_pdf.py` → Verified 227-page PDF layout: p.1 cover, p.2 single Folio 1r (`451×543` physical reference scale, 11 text lines), p.3–225 double-page spreads (`223` spreads), p.226–227 single end pages.
+- `src/segment_page.py` → Reusable Folio 1r & multi-folio segmentation engine:
+  - Page boundary masking & local-background ink extraction (`ink_thresh=74`, `max_ink_gray=138`).
+  - Underline detachment requiring `bw >= 42`, `bw/bh >= 5.0`, `min(att_above, att_below) < 0.30`, `max < 0.55` (preventing false cuts through pretzel crossbars).
+  - Line detection & RTL (`R01, R02, …`) ordering.
+  - Component grouping: dot-cluster separation (`≥ 3` dots → `dot_cluster`), stacked/broken-hairline endpoint rejoining (`min_pixel_distance <= 2.6 px`), Step 3b enclosed-dot `( · )` eye merger, and Step 3c detached right vertical leg merger (`G34`).
+- `src/stage1_resolve.py` & `src/stage1_inspect_wide.py` → Deterministically audited 19 wide crops, ligatures, and quarantined elements on Folio 1r (`output/stage1/folio1r_audit_table.csv`, `wide_crops_audit_sheet.png`).
+- `src/build_workbench.py` → Generated standalone interactive Folio 1r character table & overlay (`output/page_001/rohonc_page1_table.html`).
+
+### Key Stage 1 Engineering Fixes
+- **Abandoned Hysteresis Binarization:** Testing 3-iteration geodesic dilation (`grow_thresh=58`) re-bridged adjacent glyphs and re-introduced bleed specks; reverted to crisp local-background thresholding + exact endpoint rejoining.
+- **Explicit Similarity vs. Distance Reporting:** Updated `wide_split_guard.py` and `stage1_inspect_wide.py` to print both `sim` (`0–1`, higher = closer) and `dist = 1 - sim` so audit metrics are unambiguous.
+- **Protected Ligatures on Folio 1r:** Confirmed `G14` (pretzel knot), `G25` (sweeping cross-loop), `G34` (3/4-legged top-bar), `G35` (sweeping double-wave), `G41` (left-margin diagonal sweep), and `G55` (overarching canopy) as `KEEP_LIGATURE`, while preserving constituent `base_family_guesses` for Stage 3 split-ligature sensitivity passes.
+
+---
+
+## 3. Stage 2 — 300-DPI Spread Splitter & 447-Folio Corpus
+
+### Spread Splitting (`src/stage2_split_spreads.py`)
+- Rendered all 223 double-page spreads (`PDF p.3–225`) at 300 DPI grayscale.
+- Computed vertical ink-density / spine profiles across the middle 35–65% band to locate the gutter valley (with midpoint fallback).
+- Exported 446 split folio crops + 3 single pages (`447` active text folios), `spreads_manifest.csv/.json`, and `spread_gutter_qa.png`.
+- **QA Result:** Median single-page aspect ratio `0.817 ± 0.032`. Only **3 spreads flagged** (`p.75`, `p.95`, `p.225` due to slight L/R aspect asymmetry), all visually verified dead-center in the gutter spine.
+
+### Multi-Folio Segmentation & Stable ID Matching (`src/stage2_segment_corpus.py`)
+- Normalized every folio to `target_h = 543` to match Folio 1r physical scale.
+- **Illustration Masking Fix:** Early `(5,5)` morphological dilation fused dense text lines on `1v`, `4v`, `5r`. Fixed by detecting framed drawings directly on the undilated ink mask (`bh >= 60, bw >= 60, area >= 700`), cleanly routing illustrations to `corpus_sidecar.csv`.
+- **Dual Visual Embedding:** 784-D stroke grid (`0.55` weight) + 288-D HOG (`0.35` weight) + log-aspect delta (`0.10` weight). Confidence thresholds: `high <= 0.16`, `medium <= 0.23`, else held out as `needs_human` (`UNMATCHED_CANDIDATE`).
+- **Topological Tie-Breaker:** Added `G03` (closed-bowl `9`) vs. `G05` (open crescent `)`) hole check to prevent confusion between visually close curves.
+- **Sidecar & Gap Adjacency Barriers (`dx <= 14 px`):** After catching an artificial `G23 → G05` bigram on `77r L3` bridged across a 9-dot rosette routed to sidecar (`+22 px` gap), added strict sidecar-span interception checks and `dx <= 14 px` caps in both `stage3_corpus_stats.py` and `stage2_suspicious_pairs.py`.
+
+---
+
+## 4. Human-in-the-Loop Paleographic Audits & Corpus Refinements
+
+### A. Unified Closed Eye `( · )` (`G17`) & Priority 1/2 Merges
+- **Finding:** Initial tight-gap high-PMI scan (`suspicious_pairs_pre_fix.png`) revealed that Step 4 dot attachment was splitting the `( · )` eye symbol into left `(·` + right `)` across four artificial PMI pairs, and detaching the rightmost leg of `G34`.
+- **Fix:**
+  - Implemented **Step 3b** in `segment_page.py`: both 3-component `( · )` and 2-component kissing-dot 5-zone pupil geometry (`left_wall >= 0.35`, `right_wall >= 0.35`, `pupil >= 0.25`, `top_gap <= 0.15`, `bot_gap <= 0.15`, plus `compact_eye` bounds `comb_w <= 21` to prevent false merges on Folio 1r `L04 R16+R17`). Merged **764** split eye halves into unified `G17` (`715+` confirmed).
+  - Implemented **Step 3c** (Priority 1): merges detached rightmost vertical leg back under tall top-barred `G34` signs.
+  - Added Priority 2 post-match merge for `G02 → G19` → `G17`.
+
+### B. Splitting Overloaded Exemplars (`G20` → `G20A`/`G20B`, `G46` → `G46A`/`G46B`)
+- **`G20` Split (`src/stage1_split_g20.py`):** Human audit of `G20 → G20` pairs spotted two distinct glyphs mixed inside `G20`:
+  - **`G20A` (`乙` / clean 2-stroke Z-foot):** `981` confirmed tokens; forms striking repeating runs **strictly capped at length 1–3** (`410` singles, `228` pairs, `39` triples, **`0` runs of 4+**; see `g20a_runs_gallery.png`). Confirmed as separate repeating tokens, not a single multi-Z ligature.
+  - **`G20B` (`Я` / branched K-hook):** `640` confirmed tokens; pairs strongly after `G20A` and before `G08`.
+- **`G46` Split (`src/stage1_split_g46.py`):** Human audit of `G46 → G03` (`g46_g03_all_zoom.png`) separated:
+  - **`G46A` (`୨` / tall 7-hook):** `296` confirmed tokens; strongly pairs before `G05` (`+1.70` PMI) and `G03` (`+0.96` PMI), line-final lift `1.72×`.
+  - **`G46B` (`5` / compact S-sign):** `732` confirmed tokens; chance-level pairing before `G03`/`G05`.
+  - Quarantined singular anomaly `72r L8` (plus `77r L3` and `13v L2`) into `output/stage2/isolated_watchlist.csv`.
+  - Logged `G46A → G05`, `G46A → G03`, `G46B → G03`, `G20A → G20A`, and `G20A → G20B` as confirmed **communicative pairs** (separate tokens, NOT merged) in `output/stage3/communicative_pairs.csv`.
+
+### C. Promoting `G56` (Curved Dotted-`i` Lead-In) (`src/stage1_promote_g56.py`)
+- **Finding:** Examining `g20a_runs_gallery.png` revealed a recurring curved dotted-`i` sign consistently preceding `G20A` runs (not present on Folio 1r).
+- **Promotion:** Seeded from 16 verified occurrences (`medoid: 93r L4`, verified 16/16 spotless in `g56_seed_verify.png`) and promoted into `exemplars.npz` (bringing verified inventory to **54 centroids**).
+- **Result:** `427` confirmed occurrences across 447 folios; **78% followed by `G20A`** (`0×: 94`, `1×: 152`, `2×: 178`, `3×: 3`), instantly becoming the **#1 PMI bigram in the entire corpus** (`G56 → G20A`: `333×`, PMI `+4.265`, NPMI `+0.744`) with a strong line-initial lift (`2.06×`).
+
+### D. Top-20 Unseen Candidate Review (`src/stage2_cluster_unseen.py`, `NEW_01`–`NEW_20`)
+Clustered `7,891` clean `UNMATCHED_CANDIDATE` tokens into 119 recurring families (`≥ 20` tokens each) and rendered Top 20 (`NEW_01`–`NEW_20`, covering `2,107` tokens / `26.7%` of the unseen pool) in `output/stage2/needs_human_candidates_sheet.png`.
+
+**Human Review Decisions Completed (`NEW_01`–`NEW_09`):**
+- **`NEW_01`–`NEW_06` — Approved for Promotion (`G57`–`G62`):** All 6 rows verified internally consistent across diverse folios:
+  - `NEW_01` (`182×`, reversed `F`) → `G57`
+  - `NEW_02` (`159×`, `B`/double-triangle — check overlap with `NEW_13` [`85×`] when reviewing `NEW_10`–`NEW_20`) → `G58`
+  - `NEW_03` (`145×`, flat right-angled wedge) → `G59`
+  - `NEW_04` (`133×`, wide twin-loop) → `G60`
+  - `NEW_05` (`124×`, `o`+wedge compound) → `G61`
+  - `NEW_06` (`110×`, `Y`/hook) → `G62`
+- **`NEW_07` (`110×`) — Segmentation Bug Caught (Miniature Eyes):** Miniature `( · )` eyes with arc heights `8–9 px` missed the Step 3b `H >= 10` floor, leaving their `(·` halves unmerged. **Queued Fix:** lower Step 3b height floor to `≥ 8 px` so miniature eyes auto-merge into `G17`.
+- **`NEW_08` (`104×`) — Major Discovery (`·)` Structural Marker & `·) X ·) Y` Cadence):**
+  - Native 300-DPI line-context inspection (`new08_300dpi_context.png`, `new08_clean_gallery.png`) showed Step 3b-1 was accidentally swallowing `∇` (`G01`) whenever standalone `·)` sat to its right (`2v L1`, `3r L12`, `5v L8`, `125r L3`, `5v L7`, `7r L10`, `16r L1`; outlier `69r L1` rejected).
+  - **Key Paleographic Finding:** Looking at surrounding RTL line context exposed repeating parallel phrases:
+    - **`·) → ∇ → ·) → ∇`** back-to-back on `2v L1`, `3r L12`, `125r L3`
+    - **`·) → | → ·) → ∇`** across three different lines/folios (`5v L7`, `5v L8`, `7r L10`)
+    - Plus **`·) → 9`** (`158v L3`, `158v L5`) and standalone `·)` on Folio 1r (`L05_R02`, currently mixed inside `G12`).
+  - **Decision:** Separate `∇` and `·)` via a concave-`(` left-arc guard in Step 3b-1; promote **`·)`** as its own standalone canonical sign; keep symmetric `( · )` (`G17`) merged and add an **eye-variant watchlist** tracking double-dot / colon iterations (`125r L3` `( : )`, `3r L12` `:)`).
+- **`NEW_09` (`100×`) — Mixed Bucket + Two Major Discoveries:**
+  - Native 300-DPI inspection (`new09_300dpi_zoom.png`) showed `NEW_09` mixed touching `∇ → )` (`G01 → G05`) pairs (`195r L4`, `5v L13`, `106r L6`) with a continuous `cc=1` loop-stem (`26r L10`, `47r L9`) and `62v L2`. **Decision:** Do NOT promote mixed `NEW_09`.
+  - **Brand-New Sign Discovered via `62v L2` (`match_62v_L2_300dpi.png`, `match_186r_L9_300dpi.png`):** User pushed back on dismissing faded `62v L2`; corpus-wide matching uncovered a crisp recurring **open-`4` / `ㄐ`-hook** sign (`186r L9`, `62v L2`, `17r L7`, `19v L6`, `14v L5`, `207v L5`, `23r L7`, `21r L5`, `145v L5`), preceded immediately by `G05` `)` in 7 of 9 crisp copies! **Queued for promotion.**
+  - **`∀` (Horned Upside-Down `A`) vs. `∇` (Flat Closed Delta) Test (`g01_nabla_vs_upsideA_300dpi.png`, `strict_upsideA_300dpi.png`):** Unbiased isolated-CC topological test across all `2,411` confirmed `G01` tokens found:
+    - Closed flat `∇` (`1,216` tokens): `Prev G03 = 32.4%`, line-final `3.0%`.
+    - Closed horned `∀` (`40` tokens — `195r L4`, `2v L5`, `3r L1`, `23r L12`, `217v L8`): identical predecessor distribution (`Prev G03 = 25.0%`, `p = 0.54`), but **6.7× higher line-final rate (`20.0%` vs `3.0%`, $p = 1.3\times 10^{-6}$)** — strong candidate for a line-final scribal flourish/allograph or rare final sign.
+    - Open `V`/`4`-hook (`40` tokens, no closed triangle): distinct profile (`Prev G05 = 17.5%`, `Next G05 = 0.0%`).
+    - **Decision:** Keep `∀` inside `G01` and log on the **variant watchlist** before deciding whether to split `G01B`.
+
+### E. Right-to-Left (RTL) Writing Direction Quantitative Check
+- Prompted by scribal ductus observation while handwriting signs (right-to-left top-bar overshoot on `195r L4`), verified short-line alignment across all 447 folios:
+  - Across **330 short lines** (2–5 tokens), mean horizontal center is **`x_norm = 0.620`**, with **56.1% (`185`) flush-right (`x_norm >= 0.58`)** vs. **27.9% (`92`) left** (mostly captions beside illustrations) — quantitatively confirming flush-right / ragged-left RTL layout alongside `G56 → G20A` and `·) → X` directional structure.
+
+### F. Interactive Sign Catalog & Search (`output/stage1/sign_catalog.json`, `rohonc_corpus_dashboard.html`)
+- Built a persistent 54-sign visual naming registry (`sign_catalog.json`) with neutral short names, stroke descriptions, and search keywords.
+- Updated `src/build_stage3_dashboard.py` to enrich each sign with real per-sign strict RTL predecessor/follower bigrams (`top_prev`, `top_next`) and diverse high-confidence sample folio locations (`samples`).
+- Added a **Header Quick Search**, dedicated **Sign Catalog & Search** tab (filter by class/status/frequency, sort by count/ID/boundary lift), **Tap-to-Inspect Detail Panel**, and cross-tab click-to-inspect across `rohonc_corpus_dashboard.html`.
+
+---
+
+## 5. Active Queue & Next Steps
+
+1. **Finish Human Review of `NEW_10`–`NEW_20`** on `output/stage2/needs_human_candidates_sheet.png` (check `NEW_13` vs. `NEW_02` merge, `NEW_10`/`NEW_14` dotted-circle motifs, `NEW_11`/`NEW_12` standalone signs, `NEW_16`/`NEW_19` crescent variants, `NEW_15`/`NEW_17`/`NEW_18`/`NEW_20`).
+2. **Apply Queued Segmentation Fixes in `src/segment_page.py`:**
+   - Lower Step 3b height floor to `≥ 8 px` (`NEW_07` miniature eyes → `G17`).
+   - Add concave-`(` left-arc check in Step 3b-1 so `∇`, `|`, `9` stay cleanly separated from `·)`.
+   - Verify Folio 1r regression stays spotless (`171` items, all 3 eyes intact, zero false merges).
+3. **Consolidated Idempotent Batch Promotion (`src/stage1_promote_batch.py`):**
+   - Promote `NEW_01`–`NEW_06` (`G57`–`G62`), standalone **`·)`** (splitting cleanly out of mixed `G12`), crisp **`186r L9` open-`4`**, plus all user-approved `NEW_10`–`NEW_20` signs into `exemplars.npz`, `promoted_crops/`, and `sign_catalog.json`.
+   - Note: `stage1_resolve.py` rebuilds `exemplars.npz` from Folio 1r alone (51 centroids); consolidate promotions cleanly so the entire exemplar build is single-command reproducible.
+4. **Add Variant Watchlist Export:** Track `( : )` / `:)` multi-dot eye iterations (`125r L3`, `3r L12`) and `G01` horned `∀` variants (`195r L4`, `2v L5`, etc.) in a dedicated watchlist table & visual strip.
+5. **Re-Run Full Stage 2 → Stage 3 → Dashboard Pipeline:** Measure confirmed coverage jump (expected ~76–82%+), Zipf slope relaxation as vocabulary expands beyond $V=54$, and exact `·) → X` (`·) → G01`, `·) → G07`, `·) → G03`) bigram PMI & `·) X ·) Y` cadence!

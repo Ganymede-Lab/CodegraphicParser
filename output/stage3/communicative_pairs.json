@@ -1,0 +1,122 @@
+[
+  {
+    "pair_rtl": "G46A -> G05",
+    "right_first": "G46A",
+    "left_second": "G05",
+    "count": 41,
+    "expected": 12.59,
+    "pmi": 1.703,
+    "npmi": 0.196,
+    "median_dx_px": 1.0,
+    "sample_folios": "8v:L10, 18v:L9, 19v:L5, 22r:L2, 22r:L6, 22r:L8, 24r:L6, 29v:L3",
+    "note": "7-hook -> open crescent (separate communicative pair)"
+  },
+  {
+    "pair_rtl": "G46A -> G03",
+    "right_first": "G46A",
+    "left_second": "G03",
+    "count": 25,
+    "expected": 12.85,
+    "pmi": 0.961,
+    "npmi": 0.102,
+    "median_dx_px": 0.0,
+    "sample_folios": "18v:L8, 18v:L10, 19r:L13, 19v:L4, 19v:L4, 19v:L7, 20r:L4, 24r:L7",
+    "note": "7-hook -> closed-loop 9 (separate communicative pair)"
+  },
+  {
+    "pair_rtl": "G46B -> G03",
+    "right_first": "G46B",
+    "left_second": "G03",
+    "count": 31,
+    "expected": 33.49,
+    "pmi": -0.112,
+    "npmi": -0.012,
+    "median_dx_px": 3.0,
+    "sample_folios": "4v:L9, 6r:L4, 9v:L7, 11r:L3, 14v:L7, 20r:L12, 21r:L3, 45r:L4",
+    "note": "5/S-sign -> closed-loop 9 (separate communicative pair)"
+  },
+  {
+    "pair_rtl": "G46B -> G05",
+    "right_first": "G46B",
+    "left_second": "G05",
+    "count": 39,
+    "expected": 32.82,
+    "pmi": 0.249,
+    "npmi": 0.028,
+    "median_dx_px": 5.0,
+    "sample_folios": "3v:L13, 11r:L3, 16v:L12, 21v:L12, 39r:L4, 46r:L7, 67v:L2, 72r:L9",
+    "note": "5/S-sign -> open crescent (separate communicative pair)"
+  },
+  {
+    "pair_rtl": "G20A -> G20A",
+    "right_first": "G20A",
+    "left_second": "G20A",
+    "count": 306,
+    "expected": 22.22,
+    "pmi": 3.784,
+    "npmi": 0.651,
+    "median_dx_px": -1.0,
+    "sample_folios": "1v:L5, 1v:L8, 2r:L6, 2v:L10, 2v:L11, 3r:L6, 3r:L10, 3r:L12",
+    "note": "doubled clean Z-foot motif (possible numeral/tally or stem)"
+  },
+  {
+    "pair_rtl": "G20A -> G20B",
+    "right_first": "G20A",
+    "left_second": "G20B",
+    "count": 136,
+    "expected": 22.71,
+    "pmi": 2.582,
+    "npmi": 0.37,
+    "median_dx_px": -1.0,
+    "sample_folios": "1v:L3, 2r:L2, 2r:L6, 2r:L6, 2r:L7, 2r:L8, 2r:L9, 2r:L10",
+    "note": "directional clean Z-foot -> branched R/K motif"
+  },
+  {
+    "pair_rtl": "G10 -> G16",
+    "right_first": "G10",
+    "left_second": "G16",
+    "count": 64,
+    "expected": 3.61,
+    "pmi": 4.148,
+    "npmi": 0.514,
+    "median_dx_px": 7.0,
+    "sample_folios": "1r:L1, 1r:L2, 1r:L5, 1v:L6, 2v:L8, 2v:L8, 2v:L12, 3v:L7",
+    "note": "dotted-i -> w-hook prefix of recurring 3-sign formula"
+  },
+  {
+    "pair_rtl": "G16 -> G03",
+    "right_first": "G16",
+    "left_second": "G03",
+    "count": 131,
+    "expected": 13.92,
+    "pmi": 3.234,
+    "npmi": 0.46,
+    "median_dx_px": 1.0,
+    "sample_folios": "1r:L1, 1r:L2, 1r:L4, 1r:L5, 1v:L6, 2v:L7, 2v:L8, 2v:L12",
+    "note": "w-hook -> closed-loop 9 suffix of recurring 3-sign formula"
+  },
+  {
+    "pair_rtl": "G09 -> G16",
+    "right_first": "G09",
+    "left_second": "G16",
+    "count": 54,
+    "expected": 4.54,
+    "pmi": 3.571,
+    "npmi": 0.43,
+    "median_dx_px": 8.0,
+    "sample_folios": "2v:L7, 3v:L3, 3v:L4, 4v:L12, 7r:L7, 9v:L3, 9v:L7, 10v:L2",
+    "note": "vertical-stem -> w-hook collocation"
+  },
+  {
+    "pair_rtl": "G33 -> G19",
+    "right_first": "G33",
+    "left_second": "G19",
+    "count": 35,
+    "expected": 4.36,
+    "pmi": 3.005,
+    "npmi": 0.336,
+    "median_dx_px": -1.0,
+    "sample_folios": "1v:L5, 1v:L10, 1v:L12, 1v:L14, 17v:L5, 46r:L7, 69v:L4, 89v:L5",
+    "note": "loop-hook -> crescent collocation"
+  }
+]

@@ -1,0 +1,21 @@
+raw_id,line,col_rtl,w,h,orig_shape_group,resolution_mode,target_token_class,target_canonical_id,base_family_guesses,review_confidence,rationale
+P001_L03_R05,3,5,4,5,DOT,QUARANTINE,noise,NOISE,,medium,Tiny 4x5 isolated ink fleck adjacent to L03_R06.
+P001_L03_R06,3,6,60,22,G38,KEEP_LIGATURE,ligature,G35,G19+G02,high,"Edge valley at x=51 (0.85W) rejected by [0.25W,0.75W] margin guard; cc=1 continuous sweeping double-wave ligature (G35)."
+P001_L03_R09,3,9,47,21,G35,KEEP_LIGATURE,ligature,G35,G19+G02,high,Protected cc=1 continuous stroke (zero interior valleys); canonical sweeping double-wave ligature (G35).
+P001_L04_R18,4,18,44,31,G41,KEEP_LIGATURE,ligature,G41,G01,medium,Single continuous sweeping left-margin hairline terminating in wedge hook (zero interior valleys).
+P001_L05_R03,5,3,42,22,G36,KEEP_LIGATURE,ligature,G35,G19+G02,high,Protected cc=1 continuous sweeping double-wave ligature (G35); no baseline whitespace gap.
+P001_L05_R13,5,13,47,17,G37,KEEP_LIGATURE,ligature,G35,G19+G02,high,Continuous sweeping double-wave ligature (G35) arching over already-isolated L05_R14; single stroke spans interior valley.
+P001_L06_R03,6,3,40,24,G55,KEEP_LIGATURE,ligature,G55,G11+G46,medium,Continuous overarching top-bar ligature spanning over already-isolated L06_R02 (single stroke spans x=12).
+P001_L06_R08,6,8,35,19,G14,KEEP_LIGATURE,ligature,G14,G18+G08,high,Protected cc=1 closed pretzel knot (zero valleys); recurs 4x on Folio 1r (G14).
+P001_L06_R12,6,12,22,30,G13,QUARANTINE,glyph,G13,G13,needs_human,Glyph heavily obscured by manuscript ink blot; quarantined as needs_human.
+P001_L06_R13,6,13,33,22,G15,KEEP_LIGATURE,glyph,G15,G15,high,Protected cc=1 closed nested-triangle glyph (zero valleys); matches L10_R07.
+P001_L07_R03,7,3,68,7,UNDERLINE,QUARANTINE,rule,UNDER,,high,Horizontal underline spanning beneath L07 R01-R05; routed to sidecar.
+P001_L07_R10,7,10,16,18,DOT_CLUSTER,QUARANTINE,ornament,DOT_C,,high,5-dot punctuation/divider cluster; routed to sidecar.
+P001_L07_R19,7,19,32,23,G14,KEEP_LIGATURE,ligature,G14,G18+G08,high,Protected cc=1 closed pretzel knot (zero valleys); recurs 4x on Folio 1r (G14).
+P001_L08_R03,8,3,35,26,G34,KEEP_LIGATURE,ligature,G34,G02+G09+G07,high,Priority 1 detached right vertical leg merged back under top bar (35x26); unifies with L09_R03 & L11_R03 (G34).
+P001_L08_R08,8,8,35,23,G14,KEEP_LIGATURE,ligature,G14,G18+G08,high,Protected cc=1 closed pretzel knot (cut@15 blocked without human flag); recurs 4x on Folio 1r (G14).
+P001_L09_R03,9,3,36,26,G54,KEEP_LIGATURE,ligature,G34,G02+G09+G07,high,Protected cc=1 continuous 3-legged barred knot (cut@19 blocked without human flag); unifies with L08_R03 & L11_R03 (G34).
+P001_L11_R02,11,2,48,14,ORNAMENT,QUARANTINE,ornament,ORNAM,,high,Colophon horizontal bar with 5 dots below; routed to sidecar.
+P001_L11_R11,11,11,5,5,DOT,QUARANTINE,diacritic,DIAC,,needs_human,Small 5x5 dot/bleed speck directly above L11_R12; requires human verification.
+P001_L11_R12,11,12,35,19,G25,KEEP_LIGATURE,ligature,G25,G01+G06,medium,Protected cc=1 continuous wide horizontal loop (zero interior valleys); paired with L11_R13.
+P001_L11_R13,11,13,38,18,G25,KEEP_LIGATURE,ligature,G25,G16+G06,high,Protected cc=1 closed infinity-loop knot (cut@24 blocked without human flag).

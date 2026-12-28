@@ -1,0 +1,202 @@
+[
+  {
+    "candidate_id": "NEW_01",
+    "count": 182,
+    "pct_of_unseen_pool": 2.31,
+    "median_size": "15x13",
+    "closest_existing": "G22",
+    "median_dist_to_existing": 0.266,
+    "medoid_raw_id": "P176_R_L05_R08",
+    "sample_folios": "175r:L5, 147v:L5, 147r:L2, 154r:L7, 160v:L5, 4v:L13"
+  },
+  {
+    "candidate_id": "NEW_02",
+    "count": 159,
+    "pct_of_unseen_pool": 2.01,
+    "median_size": "18x15",
+    "closest_existing": "G20B",
+    "median_dist_to_existing": 0.254,
+    "medoid_raw_id": "P169_R_L04_R03",
+    "sample_folios": "168r:L4, 157v:L6, 17r:L10, 162r:L4, 95r:L4, 11v:L1"
+  },
+  {
+    "candidate_id": "NEW_03",
+    "count": 145,
+    "pct_of_unseen_pool": 1.84,
+    "median_size": "20x13",
+    "closest_existing": "G01",
+    "median_dist_to_existing": 0.263,
+    "medoid_raw_id": "P196_R_L05_R06",
+    "sample_folios": "195r:L5, 22r:L1, 171r:L6, 162r:L3, 11r:L10, 89v:L10"
+  },
+  {
+    "candidate_id": "NEW_04",
+    "count": 133,
+    "pct_of_unseen_pool": 1.69,
+    "median_size": "30x13",
+    "closest_existing": "G14",
+    "median_dist_to_existing": 0.255,
+    "medoid_raw_id": "P106_L_L05_R09",
+    "sample_folios": "104v:L5, 216v:L3, 113r:L8, 95r:L5, 97v:L6, 82r:L5"
+  },
+  {
+    "candidate_id": "NEW_05",
+    "count": 124,
+    "pct_of_unseen_pool": 1.57,
+    "median_size": "27x13",
+    "closest_existing": "G35",
+    "median_dist_to_existing": 0.268,
+    "medoid_raw_id": "P089_L_L08_R16",
+    "sample_folios": "87v:L8, 114r:L10, 220v:L5, 8r:L9, 118v:L7, 90v:L5"
+  },
+  {
+    "candidate_id": "NEW_06",
+    "count": 110,
+    "pct_of_unseen_pool": 1.39,
+    "median_size": "19x15",
+    "closest_existing": "G20A",
+    "median_dist_to_existing": 0.258,
+    "medoid_raw_id": "P107_L_L11_R09",
+    "sample_folios": "105v:L11, 95r:L7, 178r:L1, 195r:L1, 117r:L4, 22r:L4"
+  },
+  {
+    "candidate_id": "NEW_07",
+    "count": 110,
+    "pct_of_unseen_pool": 1.39,
+    "median_size": "11x10",
+    "closest_existing": "G06",
+    "median_dist_to_existing": 0.248,
+    "medoid_raw_id": "P105_L_L02_R05",
+    "sample_folios": "103v:L2, 89r:L14, 195r:L4, 39v:L9, 119r:L4, 208r:L2"
+  },
+  {
+    "candidate_id": "NEW_08",
+    "count": 104,
+    "pct_of_unseen_pool": 1.32,
+    "median_size": "27x15",
+    "closest_existing": "G14",
+    "median_dist_to_existing": 0.252,
+    "medoid_raw_id": "P004_L_L01_R17",
+    "sample_folios": "2v:L1, 125r:L3, 3r:L12, 5v:L8, 69r:L1, 16r:L1"
+  },
+  {
+    "candidate_id": "NEW_09",
+    "count": 100,
+    "pct_of_unseen_pool": 1.27,
+    "median_size": "21x13",
+    "closest_existing": "G39",
+    "median_dist_to_existing": 0.259,
+    "medoid_raw_id": "P196_R_L04_R07",
+    "sample_folios": "195r:L4, 5v:L13, 26r:L10, 62v:L2, 47r:L9, 106r:L6"
+  },
+  {
+    "candidate_id": "NEW_10",
+    "count": 98,
+    "pct_of_unseen_pool": 1.24,
+    "median_size": "17x16",
+    "closest_existing": "G21",
+    "median_dist_to_existing": 0.25,
+    "medoid_raw_id": "P138_L_L03_R12",
+    "sample_folios": "136v:L3, 110r:L2, 151v:L3, 144r:L9, 13r:L6, 140r:L3"
+  },
+  {
+    "candidate_id": "NEW_11",
+    "count": 97,
+    "pct_of_unseen_pool": 1.23,
+    "median_size": "22x23",
+    "closest_existing": "G06",
+    "median_dist_to_existing": 0.268,
+    "medoid_raw_id": "P077_L_L07_R08",
+    "sample_folios": "75v:L7, 162r:L5, 148v:L3, 159r:L3, 20v:L3, 139r:L5"
+  },
+  {
+    "candidate_id": "NEW_12",
+    "count": 91,
+    "pct_of_unseen_pool": 1.15,
+    "median_size": "22x22",
+    "closest_existing": "G20B",
+    "median_dist_to_existing": 0.25,
+    "medoid_raw_id": "P100_R_L04_R19",
+    "sample_folios": "99r:L4, 27v:L5, 148v:L4, 206r:L7, 22r:L7, 11v:L8"
+  },
+  {
+    "candidate_id": "NEW_13",
+    "count": 85,
+    "pct_of_unseen_pool": 1.08,
+    "median_size": "19x14",
+    "closest_existing": "G15",
+    "median_dist_to_existing": 0.25,
+    "medoid_raw_id": "P170_L_L03_R11",
+    "sample_folios": "168v:L3, 104r:L2, 65v:L10, 219v:L9, 75v:L3, 16v:L6"
+  },
+  {
+    "candidate_id": "NEW_14",
+    "count": 84,
+    "pct_of_unseen_pool": 1.06,
+    "median_size": "28x14",
+    "closest_existing": "G35",
+    "median_dist_to_existing": 0.253,
+    "medoid_raw_id": "P091_L_L11_R02",
+    "sample_folios": "89v:L11, 91r:L3, 100r:L2, 126r:L4, 141r:L10, 164v:L1"
+  },
+  {
+    "candidate_id": "NEW_15",
+    "count": 83,
+    "pct_of_unseen_pool": 1.05,
+    "median_size": "22x13",
+    "closest_existing": "G14",
+    "median_dist_to_existing": 0.264,
+    "medoid_raw_id": "P024_R_L10_R06",
+    "sample_folios": "23r:L10, 35v:L5, 19v:L1, 105r:L10, 113r:L3, 42v:L5"
+  },
+  {
+    "candidate_id": "NEW_16",
+    "count": 81,
+    "pct_of_unseen_pool": 1.03,
+    "median_size": "12x12",
+    "closest_existing": "G11",
+    "median_dist_to_existing": 0.274,
+    "medoid_raw_id": "P149_R_L04_R16",
+    "sample_folios": "148r:L4, 4r:L4, 76v:L7, 62r:L10, 94r:L1, 44r:L10"
+  },
+  {
+    "candidate_id": "NEW_17",
+    "count": 81,
+    "pct_of_unseen_pool": 1.03,
+    "median_size": "21x13",
+    "closest_existing": "G17",
+    "median_dist_to_existing": 0.285,
+    "medoid_raw_id": "P041_R_L07_R08",
+    "sample_folios": "40r:L7, 169v:L8, 159v:L8, 27v:L3, 102r:L8, 75r:L5"
+  },
+  {
+    "candidate_id": "NEW_18",
+    "count": 81,
+    "pct_of_unseen_pool": 1.03,
+    "median_size": "13x16",
+    "closest_existing": "G06",
+    "median_dist_to_existing": 0.251,
+    "medoid_raw_id": "P166_L_L09_R12",
+    "sample_folios": "164v:L9, 171r:L2, 146v:L9, 7v:L13, 132v:L3, 62r:L6"
+  },
+  {
+    "candidate_id": "NEW_19",
+    "count": 80,
+    "pct_of_unseen_pool": 1.01,
+    "median_size": "10x11",
+    "closest_existing": "G03",
+    "median_dist_to_existing": 0.245,
+    "medoid_raw_id": "P161_L_L04_R06",
+    "sample_folios": "159v:L4, 209v:L6, 171v:L4, 73r:L4, 21r:L10, 12r:L8"
+  },
+  {
+    "candidate_id": "NEW_20",
+    "count": 79,
+    "pct_of_unseen_pool": 1.0,
+    "median_size": "18x14",
+    "closest_existing": "G22",
+    "median_dist_to_existing": 0.274,
+    "medoid_raw_id": "P100_L_L09_R16",
+    "sample_folios": "98v:L9, 173r:L3, 119r:L8, 70v:L2, 12v:L5, 213r:L3"
+  }
+]

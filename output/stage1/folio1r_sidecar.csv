@@ -1,0 +1,6 @@
+raw_id,canonical_id,token_class,parent_crop_id,split_index,resolution_mode,base_family_guesses,review_confidence,pdf_page,spread_idx,side,folio_guess,line_idx,rtl_idx,ltr_idx,x,y,w,h,x_norm,y_norm,area,ink_ratio,crop_path
+P001_L03_R05,NOISE,noise,,0,QUARANTINE,,medium,2,0,R,1r,3,5,10,324,147,4,5,0.7228,0.2753,16,0.8,/home/antigravity/rohonc-codex/output/page_001/crops/P001_L03_R05.png
+P001_L07_R03,UNDER,rule,,0,QUARANTINE,,high,2,0,R,1r,7,3,17,334,264,68,7,0.816,0.4926,225,0.473,/home/antigravity/rohonc-codex/output/page_001/crops/P001_L07_R03.png
+P001_L07_R10,DOT_C,ornament,,0,QUARANTINE,,high,2,0,R,1r,7,10,10,225,251,16,18,0.5166,0.4788,52,0.181,/home/antigravity/rohonc-codex/output/page_001/crops/P001_L07_R10.png
+P001_L11_R02,ORNAM,ornament,,0,QUARANTINE,,high,2,0,R,1r,11,2,13,349,404,48,14,0.8271,0.7569,305,0.454,/home/antigravity/rohonc-codex/output/page_001/crops/P001_L11_R02.png
+P001_L11_R11,DIAC,diacritic,,0,QUARANTINE,,needs_human,2,0,R,1r,11,11,4,194,391,5,5,0.4357,0.7247,18,0.72,/home/antigravity/rohonc-codex/output/page_001/crops/P001_L11_R11.png
