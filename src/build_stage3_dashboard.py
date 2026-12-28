@@ -204,6 +204,10 @@ def build_dashboard() -> None:
     for r in main["positional"]["top_final_lift"][:5]:
         print(f"  {r['canonical_id']}: {r['final_lift']:.2f}x ({r['final_count']}/{r['total']})")
 
+    # Keep standalone GitHub Pages bundle under docs/ synced
+    from src.build_gh_pages import build_gh_pages
+    build_gh_pages()
+
 
 if __name__ == "__main__":
     build_dashboard()
