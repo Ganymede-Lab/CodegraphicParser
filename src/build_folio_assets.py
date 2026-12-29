@@ -149,10 +149,79 @@ def build_folio_assets() -> None:
     mpath = out_root / "manifest.json"
     mpath.write_text(json.dumps(manifest_out, separators=(",", ":")), encoding="utf-8")
 
+    # Build compact per-sign occurrence indexes under docs/folios/signs/{cid}.json
+    # Schema: {"cid": "G17", "cols": ["fol","ln","rtl","x","y","w","h","c","d","prev","next","pos"], "rows": [[...], ...]}
+    signs_dir = out_root / "signs"
+    signs_dir.mkdir(parents=True, exist_ok=True)
+    folio_order = {e["folio"]: i for i, e in enumerate(manifest_entries)}
+
+    # Group tokens by line so we can attach exact RTL prev/next neighbor & line-initial/final flags
+    by_line_all = defaultdict(list)
+    for t in tokens:
+        by_line_all[(t["folio_guess"], int(t["line_idx"]))].append(t)
+
+    occ_by_cid = defaultdict(list)
+    for (fol, ln), row in by_line_all.items():
+        row.sort(key=lambda r: int(r["rtl_idx"]))
+        max_rtl = int(row[-1]["rtl_idx"]) if row else 0
+        f_ord = folio_order.get(fol, 9999)
+        for idx_r, t in enumerate(row):
+            if t.get("token_class") not in ("glyph", "ligature") or t.get("review_confidence") == "needs_human":
+                continue
+            cid = t["canonical_id"]
+            prev_t = row[idx_r - 1] if idx_r > 0 else None
+            next_t = row[idx_r + 1] if idx_r + 1 < len(row) else None
+            prev_cid = ""
+            if prev_t and int(t["rtl_idx"]) == int(prev_t["rtl_idx"]) + 1 and (int(prev_t["x"]) - (int(t["x"]) + int(t["w"]))) <= 14:
+                prev_cid = prev_t["canonical_id"] if prev_t.get("review_confidence") != "needs_human" else "?"
+            next_cid = ""
+            if next_t and int(next_t["rtl_idx"]) == int(t["rtl_idx"]) + 1 and (int(t["x"]) - (int(next_t["x"]) + int(next_t["w"]))) <= 14:
+                next_cid = next_t["canonical_id"] if next_t.get("review_confidence") != "needs_human" else "?"
+            rtl_i = int(t["rtl_idx"])
+            is_init = rtl_i == 1
+            is_fin = rtl_i == max_rtl
+            pos_flag = "B" if (is_init and is_fin) else ("I" if is_init else ("F" if is_fin else ""))
+            conf_c = "h" if t.get("review_confidence") == "high" else "m"
+            dist_v = round(float(t.get("match_dist", 0.0)), 3) if t.get("match_dist") is not None else 0.0
+            occ_by_cid[cid].append((
+                f_ord,
+                ln,
+                rtl_i,
+                [
+                    fol,
+                    ln,
+                    rtl_i,
+                    int(t["x"]),
+                    int(t["y"]),
+                    int(t["w"]),
+                    int(t["h"]),
+                    conf_c,
+                    dist_v,
+                    prev_cid,
+                    next_cid,
+                    pos_flag,
+                ],
+            ))
+
+    total_sign_bytes = 0
+    for cid in sorted(set(sign_catalog.keys()) | set(occ_by_cid.keys())):
+        rows_sorted = [r[3] for r in sorted(occ_by_cid.get(cid, []), key=lambda x: (x[0], x[1], x[2]))]
+        s_payload = {
+            "cid": cid,
+            "count": len(rows_sorted),
+            "cols": ["fol", "ln", "rtl", "x", "y", "w", "h", "c", "d", "prev", "next", "pos"],
+            "rows": rows_sorted,
+        }
+        spath = signs_dir / f"{cid}.json"
+        sstr = json.dumps(s_payload, separators=(",", ":"))
+        spath.write_text(sstr, encoding="utf-8")
+        total_sign_bytes += len(sstr.encode("utf-8"))
+
     print(
         f"Built {len(manifest_entries)} folio assets in {time.time() - t0:.1f}s | "
         f"WebP imgs: {total_img_bytes / (1024 * 1024):.2f} MB | "
         f"Folio JSONs: {total_json_bytes / (1024 * 1024):.2f} MB | "
+        f"Sign indexes ({len(sign_catalog)}): {total_sign_bytes / (1024 * 1024):.2f} MB | "
         f"manifest.json: {mpath.stat().st_size / 1024:.1f} KB"
     )
 

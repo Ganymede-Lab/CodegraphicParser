@@ -16,6 +16,10 @@ output/stage2/corpus_tokens.json
 output/diag/
 output/inspect/
 
+# Local Gemini notebook draft (kept updated locally, never uploaded to GitHub)
+notebook_paper_draft.md
+*.notebook.md
+
 # OS / editor noise
 .DS_Store
 Thumbs.db

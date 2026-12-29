@@ -834,14 +834,308 @@
       renderPass();
     }
 
-    function renderSignInspector() {
+    // Lazy caches for per-sign occurrence JSONs and folio WebP images
+    const SIGN_OCC_CACHE = new Map();
+    const FOLIO_IMG_CACHE = new Map();
+    let lastInspectorCid = null;
+    let occState = {
+      expanded: false,
+      view: "table",       // "table" | "grid"
+      filter: "all",       // "all" | "h" | "m" | "I" | "F"
+      sort: "folio",       // "folio" | "closest" | "outliers"
+      query: "",
+      limit: 24,
+      rows: null,
+      loading: false,
+      error: null,
+    };
+
+    function getFolioImage(fol) {
+      if (!FOLIO_IMG_CACHE.has(fol)) {
+        const p = new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = () => reject(new Error(`Missing folio image ${fol}`));
+          im.src = `./folios/img/${encodeURIComponent(fol)}.webp`;
+        });
+        FOLIO_IMG_CACHE.set(fol, p);
+      }
+      return FOLIO_IMG_CACHE.get(fol);
+    }
+
+    async function loadSignOccurrences(cid) {
+      if (SIGN_OCC_CACHE.has(cid)) return SIGN_OCC_CACHE.get(cid);
+      const resp = await fetch(`./folios/signs/${encodeURIComponent(cid)}.json`);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      SIGN_OCC_CACHE.set(cid, data.rows || []);
+      return data.rows || [];
+    }
+
+    function drawOccCrop(canvas, img, x, y, w, h, confC, outW, outH) {
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, 0, outW, outH);
+      const padX = 7, padY = 5;
+      const sx = Math.max(0, x - padX);
+      const sy = Math.max(0, y - padY);
+      const sw = Math.min(img.naturalWidth - sx, w + padX * 2);
+      const sh = Math.min(img.naturalHeight - sy, h + padY * 2);
+      if (sw <= 0 || sh <= 0) return;
+      const scale = Math.min((outW - 2) / sw, (outH - 2) / sh);
+      const dw = Math.max(1, Math.round(sw * scale));
+      const dh = Math.max(1, Math.round(sh * scale));
+      const dx = Math.floor((outW - dw) / 2);
+      const dy = Math.floor((outH - dh) / 2);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      // Draw subtle bounding box around the target glyph
+      const bx = dx + (x - sx) * scale;
+      const by = dy + (y - sy) * scale;
+      const bw = w * scale;
+      const bh = h * scale;
+      ctx.strokeStyle = confC === "h" ? "#16a34a" : "#2563eb";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(bx - 0.5, by - 0.5, bw + 1, bh + 1);
+    }
+
+    function getFilteredOccRows() {
+      const rows = occState.rows || [];
+      const q = occState.query.trim().toLowerCase();
+      let out = rows.filter(r => {
+        // r = [fol, ln, rtl, x, y, w, h, confC, dist, prev, next, posFlag]
+        if (occState.filter === "h" && r[7] !== "h") return false;
+        if (occState.filter === "m" && r[7] !== "m") return false;
+        if (occState.filter === "I" && r[11] !== "I" && r[11] !== "B") return false;
+        if (occState.filter === "F" && r[11] !== "F" && r[11] !== "B") return false;
+        if (q) {
+          const hay = `${r[0]} l${r[1]} r${r[2]} ${r[9]} ${r[10]}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (occState.sort === "closest") {
+        out = out.slice().sort((a, b) => a[8] - b[8]);
+      } else if (occState.sort === "outliers") {
+        out = out.slice().sort((a, b) => b[8] - a[8]);
+      }
+      return out;
+    }
+
+    function renderOccurrencesBody() {
+      const host = document.getElementById("occExplorerBody");
+      const toggleBtn = document.getElementById("btnToggleOcc");
+      const item = selectedSignCid ? CATALOG_MAP[selectedSignCid] : null;
+      if (!host || !item) return;
+
+      if (toggleBtn) {
+        toggleBtn.textContent = occState.expanded
+          ? `▾ Hide Visual Occurrences (${item.count.toLocaleString()})`
+          : `▸ Expand All Visual Occurrences (${item.count.toLocaleString()})`;
+      }
+
+      if (!occState.expanded) {
+        host.classList.add("hidden");
+        host.innerHTML = "";
+        return;
+      }
+
+      host.classList.remove("hidden");
+      if (occState.loading) {
+        host.innerHTML = `<div class="py-4 text-center text-xs font-mono text-[var(--muted-foreground)]">Loading all ${item.count.toLocaleString()} cataloged occurrences for ${escHtml(item.canonical_id)}…</div>`;
+        return;
+      }
+      if (occState.error) {
+        host.innerHTML = `<div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs text-[var(--muted-foreground)] space-y-1">
+          <div>Visual occurrence crops load on demand over HTTP (GitHub Pages).</div>
+          <div>Open the live dashboard at <a href="https://ganymede-lab.github.io/CodegraphicParser/" target="_blank" rel="noopener" class="underline font-mono" style="color:var(--link);">ganymede-lab.github.io/CodegraphicParser</a> to browse all ${item.count.toLocaleString()} occurrences visually.</div>
+        </div>`;
+        return;
+      }
+
+      const filtered = getFilteredOccRows();
+      const visible = filtered.slice(0, occState.limit);
+      const remaining = Math.max(0, filtered.length - visible.length);
+
+      const filterDefs = [
+        ["all", "All"],
+        ["h", "High"],
+        ["m", "Med"],
+        ["I", "Line-Initial"],
+        ["F", "Line-Final"],
+      ];
+
+      const toolbarHtml = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-1">
+            ${filterDefs.map(([k, lbl]) => `<button type="button" data-occ-filter="${k}" class="occ-filter-btn px-2 py-1 rounded border cursor-pointer ${occState.filter === k ? 'tab-active font-medium' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">${lbl}</button>`).join("")}
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <input id="inpOccQuery" type="search" value="${escHtml(occState.query)}" placeholder="Folio or neighbor (93r, G56)…" class="w-40 bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]" />
+            <select id="selOccSort" class="bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]">
+              <option value="folio" ${occState.sort === 'folio' ? 'selected' : ''}>Sort: Folio Order</option>
+              <option value="closest" ${occState.sort === 'closest' ? 'selected' : ''}>Sort: Best Match First</option>
+              <option value="outliers" ${occState.sort === 'outliers' ? 'selected' : ''}>Sort: Outliers First</option>
+            </select>
+            <div class="inline-flex rounded border border-[var(--border)] overflow-hidden">
+              <button type="button" data-occ-view="table" class="occ-view-btn px-2 py-1 cursor-pointer ${occState.view === 'table' ? 'tab-active font-medium' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">Table</button>
+              <button type="button" data-occ-view="grid" class="occ-view-btn px-2 py-1 cursor-pointer ${occState.view === 'grid' ? 'tab-active font-medium' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">Grid</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      let contentHtml = "";
+      if (!visible.length) {
+        contentHtml = `<div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 text-center text-xs text-[var(--muted-foreground)]">No occurrences match this filter.</div>`;
+      } else if (occState.view === "table") {
+        const rowsHtml = visible.map((r, idx) => {
+          const [fol, ln, rtl, x, y, w, h, confC, dist, prevC, nextC, posF] = r;
+          const posBadge = posF === "I" ? `<span class="px-1 py-0.5 rounded border border-[var(--border)] font-mono text-xs">Init</span>`
+            : posF === "F" ? `<span class="px-1 py-0.5 rounded border border-[var(--border)] font-mono text-xs">Final</span>`
+            : posF === "B" ? `<span class="px-1 py-0.5 rounded border border-[var(--border)] font-mono text-xs">Solo</span>` : "";
+          const confPill = confC === "h"
+            ? `<span class="px-1.5 py-0.5 rounded border font-mono text-xs badge-keep">high</span>`
+            : `<span class="px-1.5 py-0.5 rounded border font-mono text-xs badge-split">med</span>`;
+          const ctxStr = `${prevC || "·"} → <b>${escHtml(item.canonical_id)}</b> → ${nextC || "·"}`;
+          return `
+            <tr class="hover:bg-[var(--background)]/60">
+              <td class="py-1.5 px-2 whitespace-nowrap">
+                <canvas data-occ-idx="${idx}" class="occ-crop-canvas pixelated rounded border border-[var(--border)] bg-white block" width="68" height="44"></canvas>
+              </td>
+              <td class="py-1.5 px-2 font-mono whitespace-nowrap">
+                <div class="font-semibold">${escHtml(fol)} L${ln} R${rtl}</div>
+                <div class="text-[var(--muted-foreground)]">${w}×${h}px</div>
+              </td>
+              <td class="py-1.5 px-2 whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">${confPill}${posBadge}</div>
+              </td>
+              <td class="py-1.5 px-2 font-mono whitespace-nowrap text-[var(--muted-foreground)]">${ctxStr}</td>
+              <td class="py-1.5 px-2 font-mono tabular-nums text-right text-[var(--muted-foreground)]">${dist.toFixed(3)}</td>
+              <td class="py-1.5 px-2 text-right whitespace-nowrap">
+                <a href="./folio1r.html?folio=${encodeURIComponent(fol)}" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-xs" title="Inspect Folio ${escHtml(fol)} in Workbench">Open ↗</a>
+              </td>
+            </tr>
+          `;
+        }).join("");
+        contentHtml = `
+          <div class="overflow-x-auto border border-[var(--border)] rounded-lg max-h-[460px] overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-[var(--background)] border-b border-[var(--border)] text-[var(--muted-foreground)] sticky top-0 z-10">
+                <tr>
+                  <th class="py-2 px-2">Visual Crop</th>
+                  <th class="py-2 px-2">Location</th>
+                  <th class="py-2 px-2">Status</th>
+                  <th class="py-2 px-2">RTL Context</th>
+                  <th class="py-2 px-2 text-right">Dist</th>
+                  <th class="py-2 px-2 text-right">Folio</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const cardsHtml = visible.map((r, idx) => {
+          const [fol, ln, rtl, x, y, w, h, confC, dist, prevC, nextC, posF] = r;
+          return `
+            <a href="./folio1r.html?folio=${encodeURIComponent(fol)}" class="rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-1.5 flex flex-col items-center gap-1 transition-colors" title="${escHtml(fol)} L${ln} R${rtl} • ${confC === 'h' ? 'high' : 'med'} (d=${dist.toFixed(3)}) • ${prevC || '·'} → ${escHtml(item.canonical_id)} → ${nextC || '·'}">
+              <canvas data-occ-idx="${idx}" class="occ-crop-canvas pixelated rounded border border-[var(--border)] bg-white block" width="76" height="48"></canvas>
+              <div class="w-full flex items-center justify-between text-xs font-mono px-0.5">
+                <span class="font-semibold truncate">${escHtml(fol)} L${ln}</span>
+                <span class="text-[var(--muted-foreground)]">${dist.toFixed(2)}</span>
+              </div>
+            </a>
+          `;
+        }).join("");
+        contentHtml = `<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-[460px] overflow-y-auto pr-1">${cardsHtml}</div>`;
+      }
+
+      const footerHtml = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
+          <span class="font-mono text-[var(--muted-foreground)]">Showing <b>${visible.length.toLocaleString()}</b> of <b>${filtered.length.toLocaleString()}</b> matching occurrences</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${remaining > 0 ? `<button type="button" id="btnOccMore24" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">Load ${Math.min(24, remaining)} More</button>` : ""}
+            ${remaining > 24 ? `<button type="button" id="btnOccMore96" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">+${Math.min(96, remaining)} More</button>` : ""}
+            ${occState.limit > 24 ? `<button type="button" id="btnOccCollapse" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">Reset to 24</button>` : ""}
+          </div>
+        </div>
+      `;
+
+      host.innerHTML = `<div class="space-y-2.5 pt-2">${toolbarHtml}${contentHtml}${footerHtml}</div>`;
+
+      // Wire controls inside occurrences explorer
+      host.querySelectorAll(".occ-filter-btn").forEach(b => {
+        b.onclick = () => { occState.filter = b.dataset.occFilter; occState.limit = 24; renderOccurrencesBody(); };
+      });
+      host.querySelectorAll(".occ-view-btn").forEach(b => {
+        b.onclick = () => { occState.view = b.dataset.occView; renderOccurrencesBody(); };
+      });
+      const selSort = document.getElementById("selOccSort");
+      if (selSort) selSort.onchange = (e) => { occState.sort = e.target.value; occState.limit = 24; renderOccurrencesBody(); };
+      const inpQ = document.getElementById("inpOccQuery");
+      if (inpQ) {
+        inpQ.oninput = (e) => {
+          occState.query = e.target.value;
+          occState.limit = 24;
+          renderOccurrencesBody();
+          const refreshed = document.getElementById("inpOccQuery");
+          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(refreshed.value.length, refreshed.value.length); }
+        };
+      }
+      const btn24 = document.getElementById("btnOccMore24");
+      if (btn24) btn24.onclick = () => { occState.limit += 24; renderOccurrencesBody(); };
+      const btn96 = document.getElementById("btnOccMore96");
+      if (btn96) btn96.onclick = () => { occState.limit += 96; renderOccurrencesBody(); };
+      const btnCol = document.getElementById("btnOccCollapse");
+      if (btnCol) btnCol.onclick = () => { occState.limit = 24; renderOccurrencesBody(); };
+
+      // Paint crisp crops lazily from cached folio WebPs
+      const canvases = host.querySelectorAll(".occ-crop-canvas");
+      const outW = occState.view === "table" ? 68 : 76;
+      const outH = occState.view === "table" ? 44 : 48;
+      const targetCid = item.canonical_id;
+      canvases.forEach(cv => {
+        const idx = parseInt(cv.dataset.occIdx, 10);
+        const r = visible[idx];
+        if (!r) return;
+        const [fol, _ln, _rtl, x, y, w, h, confC] = r;
+        getFolioImage(fol).then(im => {
+          if (selectedSignCid !== targetCid || !cv.isConnected) return;
+          drawOccCrop(cv, im, x, y, w, h, confC, outW, outH);
+        }).catch(() => {});
+      });
+    }
+
+    function renderSignInspector(forceRebuild = false) {
       const box = document.getElementById("signInspector");
       if (!selectedSignCid || !CATALOG_MAP[selectedSignCid]) {
+        lastInspectorCid = null;
         box.classList.add("hidden");
         box.innerHTML = "";
         return;
       }
+      if (!forceRebuild && lastInspectorCid === selectedSignCid && !box.classList.contains("hidden")) {
+        return;
+      }
+      lastInspectorCid = selectedSignCid;
       const item = CATALOG_MAP[selectedSignCid];
+
+      // Reset occurrence explorer state for newly selected sign
+      occState = {
+        expanded: false,
+        view: occState.view || "table",
+        filter: "all",
+        sort: "folio",
+        query: "",
+        limit: 24,
+        rows: SIGN_OCC_CACHE.get(selectedSignCid) || null,
+        loading: false,
+        error: null,
+      };
+
       const renderNeighbors = (arr, isPrev) => {
         if (!arr || !arr.length) return `<span class="text-[var(--muted-foreground)]">None recorded</span>`;
         return arr.map(n => {
@@ -897,16 +1191,51 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border)] text-xs">
-          <span class="text-[var(--muted-foreground)] mr-1">Sample Folios:</span>
-          ${sampleChips}
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)] mr-1">Sample Folios:</span>
+            ${sampleChips}
+          </div>
+          <button type="button" id="btnToggleOcc" class="px-3 py-1.5 rounded-lg border border-[var(--primary)] font-medium cursor-pointer tab-active">
+            ▸ Expand All Visual Occurrences (${item.count.toLocaleString()})
+          </button>
         </div>
+
+        <div id="occExplorerBody" class="hidden border-t border-[var(--border)]"></div>
       `;
 
       document.getElementById("btnCloseInspector").onclick = () => {
         selectedSignCid = null;
-        renderSignInspector();
+        renderSignInspector(true);
         renderCatalog();
+      };
+
+      document.getElementById("btnToggleOcc").onclick = async () => {
+        occState.expanded = !occState.expanded;
+        if (!occState.expanded) {
+          renderOccurrencesBody();
+          return;
+        }
+        if (occState.rows === null) {
+          occState.loading = true;
+          occState.error = null;
+          renderOccurrencesBody();
+          const cidNow = selectedSignCid;
+          try {
+            const rows = await loadSignOccurrences(cidNow);
+            if (selectedSignCid !== cidNow) return;
+            occState.rows = rows;
+            occState.loading = false;
+            renderOccurrencesBody();
+          } catch (err) {
+            if (selectedSignCid !== cidNow) return;
+            occState.loading = false;
+            occState.error = String(err);
+            renderOccurrencesBody();
+          }
+        } else {
+          renderOccurrencesBody();
+        }
       };
     }
 
@@ -916,7 +1245,7 @@
       if (currentTab !== "catalog") {
         switchTab("catalog");
       } else {
-        renderSignInspector();
+        renderSignInspector(true);
         renderCatalog();
       }
       const box = document.getElementById("signInspector");
