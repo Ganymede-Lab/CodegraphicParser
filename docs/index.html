@@ -93,7 +93,7 @@
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="font-semibold tracking-tight mr-1.5">CodegraphicParser</span>
         <a href="./index.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-medium transition-colors tab-active">Corpus Dashboard &amp; Sign Catalog</a>
-        <a href="./folio1r.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-medium transition-colors bg-[var(--background)] hover:border-[var(--primary)]">Folio 1r Workbench</a>
+        <a href="./folio1r.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-medium transition-colors bg-[var(--background)] hover:border-[var(--primary)]">Folio Workbench (447 Pages)</a>
       </div>
       <div class="flex items-center gap-2">
         <a href="https://github.com/Ganymede-Lab/CodegraphicParser/blob/main/DEV_NOTES.md" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Dev Notes</a>
@@ -858,7 +858,10 @@
       };
 
       const sampleChips = (item.samples || []).length
-        ? item.samples.map(s => `<span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono text-xs">${escHtml(s)}</span>`).join("")
+        ? item.samples.map(s => {
+            const fol = String(s).split(" ")[0];
+            return `<a href="./folio1r.html?folio=${encodeURIComponent(fol)}" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-xs transition-colors" title="Open Folio ${escHtml(fol)} in Workbench">${escHtml(s)} ↗</a>`;
+          }).join("")
         : `<span class="text-xs text-[var(--muted-foreground)]">—</span>`;
 
       box.classList.remove("hidden");

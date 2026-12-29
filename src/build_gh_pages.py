@@ -112,7 +112,7 @@ def make_site_nav(active: str) -> str:
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="font-semibold tracking-tight mr-1.5">CodegraphicParser</span>
         <a href="./index.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-medium transition-colors {dash_cls}">Corpus Dashboard &amp; Sign Catalog</a>
-        <a href="./folio1r.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-medium transition-colors {f1_cls}">Folio 1r Workbench</a>
+        <a href="./folio1r.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-medium transition-colors {f1_cls}">Folio Workbench (447 Pages)</a>
       </div>
       <div class="flex items-center gap-2">
         <a href="https://github.com/Ganymede-Lab/CodegraphicParser/blob/main/DEV_NOTES.md" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Dev Notes</a>
@@ -140,14 +140,12 @@ def build_gh_pages() -> None:
     (docs / ".nojekyll").write_text("", encoding="utf-8")
 
     dash_src = root / "output/stage3/rohonc_corpus_dashboard.html"
-    f1_src = root / "output/page_001/rohonc_page1_table.html"
-
     index_html = adapt_for_gh_pages(dash_src.read_text(encoding="utf-8"), active="dashboard")
-    folio1r_html = adapt_for_gh_pages(f1_src.read_text(encoding="utf-8"), active="folio1r")
-
     (docs / "index.html").write_text(index_html, encoding="utf-8")
-    (docs / "folio1r.html").write_text(folio1r_html, encoding="utf-8")
-    print(f"Built docs/index.html ({len(index_html):,} bytes) and docs/folio1r.html ({len(folio1r_html):,} bytes)")
+
+    from src.build_folio_workbench_pages import build_folio_workbench_pages
+    build_folio_workbench_pages()
+    print(f"Built docs/index.html ({len(index_html):,} bytes)")
 
 
 if __name__ == "__main__":

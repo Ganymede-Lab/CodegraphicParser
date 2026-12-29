@@ -775,7 +775,10 @@
       };
 
       const sampleChips = (item.samples || []).length
-        ? item.samples.map(s => `<span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono text-xs">${escHtml(s)}</span>`).join("")
+        ? item.samples.map(s => {
+            const fol = String(s).split(" ")[0];
+            return `<a href="./folio1r.html?folio=${encodeURIComponent(fol)}" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-xs transition-colors" title="Open Folio ${escHtml(fol)} in Workbench">${escHtml(s)} ↗</a>`;
+          }).join("")
         : `<span class="text-xs text-[var(--muted-foreground)]">—</span>`;
 
       box.classList.remove("hidden");
