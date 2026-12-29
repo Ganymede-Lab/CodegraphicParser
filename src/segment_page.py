@@ -521,7 +521,7 @@ def group_line_components(comps: List[Component]) -> List[Tuple[str, List[Compon
         x1 = max(c.x + c.w for c in cl_left + cl_right)
         y1 = max(c.y + c.h for c in cl_left + cl_right)
         W, H = x1 - x0, y1 - y0
-        if not (12 <= W <= 26 and 10 <= H <= 22):
+        if not (10 <= W <= 26 and 8 <= H <= 22):
             return False
         m = np.zeros((H, W), dtype=np.float32)
         for c in cl_left + cl_right:
@@ -534,13 +534,54 @@ def group_line_components(comps: List[Component]) -> List[Tuple[str, List[Compon
         pupil = float(m[int(0.32 * H) : int(0.72 * H), int(0.36 * W) : int(0.64 * W)].mean())
         top_gap = float(m[: max(2, int(0.24 * H)), int(0.38 * W) : int(0.62 * W)].mean())
         bot_gap = float(m[min(H - 2, int(0.78 * H)) :, int(0.38 * W) : int(0.62 * W)].mean())
-        return (
+        std_ok = (
             left_wall >= 0.35
             and right_wall >= 0.35
             and pupil >= 0.25
             and top_gap <= 0.15
             and bot_gap <= 0.15
         )
+        mini_ok = (
+            H <= 11
+            and left_wall >= 0.50
+            and right_wall >= 0.50
+            and pupil >= 0.40
+            and top_gap <= 0.30
+            and bot_gap <= 0.30
+            and min(top_gap, bot_gap) <= 0.15
+        )
+        return std_ok or mini_ok
+
+    def is_left_eye_arc(cl: List[Component]) -> bool:
+        """Verify left component of 3-part ( · ) eye is a concave left-opening arc '('
+        rather than a solid-right-walled wedge (G01 ∇), closed-bowl 9 (G03), or bar (G07 |)."""
+        x0, y0, x1, y1 = bbox_of(cl)
+        W, H = x1 - x0, y1 - y0
+        if W < 3 or H < 8:
+            return False
+        m = np.zeros((H, W), dtype=np.uint8)
+        for c in cl:
+            m[c.y - y0 : c.y - y0 + c.h, c.x - x0 : c.x - x0 + c.w] = np.maximum(
+                m[c.y - y0 : c.y - y0 + c.h, c.x - x0 : c.x - x0 + c.w],
+                (c.mask > 0).astype(np.uint8),
+            )
+        # Reject closed loops/triangles (G01 ∇, G03 9, G06 o) via contour hole count
+        pad_m = np.pad(m * 255, 2)
+        cnts, hier = cv2.findContours(pad_m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+        if hier is not None:
+            for ci, hrow in enumerate(hier[0]):
+                if hrow[3] != -1 and cv2.contourArea(cnts[ci]) >= 2.5:
+                    return False
+        # Require concave left-spined '(' profile: ink strongly on left mid-spine,
+        # hollower on right mid-face (unlike right-legged G01 ∇ or G03 9)
+        mid_r0, mid_r1 = int(0.25 * H), max(int(0.25 * H) + 1, int(0.75 * H))
+        half_w = max(1, W // 2)
+        left_mid = float(m[mid_r0:mid_r1, :half_w].mean())
+        right_mid = float(m[mid_r0:mid_r1, W - half_w :].mean())
+        # Reject straight thin vertical bars (|)
+        if W <= 4:
+            return False
+        return left_mid >= 0.45 and right_mid <= 0.48 and (left_mid - right_mid) >= 0.15
 
     # First promote slightly larger compact center dots (up to 8x9, area<=42) from base_clusters
     # as candidate eye-dots alongside standalone_dots
@@ -568,18 +609,20 @@ def group_line_components(comps: List[Component]) -> List[Tuple[str, List[Compon
                 continue
             lx0, ly0, lx1, ly1 = bbox_of(base_clusters[i])
             lw, lh = lx1 - lx0, ly1 - ly0
-            if lw > 14 or lh < 10 or lh > 25:
+            if lw > 14 or lh < 8 or lh > 25:
                 continue
             if not (lx0 + 2 <= d.cx <= lx1 + 5):
                 continue
             if not (ly0 - 1 <= d.cy <= ly1 + 1):
+                continue
+            if not is_left_eye_arc(base_clusters[i]):
                 continue
             for j in range(i + 1, len(base_clusters)):
                 if j in consumed_base_indices or (src == "base" and j == src_idx):
                     continue
                 rx0, ry0, rx1, ry1 = bbox_of(base_clusters[j])
                 rw, rh = rx1 - rx0, ry1 - ry0
-                if rw > 14 or rh < 10 or rh > 25:
+                if rw > 14 or rh < 8 or rh > 25:
                     continue
                 if not (rx0 - 5 <= d.cx <= rx1 - 2):
                     continue

@@ -2,23 +2,25 @@
 
 An auditable, human-in-the-loop computer vision and statistical cryptanalysis pipeline for isolating, cataloging, and analyzing signs in undeciphered historical manuscripts, starting with the **Rohonc Codex** (Library of the Hungarian Academy of Sciences, MS K 114).
 
+> **Live Interactive Site:** [Corpus Dashboard & 61-Sign Catalog](https://ganymede-lab.github.io/CodegraphicParser/) · [447-Folio Page-by-Page Workbench](https://ganymede-lab.github.io/CodegraphicParser/folio1r.html)
 > **Source Manuscript:** [Rohonci Codex K 114 (MTA REAL-MS PDF)](https://real-ms.mtak.hu/80/6/Rohonci_Codex_K_114cs.pdf) (227 PDF pages: 1 cover, Folio 1r single page, 223 double-page spreads, 2 single end pages — **447 segmented folios**).
 
 ---
 
-## Key Current Metrics (54 Verified Sign Exemplars)
+## Key Current Metrics (61 Verified Sign Exemplars — Post Batch 1)
 
 | Metric | Atomic Ligatures | Split Ligatures |
 |---|---:|---:|
-| **Total Main Tokens (447 folios)** | 36,327 | 36,327 |
-| **Confirmed Signs (`high` + `medium`)** | **25,888 (71.3%)** | 26,673 |
-| **Held-Out Unseen (`needs_human`)** | 10,439 | — |
-| **Sidecar Items (rules, ornaments, illustrations)** | 1,861 | 1,861 |
-| **Unigram Entropy $H(X)$** | 4.7592 bits | 4.6957 bits |
-| **Conditional Bigram Entropy $H(X_t \mid X_{t-1})$** | 4.1758 bits | 4.0461 bits |
-| **Mutual Information (adjacent RTL pairs)** | 0.5432 bits | 0.6032 bits |
-| **Entropy Drop vs. Shuffled-Within-Line Null** | **$z = -70.78$** | **$z = -88.00$** |
-| **Positional Boundary Bias ($G$-test)** | **$G = 675.53$ ($p = 2.6\times 10^{-92}$)** | **$G = 690.84$ ($p = 4.6\times 10^{-97}$)** |
+| **Total Main Tokens (447 folios)** | 36,455 | 36,455 |
+| **Confirmed Signs (`high` + `medium`)** | **28,030 (76.9%)** | 28,496 |
+| **Held-Out Unseen (`needs_human`)** | 8,425 | — |
+| **Sidecar Items (rules, ornaments, illustrations)** | 1,866 | 1,866 |
+| **Unigram Entropy $H(X)$** | 4.9995 bits | 4.9547 bits |
+| **Conditional Bigram Entropy $H(X_t \mid X_{t-1})$** | 4.3985 bits | 4.3354 bits |
+| **Mutual Information (adjacent RTL pairs)** | 0.5743 bits | 0.5893 bits |
+| **Entropy Drop vs. Shuffled-Within-Line Null** | **$z = -98.33$** | **$z = -98.49$** |
+| **Positional Boundary Bias ($G$-test)** | **$G = 728.22$ ($p = 4.4\times 10^{-96}$)** | **$G = 714.20$ ($p = 3.5\times 10^{-95}$)** |
+| **Zipf Slope ($\beta$ / KS)** | $-1.592$ (KS `0.437`) | $-1.587$ (KS `0.436`) |
 | **Short-Line Alignment (2–5 tokens, $n=330$)** | **Mean $x_{\text{norm}} = 0.620$ (56.1% flush-right)** | Confirms RTL writing direction |
 
 ---

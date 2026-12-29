@@ -8,7 +8,7 @@
   },
   "G02": {
     "short_name": "Dotted Right Arc (·))",
-    "description": "Curved right-facing bracket with an inner left dot; also appears as a component in split-ligature sensitivity passes.",
+    "description": "Curved right-facing bracket enclosing a left dot (·)); un-merged from ∇/9/| via Step 3b-1 concave-arc guard, revealing repeating ·) → ∇ and ·) → | cadences across the codex.",
     "keywords": "dot arc crescent bracket right G02",
     "status": "folio1r",
     "token_class": "glyph"
@@ -374,6 +374,55 @@
     "short_name": "Curved Dotted-i Lead-In",
     "description": "S-curved stem topped by a dot (promoted from 93r L4); 78% followed by 1–2 G20A signs (#1 corpus PMI +4.27), line-initial 2.06x.",
     "keywords": "curved dotted i lead-in prefix numeral promoted G56",
+    "status": "promoted",
+    "token_class": "glyph"
+  },
+  "G57": {
+    "short_name": "Reversed F-Hook",
+    "description": "Upright right stem with two leftward horizontal bars (reversed F shape; promoted from NEW_01, 175r L5).",
+    "keywords": "reversed F hook two-bar stem promoted G57 NEW_01",
+    "status": "promoted",
+    "token_class": "glyph"
+  },
+  "G58": {
+    "short_name": "Double-Triangle B",
+    "description": "Stacked twin triangular loops / B-like sign with vertical left spine (promoted from NEW_02, 168r L4).",
+    "keywords": "B double triangle stacked loop promoted G58 NEW_02",
+    "status": "promoted",
+    "token_class": "glyph"
+  },
+  "G59": {
+    "short_name": "Flat Right-Angled Wedge",
+    "description": "Wide flat-topped right-angled wedge tapering sharply to the left (promoted from NEW_03, 195r L5).",
+    "keywords": "flat wedge right angle triangle wide promoted G59 NEW_03",
+    "status": "promoted",
+    "token_class": "glyph"
+  },
+  "G60": {
+    "short_name": "Wide Twin-Loop Ribbon",
+    "description": "Wide horizontal twin-loop stroke with central crossover (promoted from NEW_04, 104v L5).",
+    "keywords": "twin loop ribbon wide horizontal ligature promoted G60 NEW_04",
+    "status": "promoted",
+    "token_class": "ligature"
+  },
+  "G61": {
+    "short_name": "Circle-Wedge Compound",
+    "description": "Closed oval/circle paired directly beside a pointed wedge (promoted from NEW_05, 87v L8).",
+    "keywords": "circle wedge o-wedge compound ligature promoted G61 NEW_05",
+    "status": "promoted",
+    "token_class": "ligature"
+  },
+  "G62": {
+    "short_name": "Hooked Y-Stem",
+    "description": "Open hooked Y/forked curve descending into a curved foot (promoted from NEW_06, 105v L11).",
+    "keywords": "hooked Y stem fork foot promoted G62 NEW_06",
+    "status": "promoted",
+    "token_class": "glyph"
+  },
+  "G63": {
+    "short_name": "Open-4 Hook (ㄐ)",
+    "description": "Vertical right stem with leftward horizontal bar and upward left spur (discovered via 62v L2 & 186r L9; frequently follows G05).",
+    "keywords": "open 4 four hook spur ㄐ 62v 186r promoted G63",
     "status": "promoted",
     "token_class": "glyph"
   }

@@ -112,17 +112,26 @@ Clustered `7,891` clean `UNMATCHED_CANDIDATE` tokens into 119 recurring families
 - Updated `src/build_stage3_dashboard.py` to enrich each sign with real per-sign strict RTL predecessor/follower bigrams (`top_prev`, `top_next`) and diverse high-confidence sample folio locations (`samples`).
 - Added a **Header Quick Search**, dedicated **Sign Catalog & Search** tab (filter by class/status/frequency, sort by count/ID/boundary lift), **Tap-to-Inspect Detail Panel**, and cross-tab click-to-inspect across `rohonc_corpus_dashboard.html`.
 
+### G. Batch 1 Execution Results (54 → 61 Verified Exemplars) & Multi-Folio Dashboard
+- **Spoiler-Free Decipherment Protocol:** Locked in strict spoiler-free practice mode until our independent CV + human-in-the-loop sign inventory approaches the ~800-sign scale, followed by independent line/structural grammar analysis before consulting any 2018 translations.
+- **Step 3b Segmentation Fixes Applied (`src/segment_page.py`):**
+  - Lowered Step 3b height/width floors (`8 <= H <= 22`, `10 <= W <= 26`) with miniature-eye pupil clause so `NEW_07` mini-eyes auto-merge cleanly into `G17` (`103v L2`: 2× high-confidence `G17`).
+  - Added `is_left_eye_arc()` concave-`(` left-spine guard in Step 3b-1 (rejecting closed holes and right-heavy `∇`/`9` or thin `|`), cleanly un-merging `NEW_08` into `G02` (`·)`) + `G01` (`∇`) without introducing a duplicate sign ID (Folio 1r regression verified spotless at `171/171`).
+- **Batch 1 Sign Promotions (`src/stage1_promote_batch1.py`, 54 → 61 exemplars):**
+  - `G57` (Reversed `F`-Hook, `320×`), `G58` (Double-Triangle `B`, `404×` — automatically absorbed old `NEW_13`!), `G59` (Flat Right-Angled Wedge, `853×`), `G60` (Wide Twin-Loop Ribbon, `314×` — instant #9 corpus PMI bigram `G20A → G60`, `72×`, `+3.002`), `G61` (Circle-Wedge Compound, `1,012×`!), `G62` (Hooked `Y`-Stem, `352×`), and `G63` (`186r L9` / `62v L2` Open-`4` Hook, `125×`, preceded by `G05` `44×` [35%]).
+- **Corpus Coverage & Statistical Shift (`V = 61`, 447 folios):**
+  - Confirmed coverage jumped **71.3% (`25,888`) → 76.9% (`28,030 / 36,455`)**; clean unseen pool dropped `7,891 → 6,081`.
+  - Strict RTL bigrams rose `17,719 → 20,687`; MI rose `0.5432 → 0.5743 bits`; entropy drop vs. shuffled-within-line strengthened from **`z = -70.78` → `z = -98.33`** (atomic) / **`z = -98.49`** (split).
+  - Zipf slope relaxed from `-1.706 → -1.592` (`KS: 0.456 → 0.437`); positional bias strengthened to **`G = 728.22` ($p = 4.4\times 10^{-96}$)**.
+  - Newly un-merged `G02` (`·)`) jumped to `425×` confirmed, lighting up `G02 → G07` (`55×`), `G02 → G01` (`50×`), and `G02 → G09` (`14×`).
+- **Variant Watchlist (`src/stage2_variant_watchlist.py`):** Saved `output/stage2/variant_watchlist.csv/.json` tracking **15 `EYE_MULTI_DOT`** candidates (`125r L3`, etc.) and **35 `G01_HORNED_A` (`∀`)** tokens (**22.9%** line-final).
+- **Live GitHub Pages Site (`docs/`):** Deployed interactive Corpus Dashboard + 61-Sign Searchable Catalog + High-Priority Human Token Queue + 5 Daily Quest Sets (`docs/index.html`) AND lazy-loaded **447-Folio Page-by-Page Workbench** (`docs/folio1r.html` + `docs/folios/`).
+
 ---
 
-## 5. Active Queue & Next Steps
+## 5. Active Queue & Next Steps (Batch 2)
 
-1. **Finish Human Review of `NEW_10`–`NEW_20`** on `output/stage2/needs_human_candidates_sheet.png` (check `NEW_13` vs. `NEW_02` merge, `NEW_10`/`NEW_14` dotted-circle motifs, `NEW_11`/`NEW_12` standalone signs, `NEW_16`/`NEW_19` crescent variants, `NEW_15`/`NEW_17`/`NEW_18`/`NEW_20`).
-2. **Apply Queued Segmentation Fixes in `src/segment_page.py`:**
-   - Lower Step 3b height floor to `≥ 8 px` (`NEW_07` miniature eyes → `G17`).
-   - Add concave-`(` left-arc check in Step 3b-1 so `∇`, `|`, `9` stay cleanly separated from `·)`.
-   - Verify Folio 1r regression stays spotless (`171` items, all 3 eyes intact, zero false merges).
-3. **Consolidated Idempotent Batch Promotion (`src/stage1_promote_batch.py`):**
-   - Promote `NEW_01`–`NEW_06` (`G57`–`G62`), standalone **`·)`** (splitting cleanly out of mixed `G12`), crisp **`186r L9` open-`4`**, plus all user-approved `NEW_10`–`NEW_20` signs into `exemplars.npz`, `promoted_crops/`, and `sign_catalog.json`.
-   - Note: `stage1_resolve.py` rebuilds `exemplars.npz` from Folio 1r alone (51 centroids); consolidate promotions cleanly so the entire exemplar build is single-command reproducible.
-4. **Add Variant Watchlist Export:** Track `( : )` / `:)` multi-dot eye iterations (`125r L3`, `3r L12`) and `G01` horned `∀` variants (`195r L4`, `2v L5`, etc.) in a dedicated watchlist table & visual strip.
-5. **Re-Run Full Stage 2 → Stage 3 → Dashboard Pipeline:** Measure confirmed coverage jump (expected ~76–82%+), Zipf slope relaxation as vocabulary expands beyond $V=54$, and exact `·) → X` (`·) → G01`, `·) → G07`, `·) → G03`) bigram PMI & `·) X ·) Y` cadence!
+1. **Review Fresh Batch 2 Unseen Wave (`NEW_01`–`NEW_20`, 1,571 / 6,081 unseen tokens)** via the **Daily Decipherment Quest Board (`Q1`–`Q5`)** on https://ganymede-lab.github.io/CodegraphicParser/ (or `output/stage2/needs_human_candidates_sheet.png`).
+2. **Validate Watchlist Items:** Monitor the `15` `EYE_MULTI_DOT` and `35` `G01_HORNED_A` (`∀`) tokens in `output/stage2/variant_watchlist.csv` across Quest Cards before deciding on any `G01B` split.
+3. **Iterate Batch 2 → Batch N Promotions:** Continue expanding verified sign inventory toward the full long-tail inventory (staying spoiler-free), watching coverage climb past 85–90%+ and Zipf slope relax, then transition to general line-structure analysis!
+

@@ -1,188 +1,58 @@
 [
   {
     "candidate_id": "NEW_01",
-    "count": 182,
-    "pct_of_unseen_pool": 2.31,
-    "median_size": "15x13",
-    "closest_existing": "G22",
-    "median_dist_to_existing": 0.266,
-    "medoid_raw_id": "P176_R_L05_R08",
-    "sample_folios": "175r:L5, 147v:L5, 147r:L2, 154r:L7, 160v:L5, 4v:L13"
+    "count": 107,
+    "pct_of_unseen_pool": 1.76,
+    "median_size": "27x16",
+    "closest_existing": "G61",
+    "median_dist_to_existing": 0.242,
+    "medoid_raw_id": "P161_R_L10_R13",
+    "sample_folios": "160r:L10, 96v:L10, 121v:L5, 2v:L9, 80v:L2, 150v:L2"
   },
   {
     "candidate_id": "NEW_02",
-    "count": 159,
-    "pct_of_unseen_pool": 2.01,
-    "median_size": "18x15",
-    "closest_existing": "G20B",
-    "median_dist_to_existing": 0.254,
-    "medoid_raw_id": "P169_R_L04_R03",
-    "sample_folios": "168r:L4, 157v:L6, 17r:L10, 162r:L4, 95r:L4, 11v:L1"
+    "count": 100,
+    "pct_of_unseen_pool": 1.64,
+    "median_size": "17x16",
+    "closest_existing": "G21",
+    "median_dist_to_existing": 0.251,
+    "medoid_raw_id": "P138_L_L03_R12",
+    "sample_folios": "136v:L3, 110r:L2, 78r:L7, 144r:L9, 151v:L3, 13r:L6"
   },
   {
     "candidate_id": "NEW_03",
-    "count": 145,
-    "pct_of_unseen_pool": 1.84,
-    "median_size": "20x13",
-    "closest_existing": "G01",
-    "median_dist_to_existing": 0.263,
-    "medoid_raw_id": "P196_R_L05_R06",
-    "sample_folios": "195r:L5, 22r:L1, 171r:L6, 162r:L3, 11r:L10, 89v:L10"
-  },
-  {
-    "candidate_id": "NEW_04",
-    "count": 133,
-    "pct_of_unseen_pool": 1.69,
-    "median_size": "30x13",
-    "closest_existing": "G14",
-    "median_dist_to_existing": 0.255,
-    "medoid_raw_id": "P106_L_L05_R09",
-    "sample_folios": "104v:L5, 216v:L3, 113r:L8, 95r:L5, 97v:L6, 82r:L5"
-  },
-  {
-    "candidate_id": "NEW_05",
-    "count": 124,
-    "pct_of_unseen_pool": 1.57,
-    "median_size": "27x13",
-    "closest_existing": "G35",
-    "median_dist_to_existing": 0.268,
-    "medoid_raw_id": "P089_L_L08_R16",
-    "sample_folios": "87v:L8, 114r:L10, 220v:L5, 8r:L9, 118v:L7, 90v:L5"
-  },
-  {
-    "candidate_id": "NEW_06",
-    "count": 110,
-    "pct_of_unseen_pool": 1.39,
-    "median_size": "19x15",
-    "closest_existing": "G20A",
-    "median_dist_to_existing": 0.258,
-    "medoid_raw_id": "P107_L_L11_R09",
-    "sample_folios": "105v:L11, 95r:L7, 178r:L1, 195r:L1, 117r:L4, 22r:L4"
-  },
-  {
-    "candidate_id": "NEW_07",
-    "count": 110,
-    "pct_of_unseen_pool": 1.39,
-    "median_size": "11x10",
-    "closest_existing": "G06",
-    "median_dist_to_existing": 0.248,
-    "medoid_raw_id": "P105_L_L02_R05",
-    "sample_folios": "103v:L2, 89r:L14, 195r:L4, 39v:L9, 119r:L4, 208r:L2"
-  },
-  {
-    "candidate_id": "NEW_08",
-    "count": 104,
-    "pct_of_unseen_pool": 1.32,
-    "median_size": "27x15",
-    "closest_existing": "G14",
-    "median_dist_to_existing": 0.252,
-    "medoid_raw_id": "P004_L_L01_R17",
-    "sample_folios": "2v:L1, 125r:L3, 3r:L12, 5v:L8, 69r:L1, 16r:L1"
-  },
-  {
-    "candidate_id": "NEW_09",
-    "count": 100,
-    "pct_of_unseen_pool": 1.27,
-    "median_size": "21x13",
-    "closest_existing": "G39",
-    "median_dist_to_existing": 0.259,
-    "medoid_raw_id": "P196_R_L04_R07",
-    "sample_folios": "195r:L4, 5v:L13, 26r:L10, 62v:L2, 47r:L9, 106r:L6"
-  },
-  {
-    "candidate_id": "NEW_10",
-    "count": 98,
-    "pct_of_unseen_pool": 1.24,
-    "median_size": "17x16",
-    "closest_existing": "G21",
-    "median_dist_to_existing": 0.25,
-    "medoid_raw_id": "P138_L_L03_R12",
-    "sample_folios": "136v:L3, 110r:L2, 151v:L3, 144r:L9, 13r:L6, 140r:L3"
-  },
-  {
-    "candidate_id": "NEW_11",
-    "count": 97,
-    "pct_of_unseen_pool": 1.23,
+    "count": 99,
+    "pct_of_unseen_pool": 1.63,
     "median_size": "22x23",
     "closest_existing": "G06",
-    "median_dist_to_existing": 0.268,
+    "median_dist_to_existing": 0.266,
     "medoid_raw_id": "P077_L_L07_R08",
     "sample_folios": "75v:L7, 162r:L5, 148v:L3, 159r:L3, 20v:L3, 139r:L5"
   },
   {
-    "candidate_id": "NEW_12",
-    "count": 91,
-    "pct_of_unseen_pool": 1.15,
+    "candidate_id": "NEW_04",
+    "count": 89,
+    "pct_of_unseen_pool": 1.46,
+    "median_size": "22x15",
+    "closest_existing": "G61",
+    "median_dist_to_existing": 0.249,
+    "medoid_raw_id": "P016_L_L02_R13",
+    "sample_folios": "14v:L2, 5v:L2, 95v:L1, 210v:L1, 16v:L10, 151r:L2"
+  },
+  {
+    "candidate_id": "NEW_05",
+    "count": 89,
+    "pct_of_unseen_pool": 1.46,
     "median_size": "22x22",
     "closest_existing": "G20B",
-    "median_dist_to_existing": 0.25,
+    "median_dist_to_existing": 0.252,
     "medoid_raw_id": "P100_R_L04_R19",
     "sample_folios": "99r:L4, 27v:L5, 148v:L4, 206r:L7, 22r:L7, 11v:L8"
   },
   {
-    "candidate_id": "NEW_13",
+    "candidate_id": "NEW_06",
     "count": 85,
-    "pct_of_unseen_pool": 1.08,
-    "median_size": "19x14",
-    "closest_existing": "G15",
-    "median_dist_to_existing": 0.25,
-    "medoid_raw_id": "P170_L_L03_R11",
-    "sample_folios": "168v:L3, 104r:L2, 65v:L10, 219v:L9, 75v:L3, 16v:L6"
-  },
-  {
-    "candidate_id": "NEW_14",
-    "count": 84,
-    "pct_of_unseen_pool": 1.06,
-    "median_size": "28x14",
-    "closest_existing": "G35",
-    "median_dist_to_existing": 0.253,
-    "medoid_raw_id": "P091_L_L11_R02",
-    "sample_folios": "89v:L11, 91r:L3, 100r:L2, 126r:L4, 141r:L10, 164v:L1"
-  },
-  {
-    "candidate_id": "NEW_15",
-    "count": 83,
-    "pct_of_unseen_pool": 1.05,
-    "median_size": "22x13",
-    "closest_existing": "G14",
-    "median_dist_to_existing": 0.264,
-    "medoid_raw_id": "P024_R_L10_R06",
-    "sample_folios": "23r:L10, 35v:L5, 19v:L1, 105r:L10, 113r:L3, 42v:L5"
-  },
-  {
-    "candidate_id": "NEW_16",
-    "count": 81,
-    "pct_of_unseen_pool": 1.03,
-    "median_size": "12x12",
-    "closest_existing": "G11",
-    "median_dist_to_existing": 0.274,
-    "medoid_raw_id": "P149_R_L04_R16",
-    "sample_folios": "148r:L4, 4r:L4, 76v:L7, 62r:L10, 94r:L1, 44r:L10"
-  },
-  {
-    "candidate_id": "NEW_17",
-    "count": 81,
-    "pct_of_unseen_pool": 1.03,
-    "median_size": "21x13",
-    "closest_existing": "G17",
-    "median_dist_to_existing": 0.285,
-    "medoid_raw_id": "P041_R_L07_R08",
-    "sample_folios": "40r:L7, 169v:L8, 159v:L8, 27v:L3, 102r:L8, 75r:L5"
-  },
-  {
-    "candidate_id": "NEW_18",
-    "count": 81,
-    "pct_of_unseen_pool": 1.03,
-    "median_size": "13x16",
-    "closest_existing": "G06",
-    "median_dist_to_existing": 0.251,
-    "medoid_raw_id": "P166_L_L09_R12",
-    "sample_folios": "164v:L9, 171r:L2, 146v:L9, 7v:L13, 132v:L3, 62r:L6"
-  },
-  {
-    "candidate_id": "NEW_19",
-    "count": 80,
-    "pct_of_unseen_pool": 1.01,
+    "pct_of_unseen_pool": 1.4,
     "median_size": "10x11",
     "closest_existing": "G03",
     "median_dist_to_existing": 0.245,
@@ -190,13 +60,143 @@
     "sample_folios": "159v:L4, 209v:L6, 171v:L4, 73r:L4, 21r:L10, 12r:L8"
   },
   {
-    "candidate_id": "NEW_20",
+    "candidate_id": "NEW_07",
+    "count": 82,
+    "pct_of_unseen_pool": 1.35,
+    "median_size": "21x13",
+    "closest_existing": "G17",
+    "median_dist_to_existing": 0.281,
+    "medoid_raw_id": "P041_R_L07_R08",
+    "sample_folios": "40r:L7, 159v:L8, 169v:L8, 27v:L3, 104r:L8, 75r:L5"
+  },
+  {
+    "candidate_id": "NEW_08",
     "count": 79,
-    "pct_of_unseen_pool": 1.0,
+    "pct_of_unseen_pool": 1.3,
+    "median_size": "22x15",
+    "closest_existing": "G17",
+    "median_dist_to_existing": 0.249,
+    "medoid_raw_id": "P007_L_L02_R09",
+    "sample_folios": "5v:L2, 2r:L5, 199r:L5, 18r:L5, 42v:L5, 88v:L5"
+  },
+  {
+    "candidate_id": "NEW_09",
+    "count": 78,
+    "pct_of_unseen_pool": 1.28,
+    "median_size": "12x12",
+    "closest_existing": "G06",
+    "median_dist_to_existing": 0.275,
+    "medoid_raw_id": "P149_R_L04_R16",
+    "sample_folios": "148r:L4, 4r:L4, 76v:L7, 62r:L10, 94r:L1, 44r:L10"
+  },
+  {
+    "candidate_id": "NEW_10",
+    "count": 76,
+    "pct_of_unseen_pool": 1.25,
     "median_size": "18x14",
-    "closest_existing": "G22",
-    "median_dist_to_existing": 0.274,
+    "closest_existing": "G58",
+    "median_dist_to_existing": 0.268,
     "medoid_raw_id": "P100_L_L09_R16",
-    "sample_folios": "98v:L9, 173r:L3, 119r:L8, 70v:L2, 12v:L5, 213r:L3"
+    "sample_folios": "98v:L9, 119r:L8, 173r:L3, 70v:L2, 12v:L5, 213r:L3"
+  },
+  {
+    "candidate_id": "NEW_11",
+    "count": 73,
+    "pct_of_unseen_pool": 1.2,
+    "median_size": "13x13",
+    "closest_existing": "G01",
+    "median_dist_to_existing": 0.244,
+    "medoid_raw_id": "P119_R_L09_R09",
+    "sample_folios": "118r:L9, 147v:L5, 11v:L3, 149r:L8, 209v:L3, 157v:L3"
+  },
+  {
+    "candidate_id": "NEW_12",
+    "count": 73,
+    "pct_of_unseen_pool": 1.2,
+    "median_size": "12x12",
+    "closest_existing": "G06",
+    "median_dist_to_existing": 0.245,
+    "medoid_raw_id": "P014_L_L06_R11",
+    "sample_folios": "12v:L6, 105r:L3, 17v:L1, 198r:L3, 84v:L1, 22r:L4"
+  },
+  {
+    "candidate_id": "NEW_13",
+    "count": 71,
+    "pct_of_unseen_pool": 1.17,
+    "median_size": "23x13",
+    "closest_existing": "G14",
+    "median_dist_to_existing": 0.25,
+    "medoid_raw_id": "P037_L_L05_R06",
+    "sample_folios": "35v:L5, 23r:L10, 17v:L4, 19v:L1, 44r:L12, 42v:L5"
+  },
+  {
+    "candidate_id": "NEW_14",
+    "count": 71,
+    "pct_of_unseen_pool": 1.17,
+    "median_size": "12x13",
+    "closest_existing": "G13",
+    "median_dist_to_existing": 0.258,
+    "medoid_raw_id": "P166_L_L07_R09",
+    "sample_folios": "164v:L7, 202r:L7, 5v:L11, 2r:L6, 13v:L1, 108r:L4"
+  },
+  {
+    "candidate_id": "NEW_15",
+    "count": 71,
+    "pct_of_unseen_pool": 1.17,
+    "median_size": "19x20",
+    "closest_existing": "G06",
+    "median_dist_to_existing": 0.259,
+    "medoid_raw_id": "P049_R_L03_R05",
+    "sample_folios": "48r:L3, 123r:L4, 45r:L9, 95r:L1, 18r:L9, 147v:L5"
+  },
+  {
+    "candidate_id": "NEW_16",
+    "count": 71,
+    "pct_of_unseen_pool": 1.17,
+    "median_size": "13x15",
+    "closest_existing": "G19",
+    "median_dist_to_existing": 0.255,
+    "medoid_raw_id": "P166_L_L09_R12",
+    "sample_folios": "164v:L9, 146v:L9, 101r:L10, 62r:L6, 171r:L2, 11r:L6"
+  },
+  {
+    "candidate_id": "NEW_17",
+    "count": 68,
+    "pct_of_unseen_pool": 1.12,
+    "median_size": "27x18",
+    "closest_existing": "G34",
+    "median_dist_to_existing": 0.249,
+    "medoid_raw_id": "P012_L_L04_R11",
+    "sample_folios": "10v:L4, 87v:L9, 105v:L9, 140r:L2, 86r:L1, 217v:L8"
+  },
+  {
+    "candidate_id": "NEW_18",
+    "count": 65,
+    "pct_of_unseen_pool": 1.07,
+    "median_size": "11x15",
+    "closest_existing": "G26",
+    "median_dist_to_existing": 0.253,
+    "medoid_raw_id": "P161_L_L04_R13",
+    "sample_folios": "159v:L4, 104v:L3, 198r:L3, 40v:L6, 5v:L12, 117r:L3"
+  },
+  {
+    "candidate_id": "NEW_19",
+    "count": 64,
+    "pct_of_unseen_pool": 1.05,
+    "median_size": "14x14",
+    "closest_existing": "G46B",
+    "median_dist_to_existing": 0.258,
+    "medoid_raw_id": "P049_R_L04_R15",
+    "sample_folios": "48r:L4, 17r:L9, 151v:L4, 196r:L1, 168v:L7, 102v:L2"
+  },
+  {
+    "candidate_id": "NEW_20",
+    "count": 60,
+    "pct_of_unseen_pool": 0.99,
+    "median_size": "32x12",
+    "closest_existing": "G35",
+    "median_dist_to_existing": 0.257,
+    "medoid_raw_id": "P074_R_L08_R12",
+    "sample_folios": "73r:L8, 64v:L10, 85v:L5, 116r:L1, 67v:L10, 93r:L5"
   }
 ]

@@ -209,29 +209,12 @@ def _build_human_queue_and_quests(base: Path, stage2_manifest: dict) -> tuple[li
         dr.rectangle([max(0, bx0 - 1), max(0, by0 - 1), min(out_w - 1, bx1 + 1), min(out_h - 1, by1 + 1)], outline=box_rgb, width=2)
         return _encode_webp_uri(np.array(pil), quality=82)
 
-    # Current audit state & paleographic cues from human-in-the-loop sessions
-    status_meta = {
-        "NEW_01": ("queued_promote", "Queued → G57", "Reversed F-hook; 6/6 consistent matches approved."),
-        "NEW_02": ("queued_promote", "Queued → G58", "B / double-triangle sign; check whether NEW_13 merges here."),
-        "NEW_03": ("queued_promote", "Queued → G59", "Flat right-angled wedge; 6/6 consistent matches approved."),
-        "NEW_04": ("queued_promote", "Queued → G60", "Wide twin-loop sign; 6/6 consistent matches approved."),
-        "NEW_05": ("queued_promote", "Queued → G61", "Circle + wedge compound; 6/6 consistent matches approved."),
-        "NEW_06": ("queued_promote", "Queued → G62", "Hooked Y-stem; 6/6 consistent matches approved."),
-        "NEW_07": ("queued_fix", "Queued Fix → G17", "Miniature ( · ) eyes (8–9 px) missed Step 3b floor; lowering to ≥8 px."),
-        "NEW_08": ("queued_split", "Queued Split → ·)", "False Step 3b-1 merge of ∇ + ·); splitting to promote standalone ·)."),
-        "NEW_09": ("skipped_mixed", "Skipped (Mixed)", "Mixed touching ∇+) pairs + loop-stem; yielded crisp open-4 (186r L9) + ∀ flag."),
-        "NEW_10": ("pending_review", "Needs Review", "Dotted circle motif (o:) — check consistency & compare with NEW_14."),
-        "NEW_11": ("pending_review", "Needs Review", "Tall ornate cross-loop sign (22×23) — distinct standalone candidate."),
-        "NEW_12": ("pending_review", "Needs Review", "Dotted-i inside stepped frame (22×22) — crisp iconic candidate."),
-        "NEW_13": ("pending_review", "Needs Review", "Double-triangle B-shape — visually very close to NEW_02 (merge candidate?)."),
-        "NEW_14": ("pending_review", "Needs Review", "Twin dotted-circle motif (o:o) — single ligature or paired NEW_10?"),
-        "NEW_15": ("pending_review", "Needs Review", "Wide horizontal hooked bar (22×13) — check stroke consistency."),
-        "NEW_16": ("pending_review", "Needs Review", "Compact open crescent (12×12) — distinct from G05 / G11 or variant?"),
-        "NEW_17": ("pending_review", "Needs Review", "Arched canopy over inner dot (21×13) — check consistency vs G17."),
-        "NEW_18": ("pending_review", "Needs Review", "Square-backed open G-hook (13×16) — crisp recurring standalone."),
-        "NEW_19": ("pending_review", "Needs Review", "Tiny tight crescent/arch (10×11) — variant of G05/G03 or distinct?"),
-        "NEW_20": ("pending_review", "Needs Review", "Compact twin-arch / looped-M (18×14) — check against G16 / G22."),
-    }
+    # Load live variant watchlist counts if available
+    vw_path = stage2 / "variant_watchlist.json"
+    vw_items = json.loads(vw_path.read_text(encoding="utf-8")) if vw_path.exists() else []
+    horned_items = [x for x in vw_items if x.get("variant_family") == "G01_HORNED_A"]
+    horned_fin = sum(1 for x in horned_items if x.get("is_line_final"))
+    eye_var_items = [x for x in vw_items if x.get("variant_family") == "EYE_MULTI_DOT"]
 
     human_queue = []
     for c in cands:
@@ -278,24 +261,39 @@ def _build_human_queue_and_quests(base: Path, stage2_manifest: dict) -> tuple[li
                     "thumb": render_context_crop(t_best, box_rgb=(22, 163, 74)),
                 })
 
-        st_code, st_label, cue = status_meta.get(cid, ("pending_review", "Needs Review", "Unseen recurring cluster."))
+        near_id = c["closest_existing"]
+        med_d = float(c["median_dist_to_existing"])
+        cue = (
+            f"Batch 2 unseen cluster ({c['count']}×, median {c['median_size']} px) — "
+            f"nearest verified exemplar is {near_id} (d={med_d:.2f}). Verify consistency across all 4 folios."
+        )
         human_queue.append({
             "candidate_id": cid,
             "count": int(c["count"]),
             "pct_of_unseen_pool": float(c["pct_of_unseen_pool"]),
             "median_size": c["median_size"],
-            "closest_existing": c["closest_existing"],
-            "median_dist_to_existing": float(c["median_dist_to_existing"]),
-            "status": st_code,
-            "status_label": st_label,
+            "closest_existing": near_id,
+            "median_dist_to_existing": med_d,
+            "status": "pending_review",
+            "status_label": "Needs Review",
             "cue": cue,
             "samples": samples_out,
         })
 
-    # Build 3 Daily Quest Sets: 4 high-priority tokens + 1 suspicious validation token each
-    def build_suspicious_card(sid: str, title: str, badge: str, primary_rid: str, alt_rid: str | None, summary: str, question: str) -> dict:
-        t1 = by_id.get(primary_rid)
-        t2 = by_id.get(alt_rid) if alt_rid else None
+    # Helper to find a clean token by exact raw_id or fallback (folio, line)
+    def find_tok(rid: str, fallback_fol: str | None = None, fallback_line: int | None = None, min_w: int = 1):
+        if rid in by_id:
+            return by_id[rid]
+        if fallback_fol and fallback_line is not None:
+            c_list = [
+                t for t in toks
+                if t["folio_guess"] == fallback_fol and t["line_idx"] == fallback_line and t["w"] >= min_w
+            ]
+            if c_list:
+                return max(c_list, key=lambda x: x["w"] * x["h"])
+        return None
+
+    def build_suspicious_card(sid: str, title: str, badge: str, t1: dict | None, t2: dict | None, summary: str, question: str) -> dict:
         crops = []
         if t1:
             crops.append({
@@ -315,59 +313,59 @@ def _build_human_queue_and_quests(base: Path, stage2_manifest: dict) -> tuple[li
             "id": sid,
             "title": title,
             "badge": badge,
-            "primary_ref": f"{t1['folio_guess']} L{t1['line_idx']}" if t1 else primary_rid,
+            "primary_ref": f"{t1['folio_guess']} L{t1['line_idx']}" if t1 else sid,
             "summary": summary,
             "question": question,
             "crops": crops,
         }
 
-    daily_quests = [
-        {
-            "quest_id": "Q1",
-            "title": "Quest 1 — Dotted Motifs & Ornate Signs",
-            "subtitle": "Validate NEW_10–NEW_13 (371 tokens) + Double-Dot Eye Variant",
-            "token_ids": ["NEW_10", "NEW_11", "NEW_12", "NEW_13"],
-            "suspicious": build_suspicious_card(
-                "SUSP_EYE_DOUBLEDOT",
-                "125r L3 Double-Dot Eye ( : ) vs. Standard 1r L2 G17 ( · )",
-                "Eye-Variant Watchlist",
-                "P126_R_L03_R04",
-                "P001_L02_R05",
-                "125r L3 encloses two vertically stacked dots ( : ) between opposing arcs — the only instance like this in 447 folios, shown beside Folio 1r's standard single-dot G17 ( · ).",
-                "Keep 125r L3 flagged on the eye-variant watchlist as a rare/unique iteration of G17, or treat it as a scribal slip/broken pupil?",
-            ),
-        },
-        {
-            "quest_id": "Q2",
-            "title": "Quest 2 — Twin Motifs & Compact Arcs",
-            "subtitle": "Validate NEW_14–NEW_17 (329 tokens) + Horned ∀ Line-Final Variant",
-            "token_ids": ["NEW_14", "NEW_15", "NEW_16", "NEW_17"],
-            "suspicious": build_suspicious_card(
-                "SUSP_G01_HORNED",
-                "2v L5 & 195r L4 Horned Upside-Down A (∀)",
-                "G01 Line-Final Watchlist",
-                "P004_L_L05_R10",
-                "P196_R_L04_R07",
-                "40 confirmed G01 tokens have closed triangles with protruding top horns; identical predecessors to flat ∇ (p=0.54) but 6.7× higher line-final rate (20% vs 3%).",
-                "Treat ∀ as a line-final scribal flourish of G01, or promote it to a separate G01B sign?",
-            ),
-        },
-        {
-            "quest_id": "Q3",
-            "title": "Quest 3 — Final Top-20 Sweep",
-            "subtitle": "Validate NEW_18–NEW_20 + NEW_02/NEW_13 Check + 72r L8 Anomaly",
-            "token_ids": ["NEW_18", "NEW_19", "NEW_20", "NEW_02"],
-            "suspicious": build_suspicious_card(
-                "SUSP_72R_L8",
-                "72r L8 Singular Ending Anomaly (P073_R_L08_R06)",
-                "Isolated Anomaly Watchlist",
-                "P073_R_L08_R06",
-                "P015_L_L02_R01",
-                "Quarantined during the G46→G03 audit because its ending glyph diverged from all other G46→G03 pairs (shown beside 13v L2 flagged token).",
-                "Keep isolated until matching endings appear across later batches, or categorize as a scribal slip?",
-            ),
-        },
+    # Build 5 rotating Daily Quests (4 high-priority Batch 2 tokens + 1 suspicious watchlist token each)
+    susp_pool = [
+        build_suspicious_card(
+            "SUSP_EYE_DOUBLEDOT",
+            "125r L3 Double-Dot Eye ( : ) vs. Standard 1r L2 G17 ( · )",
+            f"Eye Watchlist ({len(eye_var_items)} flagged)",
+            find_tok("P126_R_L03_R04", "125r", 3, min_w=22),
+            find_tok("P001_L02_R05", "1r", 2, min_w=20),
+            f"125r L3 encloses two vertically stacked dots ( : ) inside opposing arcs ({len(eye_var_items)} multi-dot eye candidates flagged across 447 folios), shown beside standard Folio 1r G17 ( · ).",
+            "Keep flagged on the eye-variant watchlist as a rare iteration of G17, or treat as a scribal slip/broken pupil?",
+        ),
+        build_suspicious_card(
+            "SUSP_G01_HORNED",
+            "2v L5 & 195r L4 Horned Upside-Down A (∀)",
+            f"G01 Watchlist ({len(horned_items)} flagged)",
+            find_tok("P004_L_L05_R10", "2v", 5, min_w=12),
+            find_tok("P196_R_L04_R07", "195r", 4, min_w=14),
+            f"{len(horned_items)} confirmed G01 tokens have closed triangles with protruding top horns ({horned_fin} line-final, {100.0*horned_fin/max(1,len(horned_items)):.1f}% vs ~3% for flat ∇).",
+            "Keep ∀ flagged as a line-final scribal flourish of G01, or split out a dedicated G01B sign?",
+        ),
+        build_suspicious_card(
+            "SUSP_72R_L8",
+            "72r L8 Singular Ending Anomaly vs. 13v L2 Flagged Token",
+            "Isolated Anomaly Watchlist",
+            find_tok("P073_R_L08_R06", "72r", 8),
+            find_tok("P015_L_L02_R01", "13v", 2),
+            "Quarantined during the G46→G03 audit because its ending glyph diverged from all other G46→G03 pairs (shown beside 13v L2 flagged token).",
+            "Keep isolated until matching endings appear across later batches, or categorize as a scribal slip?",
+        ),
     ]
+
+    daily_quests = []
+    for qi in range(0, min(20, len(human_queue)), 4):
+        chunk = human_queue[qi : qi + 4]
+        if not chunk:
+            continue
+        q_num = (qi // 4) + 1
+        ids = [x["candidate_id"] for x in chunk]
+        tok_sum = sum(x["count"] for x in chunk)
+        sp = susp_pool[(q_num - 1) % len(susp_pool)]
+        daily_quests.append({
+            "quest_id": f"Q{q_num}",
+            "title": f"Quest {q_num} — {ids[0]}–{ids[-1]} (Batch 2)",
+            "subtitle": f"Validate {ids[0]}–{ids[-1]} ({tok_sum:,} tokens) + {sp['badge']}",
+            "token_ids": ids,
+            "suspicious": sp,
+        })
 
     return human_queue, daily_quests
 
