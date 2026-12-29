@@ -325,16 +325,16 @@ def _build_human_queue_and_quests(base: Path, stage2_manifest: dict) -> tuple[li
         {
             "quest_id": "Q1",
             "title": "Quest 1 — Dotted Motifs & Ornate Signs",
-            "subtitle": "Validate NEW_10–NEW_13 (371 tokens) + Colon-Eye Variant",
+            "subtitle": "Validate NEW_10–NEW_13 (371 tokens) + Double-Dot Eye Variant",
             "token_ids": ["NEW_10", "NEW_11", "NEW_12", "NEW_13"],
             "suspicious": build_suspicious_card(
-                "SUSP_EYE_COLON",
-                "125r L3 ( : ) Colon-Eye vs. 3r L12 ∇ :)",
+                "SUSP_EYE_DOUBLEDOT",
+                "125r L3 Double-Dot Eye ( : ) vs. Standard 1r L2 G17 ( · )",
                 "Eye-Variant Watchlist",
                 "P126_R_L03_R04",
-                "P004_R_L12_R04",
-                "125r L3 shows a unique double-dot ( : ) inside the eye arcs; 3r L12 shows a faint double-dot/break inside ·).",
-                "Keep both flagged on the eye-variant watchlist as rare scribal variants, or split out a dedicated double-dot eye class?",
+                "P001_L02_R05",
+                "125r L3 encloses two vertically stacked dots ( : ) between opposing arcs — the only instance like this in 447 folios, shown beside Folio 1r's standard single-dot G17 ( · ).",
+                "Keep 125r L3 flagged on the eye-variant watchlist as a rare/unique iteration of G17, or treat it as a scribal slip/broken pupil?",
             ),
         },
         {
