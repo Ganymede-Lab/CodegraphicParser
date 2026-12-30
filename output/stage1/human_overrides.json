@@ -1,0 +1,137 @@
+{
+  "token_overrides": {
+    "P003_L_L04_R10": {
+      "folio": "1v",
+      "line": 4,
+      "rtl": 10,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 (compact 14x12 closed wedge; hog=0.189, IoU=0.66, d=0.200)"
+    },
+    "P003_L_L06_R12": {
+      "folio": "1v",
+      "line": 6,
+      "rtl": 12,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 (1v L6 R12, 15x12, prior d=0.1889)"
+    },
+    "P003_L_L09_R05": {
+      "folio": "1v",
+      "line": 9,
+      "rtl": 5,
+      "canonical_id": "G01",
+      "review_confidence": "medium",
+      "note": "Human-reviewed keep at medium (messy scribal hand, uncertain G01; 15x15, d=0.2183)"
+    },
+    "P003_R_L03_R18": {
+      "folio": "2r",
+      "line": 3,
+      "rtl": 18,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 (2r L3 R18, 14x18, prior d=0.2124)"
+    },
+    "P004_L_L01_R09": {
+      "folio": "2v",
+      "line": 1,
+      "rtl": 9,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 (2v L1 R9, 14x12, prior d=0.2161)"
+    },
+    "P004_L_L01_R16": {
+      "folio": "2v",
+      "line": 1,
+      "rtl": 16,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 (2v L1 R16, 14x13, prior d=0.1903)"
+    },
+    "P004_L_L05_R10": {
+      "folio": "2v",
+      "line": 5,
+      "rtl": 9,
+      "canonical_id": "G01A",
+      "review_confidence": "high",
+      "note": "Human-flagged deliberate upside-down A (\u2200) \u2014 matches G01_HORNED_A watchlist (35 flagged, 22.9% line-final vs 3% for flat \u2207)."
+    },
+    "P005_R_L06_R02": {
+      "folio": "4r",
+      "line": 6,
+      "rtl": 2,
+      "canonical_id": "G31",
+      "review_confidence": "high",
+      "use_as_seed": true,
+      "note": "Human-verified G31 flagged-descender stem (4r L6 R2, 16x15; moved from G01 med)."
+    },
+    "P005_R_L07_R11": {
+      "folio": "4r",
+      "line": 7,
+      "rtl": 11,
+      "canonical_id": "G31",
+      "review_confidence": "high",
+      "use_as_seed": true,
+      "note": "Human-verified G31 flagged-descender stem (4r L7 R11, 17x14; moved from G01 med)."
+    },
+    "P005_R_L10_R03": {
+      "folio": "4r",
+      "line": 10,
+      "rtl": 3,
+      "canonical_id": "G31",
+      "review_confidence": "high",
+      "use_as_seed": true,
+      "note": "Human-verified G31 flagged-descender stem (4r L10 R3, 15x15; moved from G01 med)."
+    },
+    "P001_L02_R13": {
+      "folio": "1r",
+      "line": 2,
+      "rtl": 13,
+      "canonical_id": "UNMATCHED_V",
+      "review_confidence": "needs_human",
+      "note": "Ejected from G31 (v-like token, not a triangular flagged stem)."
+    }
+  },
+  "group_decisions": {
+    "G61": {
+      "action": "retire_and_split",
+      "note": "Touching pair of existing signs (G01 -> G06 / G01 -> G05) merged due to frequent adjacency; retire G61 and split touching pairs."
+    },
+    "G12": {
+      "action": "retire_and_redistribute",
+      "folio1r_remaps": {
+        "P001_L05_R02": "G02",
+        "P001_L09_R14": "G02",
+        "P001_L03_R10": "G06",
+        "P001_L09_R12": "needs_human"
+      },
+      "note": "No unique corpus tokens to preserve (212 matched G02 \u00b7), 41 matched G06 o, 0 matched U-cup P001_L09_R12)."
+    },
+    "G01A": {
+      "action": "spin_out_from_G01",
+      "parent": "G01",
+      "short_name": "Horned Upside-Down A (\u2200)",
+      "seed_raw_ids": [
+        "P004_L_L05_R10"
+      ],
+      "note": "Keep G01 for flat closed wedge (\u2207); spin out deliberate horned upside-down A (\u2200) into G01A (seeded from 2v L5 R9 + crisp G01_HORNED_A watchlist tokens)."
+    },
+    "G31": {
+      "action": "rebuild_seeds",
+      "seed_raw_ids": [
+        "P001_L02_R02",
+        "P005_R_L06_R02",
+        "P005_R_L07_R11",
+        "P005_R_L10_R03"
+      ],
+      "ejected_raw_ids": [
+        "P001_L02_R13"
+      ],
+      "note": "Clean G31 (Short Flagged Stem) to upper-left triangular flag + descending right stem; eject v-shaped 1r L2 R13."
+    }
+  },
+  "pipeline_fixes_queued": [
+    "Clean G06 Folio 1r seeds: remove non-rings 1r L4 R9 (double-arc) and 1r L9 R10/R11 (open arches).",
+    "Extend Priority-2 split-eye merger to catch G02 -> CAND_G19 (dx <= 3, comb_w <= 24) into G17 (13 split eyes found)."
+  ]
+}

@@ -154,9 +154,41 @@ def run_rematch_v2() -> None:
     for cid, lst in sorted(padded_fix_seeds.items()):
         print(f"  Harvested {len(lst)} tight unpadded seeds for {cid}")
 
+    # Load human_overrides.json (persistent token overrides + human-verified crisp seeds)
+    ov_path = stage1 / "human_overrides.json"
+    human_ov = json.loads(ov_path.read_text(encoding="utf-8")) if ov_path.exists() else {}
+    tok_overrides = human_ov.get("token_overrides", {})
+    by_rid_tok = {t["raw_id"]: t for t in toks}
+
+    # Add human-verified crisp seeds for G31, G01 (compact 14x12), and G01A (horned ∀)
+    human_extra_seeds: Dict[str, List[Tuple[np.ndarray, int, int]]] = defaultdict(list)
+    for cid, lst in padded_fix_seeds.items():
+        human_extra_seeds[cid].extend(lst)
+
+    # Human-verified G31 seeds + compact G01 seeds
+    for rid, info in tok_overrides.items():
+        if rid in by_rid_tok and (info.get("use_as_seed") or (info.get("canonical_id") == "G01" and info.get("review_confidence") == "high" and rid in ("P003_L_L04_R10", "P003_L_L06_R12"))):
+            t = by_rid_tok[rid]
+            im = _load_folio_gray(root, t["folio_guess"], fol_cache)
+            cr = im[t["y"] : t["y"] + t["h"], t["x"] : t["x"] + t["w"]]
+            if cr.size > 0:
+                human_extra_seeds[info["canonical_id"]].append((cr, t["w"], t["h"]))
+
+    # Crisp horned ∀ seeds for G01A from variant_watchlist.json (top_gap >= 0.30, mid_top <= 0.15)
+    vw_path = stage2 / "variant_watchlist.json"
+    if vw_path.exists():
+        for w_item in json.loads(vw_path.read_text(encoding="utf-8")):
+            if w_item.get("variant_family") == "G01_HORNED_A" and w_item["raw_id"] in by_rid_tok:
+                note = w_item.get("note", "")
+                if "top_gap=0.3" in note or "top_gap=0.4" in note or "top_gap=0.6" in note:
+                    t = by_rid_tok[w_item["raw_id"]]
+                    im = _load_folio_gray(root, t["folio_guess"], fol_cache)
+                    cr = im[t["y"] : t["y"] + t["h"], t["x"] : t["x"] + t["w"]]
+                    if cr.size > 0:
+                        human_extra_seeds["G01A"].append((cr, t["w"], t["h"]))
+
     # Temporarily bypass padded promoted_crops for those 5 signs during bank construction
-    # by building the bank cleanly using tight seeds for PADDED_THUMB_SIGNS
-    bank1 = _build_clean_bank(root, padded_fix_seeds, max_per_sign=5)
+    bank1 = _build_clean_bank(root, human_extra_seeds, max_per_sign=5)
     print(f"Pass 1 crisp bank: {len(bank1['cids'])} exemplars across {len(set(bank1['cids']))} signs")
     res1 = match_batch_v2(sv_all, hv_all, bin_all, dt_all, w_all, h_all, bank1)
 
@@ -171,7 +203,7 @@ def run_rematch_v2() -> None:
             cands_by_cid[cid].append((m["v2_dist"], idx))
 
     extra_seeds: Dict[str, List[Tuple[np.ndarray, int, int]]] = defaultdict(list)
-    for cid, lst in padded_fix_seeds.items():
+    for cid, lst in human_extra_seeds.items():
         extra_seeds[cid].extend(lst)
     for cid, lst in cands_by_cid.items():
         lst.sort()
@@ -186,23 +218,70 @@ def run_rematch_v2() -> None:
             if len(extra_seeds[cid]) >= 6:
                 break
 
-    bank2 = _build_clean_bank(root, extra_seeds, max_per_sign=4)
+    bank2 = _build_clean_bank(root, extra_seeds, max_per_sign=5)
     print(f"Pass 2 crisp bank: {len(bank2['cids'])} exemplars across {len(set(bank2['cids']))} signs")
     res2 = match_batch_v2(sv_all, hv_all, bin_all, dt_all, w_all, h_all, bank2)
     print(f"Matched all {N:,} tokens in {time.time()-t0:.1f}s")
 
-    # Apply updated assignments (preserving Folio 1r gold ground truth & isolated watchlist holds)
-    g05_ex_mask = bank2["cids"] == "G05"
+    # Load refreshed Folio 1r gold ground truth from folio1r_resolved_tokens.json
+    f1_gold = {t["raw_id"]: t for t in json.loads((stage1 / "folio1r_resolved_tokens.json").read_text(encoding="utf-8"))}
+
+    # Helper for G01A horned top-gap check (keeps flat ∇ out of G01A)
+    def has_top_horns(cr: np.ndarray) -> bool:
+        if cr.shape[0] < 9 or cr.shape[1] < 9:
+            return False
+        _, bw = cv2.threshold(cr, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+        ncc, lab, st, _ = cv2.connectedComponentsWithStats(bw)
+        if ncc < 2:
+            return False
+        main_i = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+        m = (lab == main_i).astype(np.uint8)
+        ys, xs = np.where(m > 0)
+        if len(xs) == 0:
+            return False
+        m = m[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
+        H_m, W_m = m.shape
+        if H_m < 9 or W_m < 9:
+            return False
+        top = m[: max(3, int(round(0.22 * H_m))), :]
+        cxs = np.where(top.any(axis=0))[0]
+        if len(cxs) < 3:
+            return False
+        gap_frac = 1.0 - (len(cxs) / max(1, cxs[-1] - cxs[0] + 1))
+        mid_top = float(top[:, int(0.35 * W_m) : max(int(0.35 * W_m) + 1, int(0.65 * W_m))].mean())
+        return gap_frac >= 0.14 and mid_top <= 0.35
+
     old_conf_cnt = sum(1 for t in toks if t["review_confidence"] != "needs_human")
     old_counts = Counter(t["canonical_id"] for t in toks if t["review_confidence"] != "needs_human")
 
     updated_toks: List[Dict] = []
     for idx, (t, m) in enumerate(zip(toks, res2)):
         t_new = dict(t)
-        # Preserve Folio 1r Stage-1 human-verified ground truth
+        # Sync Folio 1r Stage-1 human-verified ground truth
         if t["pdf_page"] == 2:
+            g_f1 = f1_gold.get(t["raw_id"])
+            if g_f1:
+                t_new["canonical_id"] = g_f1["canonical_id"]
+                t_new["review_confidence"] = g_f1["review_confidence"]
+                t_new["resolution_mode"] = g_f1["resolution_mode"]
+                t_new["token_class"] = g_f1.get("token_class", t_new["token_class"])
             updated_toks.append(t_new)
             continue
+
+        # Apply explicit human token overrides authoritatively
+        if t["raw_id"] in tok_overrides:
+            ov = tok_overrides[t["raw_id"]]
+            t_new["canonical_id"] = ov["canonical_id"]
+            t_new["review_confidence"] = ov["review_confidence"]
+            t_new["base_family_guesses"] = ov["canonical_id"]
+            t_new["match_dist"] = round(float(m["v2_dist"]), 4)
+            if ov["review_confidence"] == "needs_human":
+                t_new["resolution_mode"] = "UNMATCHED_CANDIDATE"
+            else:
+                t_new["resolution_mode"] = "HUMAN_VERIFIED"
+            updated_toks.append(t_new)
+            continue
+
         # Preserve human-quarantined isolated watchlist items (13v L2, 72r L8, 77r L3)
         if t.get("resolution_mode") == "ISOLATED_WATCHLIST":
             t_new["base_family_guesses"] = m["best_cid"]
@@ -214,6 +293,20 @@ def run_rematch_v2() -> None:
         best_cls = m["best_cls"]
         best_d = m["v2_dist"]
         conf = m["conf"]
+
+        # G01A (horned ∀) topological guard: if matched G01A without top horns, route to G01 instead
+        if best_cid == "G01A" and conf != "needs_human":
+            im = fol_cache[t["folio_guess"]]
+            cr = im[t["y"] : t["y"] + t["h"], t["x"] : t["x"] + t["w"]]
+            if not has_top_horns(cr):
+                best_cid = "G01"
+                best_cls = "glyph"
+                if m["second_cid"] == "G01":
+                    best_d = m["second_dist"]
+                    if best_d > V2_MED_DIST:
+                        conf = "needs_human"
+                    elif best_d > V2_HIGH_DIST:
+                        conf = "medium"
 
         # Preserve topological G03 (closed-bowl 9) vs G05 (open crescent ')') tie-breaker
         if best_cid == "G03" and conf != "needs_human" and m["second_cid"] == "G05" and m["second_dist"] <= best_d + 0.045:
@@ -247,6 +340,66 @@ def run_rematch_v2() -> None:
         t_new["base_family_guesses"] = best_cid
         t_new["match_dist"] = round(float(best_d), 4)
         updated_toks.append(t_new)
+
+    # Priority-2 Split-Eye Merge Pass: unify adjacent G02 -> G19/CAND_G19 (dx in [-4, 3], comb_w <= 24) into G17
+    by_line_upd: Dict[Tuple[int, str, int], List[Dict]] = defaultdict(list)
+    for t in updated_toks:
+        by_line_upd[(t["pdf_page"], t["side"], t["line_idx"])].append(t)
+
+    merged_eye_cnt = 0
+    final_toks: List[Dict] = []
+    for key in sorted(by_line_upd.keys()):
+        row = sorted(by_line_upd[key], key=lambda x: x["rtl_idx"])
+        out_row: List[Dict] = []
+        i = 0
+        while i < len(row):
+            if i + 1 < len(row) and key[0] != 2:
+                a, b = row[i], row[i + 1]
+                if (
+                    a["canonical_id"] == "G02"
+                    and a["review_confidence"] != "needs_human"
+                    and b["canonical_id"] in ("G19", "CAND_G19")
+                    and b["rtl_idx"] == a["rtl_idx"] + 1
+                ):
+                    dx = a["x"] - (b["x"] + b["w"])
+                    mx0, my0 = min(a["x"], b["x"]), min(a["y"], b["y"])
+                    mx1, my1 = max(a["x"] + a["w"], b["x"] + b["w"]), max(a["y"] + a["h"], b["y"] + b["h"])
+                    mw, mh = mx1 - mx0, my1 - my0
+                    if -4 <= dx <= 3 and mw <= 24 and mh <= 22:
+                        m_area = a["area"] + b["area"]
+                        out_row.append(
+                            {
+                                **a,
+                                "raw_id": f"{a['raw_id']}+{b['raw_id'].split('_')[-1]}",
+                                "canonical_id": "G17",
+                                "token_class": "glyph",
+                                "parent_crop_id": f"{a['raw_id']}|{b['raw_id']}",
+                                "resolution_mode": "MERGE_SPLIT_SIGN",
+                                "base_family_guesses": "G02+G19",
+                                "review_confidence": "medium",
+                                "x": mx0,
+                                "y": my0,
+                                "w": mw,
+                                "h": mh,
+                                "area": m_area,
+                                "ink_ratio": round(m_area / max(1, mw * mh), 3),
+                                "match_dist": round(min(float(a["match_dist"]), float(b["match_dist"])), 4),
+                            }
+                        )
+                        merged_eye_cnt += 1
+                        i += 2
+                        continue
+            out_row.append(row[i])
+            i += 1
+        n_r = len(out_row)
+        for new_rtl, rec in enumerate(out_row, start=1):
+            rec["rtl_idx"] = new_rtl
+            rec["ltr_idx"] = n_r - new_rtl + 1
+            final_toks.append(rec)
+
+    if merged_eye_cnt:
+        print(f"  Priority-2 Split-Eye guard merged {merged_eye_cnt} split G02 -> (CAND_)G19 pairs into G17")
+    updated_toks = final_toks
 
     # Save updated corpus_tokens.csv & corpus_tokens.json
     fieldnames = list(updated_toks[0].keys())

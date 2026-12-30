@@ -203,6 +203,7 @@ def build_folio_assets() -> None:
                     prev_cid,
                     next_cid,
                     pos_flag,
+                    t["raw_id"],
                 ],
             ))
 
@@ -212,7 +213,7 @@ def build_folio_assets() -> None:
         s_payload = {
             "cid": cid,
             "count": len(rows_sorted),
-            "cols": ["fol", "ln", "rtl", "x", "y", "w", "h", "c", "d", "prev", "next", "pos"],
+            "cols": ["fol", "ln", "rtl", "x", "y", "w", "h", "c", "d", "prev", "next", "pos", "id"],
             "rows": rows_sorted,
         }
         spath = signs_dir / f"{cid}.json"

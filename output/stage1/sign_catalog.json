@@ -1,9 +1,16 @@
 {
   "G01": {
     "short_name": "Closed Wedge (∇)",
-    "description": "Downward-pointing triangular wedge with flat top bar and right vertical leg (horned ∀ variants flagged on watchlist).",
+    "description": "Downward-pointing flat-topped triangular wedge with right vertical leg (deliberate horned ∀ tokens spun out to G01A).",
     "keywords": "wedge delta triangle nabla upside down A G01",
     "status": "folio1r",
+    "token_class": "glyph"
+  },
+  "G01A": {
+    "short_name": "Horned Upside-Down A (∀)",
+    "description": "Closed downward triangle with deliberately protruding upper horns (∀); spun out from G01 anchored on 2v L5 R9 (P004_L_L05_R10), strongly line-final biased.",
+    "keywords": "upside down A horned wedge forall ∀ split G01A G01",
+    "status": "split",
     "token_class": "glyph"
   },
   "G02": {
@@ -36,7 +43,7 @@
   },
   "G06": {
     "short_name": "Closed Oval (o)",
-    "description": "Compact hollow circle/oval ring with even stroke weight; third most frequent confirmed sign.",
+    "description": "Compact hollow closed oval/ring (o); unified with former G12 ring P001_L03_R10 and cleaned of Folio 1r non-ring seeds.",
     "keywords": "oval circle ring o zero loop round G06",
     "status": "folio1r",
     "token_class": "glyph"
@@ -73,13 +80,6 @@
     "short_name": "Wide Right Crescent",
     "description": "Taller open right-facing curve; strong line-initial bias (2.68x).",
     "keywords": "crescent wide right curve arc initial G11",
-    "status": "folio1r",
-    "token_class": "glyph"
-  },
-  "G12": {
-    "short_name": "Ring / Dotted-Arc Mix",
-    "description": "Folio 1r rounded ring/loop cluster (currently mixes o and standalone ·) pending upcoming standalone ·) promotion).",
-    "keywords": "ring oval o dotted arc mix G12",
     "status": "folio1r",
     "token_class": "glyph"
   },
@@ -218,7 +218,7 @@
   },
   "G31": {
     "short_name": "Short Flagged Stem",
-    "description": "Compact right vertical stem carrying a small left triangular flag.",
+    "description": "Upper-left triangular flag perched on a descending right vertical stem; rebuilt from 1r L2 R2 + 4r L6 R2, 4r L7 R11, 4r L10 R3 (v-shaped 1r L2 R13 ejected).",
     "keywords": "flag stem triangle compact short G31",
     "status": "folio1r",
     "token_class": "glyph"
@@ -402,13 +402,6 @@
     "short_name": "Wide Twin-Loop Ribbon",
     "description": "Wide horizontal twin-loop stroke with central crossover (promoted from NEW_04, 104v L5).",
     "keywords": "twin loop ribbon wide horizontal ligature promoted G60 NEW_04",
-    "status": "promoted",
-    "token_class": "ligature"
-  },
-  "G61": {
-    "short_name": "Circle-Wedge Compound",
-    "description": "Closed oval/circle paired directly beside a pointed wedge (promoted from NEW_05, 87v L8).",
-    "keywords": "circle wedge o-wedge compound ligature promoted G61 NEW_05",
     "status": "promoted",
     "token_class": "ligature"
   },

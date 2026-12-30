@@ -148,12 +148,30 @@ Clustered `7,891` clean `UNMATCHED_CANDIDATE` tokens into 119 recurring families
 - **Per-Sign Catalog Purity Audit UI (`docs/index.html`, `output/stage2/purity_audit.json`):**
   - Added `Needs Audit` / `Unaudited` filters, `Sort: Purity (Audit First)`, per-sign purity badges (`High%`, `MedD`, `Seeds`), inline `Clean ✓ / Tighten Cutoff / Split Group / Rebuild Seed` audit buttons, `Next Group ▶` stepping, and `Copy Audit` export right inside the Sign Catalog tab.
 
+### J. Human Catalog Audit Batch 1 (`G61`, `G12`, `G06`, `G01`, `G01A`, `G31`) & Persistent Overrides Registry (`output/stage1/human_overrides.json`)
+- **Persistent Human Override & Decision Registry (`output/stage1/human_overrides.json`):**
+  - Created a structured JSON registry read directly by `src/stage2_rematch_v2.py` so every manual token promotion/reassignment/ejection and group-level decision survives future re-matching runs.
+- **Retired Non-Unique / Touching-Pair Groups (`61 → 60` active signs):**
+  - **`G61` Retired (`retire_and_split`):** Visual audit confirmed `G61` is a touching-pair merge of existing signs (`G01 → G06` / `G01 → G05`), not a standalone sign. Removed `G61` from `sign_catalog.json`, `promoted_crops/G61.png`, and `docs/folios/signs/G61.json`.
+  - **`G12` Retired (`retire_and_redistribute`):** Visual & corpus breakdown confirmed 0 unique `G12` tokens (`212` matched `G02` `·)`, `41` matched `G06` `o`, `0` matched `P001_L09_R12` `U`-cup). Remapped Folio 1r tokens (`P001_L05_R02`, `P001_L09_R14` → `G02`; `P001_L03_R10` → `G06`; `P001_L09_R12` → `needs_human`), unifying `G02` (`367 → 515` confirmed).
+- **Cleaned Folio 1r Seeds (`G06`, `G31`) & Spun Out `G01A` (`∀`):**
+  - **`G06` Seed Cleanup:** Ejected 3 non-ring Folio 1r tokens (`P001_L04_R09` double-arc `))`, `P001_L09_R10` & `P001_L09_R11` open arches `∩`) from `G06` seeds (`1,054` confirmed, `50.2% high`).
+  - **`G01` Audit & `G01A` Spin-Out (`Horned Upside-Down A (∀)`):**
+    - Promoted 5 medium `G01` tokens to `high` (`1v L4 R10` / `P003_L_L04_R10`, `1v L6 R12` / `P003_L_L06_R12`, `2r L3 R18` / `P003_R_L03_R18`, `2v L1 R9` / `P004_L_L01_R09`, `2v L1 R16` / `P004_L_L01_R16`) and locked messy scribal hand `1v L9 R5` (`P003_L_L09_R05`) at `medium`.
+    - Spun out **`G01A` (`∀`)** anchored on `2v L5 R9` (`P004_L_L05_R10`, `promoted_crops/G01A.png`) with a `has_top_horns()` topological guard keeping flat `∇` cleanly in `G01`: **`23` confirmed (`65.2% high`, `MedD=0.161`, `clean`)**, while `G01` sits at **`1,131` (`77.5% high`, `MedD=0.165`, `clean`)**.
+  - **`G31` Rebuilt (`Upside-Down Delta with Descending Leg`):** Ejected stray `v`-like Folio 1r seed `1r L2 R13` (`P001_L02_R13` → `UNMATCHED_V`, `needs_human`) and added 3 verified Folio 4r seeds (`4r L6 R2` / `P005_R_L06_R02`, `4r L7 R11` / `P005_R_L07_R11`, `4r L10 R3` / `P005_R_L10_R03`), lifting `G31` from **`2 → 347` confirmed (`72.0% high`, `MedD=0.165`, `clean`)**.
+  - **Priority-2 Split-Eye Merge:** Added `G02 → G19/CAND_G19` → `G17` post-match guard inside `stage2_rematch_v2.py` (`8` pairs merged, `G17`: `270 → 278`).
+- **Updated Stage 3 Metrics (`V = 60`, `164` crisp exemplars):**
+  - Confirmed corpus: **`13,774 / 36,447` (`37.8%`, `7,864 high`, `5,910 med`)**; strict RTL bigrams: **`5,705`**; `H(X) = 4.3791`, `H(Xt|Xt-1) = 3.2921`, **MI = `1.0614 bits`** (`z = -53.72` atomic / `-64.00` split); `G56 → G20A` PMI **`+4.952` (`NPMI +0.804`)**.
+- **Occurrences Explorer `raw_id` Support (`src/build_folio_assets.py`, `docs/index.html`):**
+  - Appended `raw_id` as the 13th column in all 60 `docs/folios/signs/{cid}.json` files and rendered exact `raw_id`s directly on Occurrences Explorer Table rows and Visual Grid cards (plus `&token={raw_id}` workbench deep links).
+
 ---
 
 ## 5. Active Queue & Next Steps
 
-1. **Per-Sign Catalog Purity Audit:** Walk through the 61 cataloged signs in **Sign Catalog & Search** using **`Sort: Purity (Audit First)`** + **`▸ Expand All Visual Occurrences`** + **`Next Group ▶`**, logging `Clean / Tighten / Split / Rebuild Seed` calls and exporting via **`Copy Audit`**.
-2. **Apply Catalog Refinements & Re-Cluster Clean Unseen Pool:** Once all 61 existing groups are human-verified pure, re-run `stage2_cluster_unseen.py` on the freshly purified `needs_human` pool (`22,871` tokens) for high-yield, zero-pollution Batch 2 promotions.
-3. **Validate Watchlist Items:** Monitor `EYE_MULTI_DOT` (`125r L3` `( : )`) and `G01_HORNED_A` (`∀`, `195r L4`) alongside the catalog sweep.
+1. **Continue Per-Sign Catalog Purity Audit:** Resume walking through `G01` medium-confidence tokens and proceed through the remaining 60 active signs (`G02`, `G03`, …) logging every override in `output/stage1/human_overrides.json`.
+2. **Apply Catalog Refinements & Re-Cluster Clean Unseen Pool:** Once existing groups are human-verified pure, re-run `stage2_cluster_unseen.py` on the freshly purified `needs_human` pool (`22,673` tokens) — and add a touching-pair splitter for retired `G61` pairs when full segmentation is next re-run.
+3. **Validate Watchlist Items:** Monitor `EYE_MULTI_DOT` (`125r L3` `( : )`) and the newly spun-out `G01A` (`∀`) group alongside the catalog sweep.
 
 
