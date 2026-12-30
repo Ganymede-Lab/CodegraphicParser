@@ -137,13 +137,23 @@ Clustered `7,891` clean `UNMATCHED_CANDIDATE` tokens into 119 recurring families
   - Supports **24-at-a-time** incremental loading (`Load 24 More`, `+96 More`, `Reset to 24`), **Table** (with RTL context `prev → sign → next`, dimensions, confidence/boundary badges, distance, and `Open ↗` workbench deep link) vs. **Visual Grid** contact-sheet toggle, filters (`All`, `High`, `Med`, `Line-Initial`, `Line-Final`, folio/neighbor search), and **Folio Order / Best Match First / Outliers First** sorting for rapid visual QA of high-distance edge cases.
 - **Documentation & Git Hygiene:** Added `notebook_paper_draft.md` and `*.notebook.md` to `.gitignore` so running Gemini Notebook paper drafts stay strictly local and out of GitHub while engineering notes live in `DEV_NOTES.md`.
 
+### I. v2 Crisp Multi-Exemplar Matcher & Per-Sign Catalog Purity Audit (`src/glyph_matcher.py`, `src/stage2_rematch_v2.py`)
+- **Critical Discovery via Visual Occurrences Explorer:** Inspecting `G61` (`1,012` occurrences) revealed that averaging 25 crops into a single `3×3`-blurred `28×28` centroid turned wide `2:1` signs into a smooth horizontal cosine "gravity well" that pulled in hundreds of unrelated wide glyphs (even at `high` confidence `d=0.146–0.156` on `1v L2 R6`, `1v L2 R12`, `1v L13 R5`) and lacked a physical scale guard (allowing `44×20 px` and `9×4 px` tokens to match `22×12 px` `G61`).
+- **v2 Crisp Multi-Exemplar Matcher (`src/glyph_matcher.py`):**
+  - Replaced blurred mean centroids with **148 crisp, un-averaged exemplars** across 61 signs (`output/stage1/exemplars_v2.npz`, taking `min` distance across crisp Folio 1r + verified tight sibling seeds; harvested exact unpadded tight crops for `G20A`, `G20B`, `G46A`, `G46B`, `G56` to avoid display-thumbnail neighbor bleed).
+  - Combined 5 complementary visual channels with hard per-channel safety gates (`high`: `v2_dist <= 0.188`, `d_hog <= 0.265`, `d_iou <= 0.42`, `max_scale <= 0.38`; `medium`: `v2_dist <= 0.228`, `d_hog <= 0.320`, `d_iou <= 0.48`, `max_scale <= 0.45`): tight-cropped `28×28` sharp stroke (`sigma=0.35`), fine 9-orientation `6×6`-cell HOG (`576-D`), binary foreground IoU, symmetric Chamfer distance, and physical scale consistency (`|log(w/w_ref)|`, `|log(h/h_ref)|`).
+- **Dramatic Purity & Information-Theory Improvement (`src/stage2_rematch_v2.py`):**
+  - `G61` purified from **`1,012 → 76`** (ejecting all 7 false `1v` tokens cleanly to `needs_human` at `d=0.29–0.46`; revealing `G61` as #2 line-final lift at **`2.62×`**). `G14` purified `471 → 76`, `G60` `314 → 161`, `G15` `496 → 3` (pure nested triangles).
+  - Confirmed corpus tightened from an inflated `28,030 (76.9%)` to a **high-purity `13,584 (37.3%)`** (`7,534 high`, `6,050 med`), causing **Mutual Information to nearly double (`0.574 → 1.069 bits`)**, conditional bigram entropy to drop **`4.40 → 3.23 bits`** (`Δ = -0.85 bits`, `z = -52.3` atomic / `-67.4` split), and `G56 → G20A` PMI to sharpen to **`+4.754` (`NPMI +0.804`)**.
+- **Per-Sign Catalog Purity Audit UI (`docs/index.html`, `output/stage2/purity_audit.json`):**
+  - Added `Needs Audit` / `Unaudited` filters, `Sort: Purity (Audit First)`, per-sign purity badges (`High%`, `MedD`, `Seeds`), inline `Clean ✓ / Tighten Cutoff / Split Group / Rebuild Seed` audit buttons, `Next Group ▶` stepping, and `Copy Audit` export right inside the Sign Catalog tab.
+
 ---
 
-## 5. Active Queue & Next Steps (Batch 2)
+## 5. Active Queue & Next Steps
 
-1. **Review Fresh Batch 2 Unseen Wave (`NEW_01`–`NEW_20`, 1,571 / 6,081 unseen tokens)** via the **Daily Decipherment Quest Board (`Q1`–`Q5`)** on https://ganymede-lab.github.io/CodegraphicParser/ (or `output/stage2/needs_human_candidates_sheet.png`).
-2. **Validate Watchlist Items:** Monitor the `15` `EYE_MULTI_DOT` (e.g., `125r L3` Double-Dot Eye `( : )`) and `35` `G01_HORNED_A` (`∀`, e.g., `195r L4`) tokens in `output/stage2/variant_watchlist.csv` across Quest Cards before deciding on any `G01B` split.
-3. **Visual Audit via Occurrences Explorer:** Use **`Sort: Outliers First`** inside any cataloged sign's expandable visual occurrences table to catch misassigned high-distance tokens or hidden variants early.
-4. **Iterate Batch 2 → Batch N Promotions:** Continue expanding verified sign inventory toward the full long-tail inventory (staying spoiler-free), watching coverage climb past 85–90%+ and Zipf slope relax, then transition to general line-structure analysis.
+1. **Per-Sign Catalog Purity Audit:** Walk through the 61 cataloged signs in **Sign Catalog & Search** using **`Sort: Purity (Audit First)`** + **`▸ Expand All Visual Occurrences`** + **`Next Group ▶`**, logging `Clean / Tighten / Split / Rebuild Seed` calls and exporting via **`Copy Audit`**.
+2. **Apply Catalog Refinements & Re-Cluster Clean Unseen Pool:** Once all 61 existing groups are human-verified pure, re-run `stage2_cluster_unseen.py` on the freshly purified `needs_human` pool (`22,871` tokens) for high-yield, zero-pollution Batch 2 promotions.
+3. **Validate Watchlist Items:** Monitor `EYE_MULTI_DOT` (`125r L3` `( : )`) and `G01_HORNED_A` (`∀`, `195r L4`) alongside the catalog sweep.
 
 

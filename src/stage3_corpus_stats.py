@@ -444,8 +444,9 @@ def analyze_pass(
 
 
 def run_stage3() -> None:
-    stage2_dir = Path("/home/antigravity/rohonc-codex/output/stage2")
-    stage3_dir = Path("/home/antigravity/rohonc-codex/output/stage3")
+    root = Path(__file__).resolve().parent.parent
+    stage2_dir = root / "output/stage2"
+    stage3_dir = root / "output/stage3"
     stage3_dir.mkdir(parents=True, exist_ok=True)
 
     all_tokens = json.loads((stage2_dir / "corpus_tokens.json").read_text())

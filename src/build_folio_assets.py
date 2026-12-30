@@ -15,7 +15,7 @@ from PIL import Image
 
 def build_folio_assets() -> None:
     t0 = time.time()
-    root = Path("/home/antigravity/rohonc-codex")
+    root = Path(__file__).resolve().parent.parent
     stage1 = root / "output/stage1"
     stage2 = root / "output/stage2"
     out_root = root / "docs/folios"
@@ -87,16 +87,19 @@ def build_folio_assets() -> None:
         pp = int(fs["pdf_page"])
         sd = fs["side"]
 
-        if pp == 2:
+        webp_path = img_dir / f"{fol}.webp"
+        if webp_path.exists():
+            with Image.open(webp_path) as im_w:
+                w, h = im_w.size
+        elif pp == 2:
             g_norm = cv2.imread(str(root / "output/page_001_raw.png"), cv2.IMREAD_GRAYSCALE)
+            h, w = g_norm.shape
+            Image.fromarray(g_norm).save(webp_path, format="WEBP", quality=75)
         else:
             g_full = cv2.imread(str(file_map[(pp, sd)]), cv2.IMREAD_GRAYSCALE)
             sc = 543.0 / max(1, g_full.shape[0])
             g_norm = cv2.resize(g_full, (int(round(g_full.shape[1] * sc)), 543), interpolation=cv2.INTER_AREA)
-
-        h, w = g_norm.shape
-        webp_path = img_dir / f"{fol}.webp"
-        if not webp_path.exists():
+            h, w = g_norm.shape
             Image.fromarray(g_norm).save(webp_path, format="WEBP", quality=75)
         total_img_bytes += webp_path.stat().st_size
 

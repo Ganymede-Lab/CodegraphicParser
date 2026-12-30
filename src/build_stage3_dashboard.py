@@ -84,11 +84,20 @@ def _build_sign_catalog_entries(
         key=lambda cid: (-counts.get(cid, 0), cid),
     )
 
+    # Load v2 per-sign purity audit stats if available
+    purity_path = base / "stage2/purity_audit.json"
+    purity_map = (
+        {r["canonical_id"]: r for r in json.loads(purity_path.read_text(encoding="utf-8"))}
+        if purity_path.exists()
+        else {}
+    )
+
     entries = []
     for cid in all_cids:
         m = meta_map.get(cid, {})
         cnt = int(counts.get(cid, 0))
         pr = pos_map.get(cid, {})
+        pu = purity_map.get(cid, {})
         entries.append(
             {
                 "canonical_id": cid,
@@ -99,6 +108,14 @@ def _build_sign_catalog_entries(
                 "token_class": m.get("token_class", "glyph"),
                 "count": cnt,
                 "pct": round(100.0 * cnt / total_toks, 2),
+                "high_count": int(pu.get("high_count", 0)),
+                "med_count": int(pu.get("med_count", 0)),
+                "high_pct": float(pu.get("high_pct", 0.0)),
+                "median_dist": float(pu.get("median_dist", 0.0)),
+                "p90_dist": float(pu.get("p90_dist", 0.0)),
+                "exemplar_count": int(pu.get("exemplar_count", 0)),
+                "old_count": int(pu.get("old_count", cnt)),
+                "purity_tier": pu.get("purity_tier", "clean"),
                 "initial_lift": round(float(pr.get("initial_lift", 0.0)), 2) if pr else None,
                 "final_lift": round(float(pr.get("final_lift", 0.0)), 2) if pr else None,
                 "top_prev": [
@@ -159,12 +176,24 @@ def _build_human_queue_and_quests(base: Path, stage2_manifest: dict) -> tuple[li
 
     img_cache_full = {}
     img_cache_543 = {}
+    fol_by_key = {}
+    for r in stage2_manifest["records"]:
+        if r["is_spread"]:
+            fol_by_key[(r["pdf_page"], "L")] = r["left_folio_guess"]
+            fol_by_key[(r["pdf_page"], "R")] = r["right_folio_guess"]
+        else:
+            fol_by_key[(r["pdf_page"], "R" if r["pdf_page"] == 2 else "S")] = r["right_folio_guess"]
 
     def get_full(pp: int, sd: str):
         k = (pp, sd)
         if k not in img_cache_full:
             p = base / "page_001_raw.png" if pp == 2 else file_map[k]
-            img_cache_full[k] = cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)
+            if p.exists():
+                img_cache_full[k] = cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)
+            else:
+                fol = fol_by_key.get(k, "")
+                webp = base.parent / f"docs/folios/img/{fol}.webp"
+                img_cache_full[k] = np.array(Image.open(webp).convert("L"))
         return img_cache_full[k]
 
     def get_543(pp: int, sd: str):
@@ -392,7 +421,8 @@ def _build_human_queue_and_quests(base: Path, stage2_manifest: dict) -> tuple[li
 
 
 def build_dashboard() -> None:
-    base = Path("/home/antigravity/rohonc-codex/output")
+    root = Path(__file__).resolve().parent.parent
+    base = root / "output"
     stage1_audit = json.loads((base / "stage1/folio1r_audit_table.json").read_text())
     stage1_tokens = json.loads((base / "stage1/folio1r_resolved_tokens.json").read_text())
     stage2_manifest = json.loads((base / "stage2/spreads_manifest.json").read_text())
@@ -414,6 +444,8 @@ def build_dashboard() -> None:
         if cid in exemplar_thumbs or t["review_confidence"] == "needs_human":
             continue
         cpath = Path(t["crop_path"])
+        if not cpath.exists():
+            cpath = base / "page_001/crops" / cpath.name
         if not cpath.exists():
             continue
         img = Image.open(cpath).convert("L")
@@ -455,7 +487,8 @@ def build_dashboard() -> None:
         "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/4f72d321-5ca5-4537-82fd-0ae2f7ba64da/rohonc_corpus_dashboard.html"
     )
     project_html = base / "stage3/rohonc_corpus_dashboard.html"
-    html = artifact_html.read_text(encoding="utf-8")
+    src_html = project_html if project_html.exists() else artifact_html
+    html = src_html.read_text(encoding="utf-8")
     payload_str = json.dumps(payload, separators=(",", ":"))
     if "__DASHBOARD_PAYLOAD__" in html:
         rendered = html.replace("__DASHBOARD_PAYLOAD__", payload_str)
@@ -469,8 +502,9 @@ def build_dashboard() -> None:
             flags=re.S,
         )
         assert n_sub == 1, "Could not locate PAYLOAD assignment in dashboard HTML"
-    artifact_html.write_text(rendered, encoding="utf-8")
     project_html.write_text(rendered, encoding="utf-8")
+    if artifact_html.parent.exists():
+        artifact_html.write_text(rendered, encoding="utf-8")
     print(f"Bundled dashboard ({len(rendered):,} bytes, {len(exemplar_thumbs)} exemplar thumbs)")
 
     # Print highlights for summary
