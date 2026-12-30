@@ -1,15 +1,22 @@
 {
   "G01": {
     "short_name": "Closed Wedge (∇)",
-    "description": "Downward-pointing flat-topped triangular wedge with right vertical leg (deliberate horned ∀ tokens spun out to G01A).",
-    "keywords": "wedge delta triangle nabla upside down A G01",
+    "description": "Downward-pointing flat-topped hollow triangular wedge with right vertical leg (includes wider mid-line flat wedges formerly in G59; horned ∀ spun out to G01A; solid-filled ▼ spun out to G01B).",
+    "keywords": "wedge delta triangle nabla hollow flat upside down G01 G59",
     "status": "folio1r",
     "token_class": "glyph"
   },
   "G01A": {
     "short_name": "Horned Upside-Down A (∀)",
-    "description": "Closed downward triangle with deliberately protruding upper horns (∀); spun out from G01 anchored on 2v L5 R9 (P004_L_L05_R10), strongly line-final biased.",
+    "description": "Closed downward triangle with deliberately protruding upper horns (∀); spun out from G01 anchored on 2v L5 R9 (P004_L_L05_R10) and 2v L2 R12 (P004_L_L02_R12), strongly line-final biased.",
     "keywords": "upside down A horned wedge forall ∀ split G01A G01",
+    "status": "split",
+    "token_class": "glyph"
+  },
+  "G01B": {
+    "short_name": "Solid Filled Wedge (▼)",
+    "description": "Intentional solid-filled downward triangular wedge (▼) with no interior hollow; spun out from G01 anchored on 5r L8 R14 (P006_R_L08_R14), which sits two tokens away from hollow ∇ on the same line.",
+    "keywords": "solid filled wedge delta triangle black ▼ split G01B G01",
     "status": "split",
     "token_class": "glyph"
   },
@@ -388,13 +395,6 @@
     "short_name": "Double-Triangle B",
     "description": "Stacked twin triangular loops / B-like sign with vertical left spine (promoted from NEW_02, 168r L4).",
     "keywords": "B double triangle stacked loop promoted G58 NEW_02",
-    "status": "promoted",
-    "token_class": "glyph"
-  },
-  "G59": {
-    "short_name": "Flat Right-Angled Wedge",
-    "description": "Wide flat-topped right-angled wedge tapering sharply to the left (promoted from NEW_03, 195r L5).",
-    "keywords": "flat wedge right angle triangle wide promoted G59 NEW_03",
     "status": "promoted",
     "token_class": "glyph"
   },

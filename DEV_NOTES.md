@@ -166,12 +166,25 @@ Clustered `7,891` clean `UNMATCHED_CANDIDATE` tokens into 119 recurring families
 - **Occurrences Explorer `raw_id` Support (`src/build_folio_assets.py`, `docs/index.html`):**
   - Appended `raw_id` as the 13th column in all 60 `docs/folios/signs/{cid}.json` files and rendered exact `raw_id`s directly on Occurrences Explorer Table rows and Visual Grid cards (plus `&token={raw_id}` workbench deep links).
 
+### K. Human Catalog Audit Batch 2 (`G01B` Solid Filled Wedge Spin-Out & Selective `G59` Retirement)
+- **Spun Out `G01B` (`Solid Filled Wedge ▼`, anchored on `5r L8 R14` / `P006_R_L08_R14`):**
+  - Human review flagged `5r L8 R14` (`17×15`) as an intentional, sharply bounded solid-filled wedge sitting two tokens away from crisp hollow `G01` (`5r L8 R16`) on the exact same line (and appearing on the same folio as hollow `∇` across 70% of folios).
+  - Built a bidirectional `G01` ↔ `G01B` interior-fill topological guard in `src/stage2_rematch_v2.py` (`is_solid_filled_wedge`: `w>=13`, `h>=10`, `hole_area==0`, `solidity>=0.80`, `interior_p90_dark>=65`, midpoint-threshold pinhole check `s_holes45==0`, and deep `5×5` eroded core `>= 35 px`) plus `output/stage1/promoted_crops/G01B.png`: **`114` confirmed (`83.3% high`, `MedD=0.131`, `clean`, #5 corpus Line-Final Lift `2.07×`)**.
+- **Retired `G59` (`Flat Right-Angled Wedge`) with Zero-Outlier Selective Re-Matching (`61 → 60` active signs):**
+  - Distributional comparison showed `G59` had `0.959` predecessor cosine and `0.961` follower cosine vs. `G01` (vs. `0.762` follower cosine for distinct `G31` and `0.863` for `G01B`) and looked visually identical to `G01` across 104 same-line pairs (`12r L4`, `10v L8`, `5v L3`).
+  - Rather than blindly merging `G59` tokens into `G01`, retired `G59`, added only 1 crisp hollow wide seed (`105v L5 R13` / `P107_L_L05_R13`, `17×11`) + 1 compact hollow seed (`5v L5 R8` / `P007_L_L05_R08`, `11×12`) to `G01`, added a `w <= 21, h >= 9` physical outlier bound on `G01`/`G01B`, and re-scored all 462 former `G59` tokens from scratch: **`225` hollow wide wedges → `G01`**, **`12` solid filled wedges → `G01B`**, **`40` → `G31`**, **`8` → `G01A`**, **`27` → `G23`/`G32`/`G57`**, and **`150` non-wedge outliers cleanly ejected to `needs_human`** (15/15 worst `G59 → G01` migrations visually verified pure hollow `∇`).
+- **Additional Human Overrides (`11 → 24` total in `output/stage1/human_overrides.json`):**
+  - Reassigned `1v L9 R5` (`P003_L_L09_R05`) → `G31` (`high`); `2v L2 R12` (`P004_L_L02_R12`) → `G01A` (`high`, seed); `5r L8 R14` (`P006_R_L08_R14`) → `G01B` (`high`, seed).
+  - Promoted 10 `G01` tokens to `high` (`2v L12 R7`, `4r L12 R16`, `5r L1 R6`, `5r L11 R15`, `5r L12 R22`, `5v L5 R8`, `5v L8 R1`, `5v L8 R10`, `5v L9 R20`, `5v L10 R10`).
+  - Logged `G01_UPPER_RIGHT_ASCENDER` under `paleographic_hypotheses` (monitoring `G01` tokens with an elevated upper-right stem such as `5r L11 R15`).
+- **Updated Corpus Metrics (`V = 60`, `164` exemplars):** **`13,680 / 36,447`** confirmed (`37.5%`, `7,699 high`, `5,981 med`), **`G01` = `1,501` (`73.8% high`, `clean`)**, **`G01A` = `35`**, **`G01B` = `114` (`83.3% high`, `clean`)**, **`G31` = `237` (`clean`)**, **MI = `1.0799 bits`** (`H(Xt|Xt-1) = 3.1964`, `z = -58.89` within-line shuffled, Zipf $R^2 = 0.8051$).
+
 ---
 
 ## 5. Active Queue & Next Steps
 
-1. **Continue Per-Sign Catalog Purity Audit:** Resume walking through `G01` medium-confidence tokens and proceed through the remaining 60 active signs (`G02`, `G03`, …) logging every override in `output/stage1/human_overrides.json`.
-2. **Apply Catalog Refinements & Re-Cluster Clean Unseen Pool:** Once existing groups are human-verified pure, re-run `stage2_cluster_unseen.py` on the freshly purified `needs_human` pool (`22,673` tokens) — and add a touching-pair splitter for retired `G61` pairs when full segmentation is next re-run.
-3. **Validate Watchlist Items:** Monitor `EYE_MULTI_DOT` (`125r L3` `( : )`) and the newly spun-out `G01A` (`∀`) group alongside the catalog sweep.
+1. **Continue Per-Sign Catalog Purity Audit:** Resume walking through `G01` medium-confidence tokens (after `5v`) and proceed through the remaining 60 active signs (`G02`, `G03`, …) logging every override in `output/stage1/human_overrides.json`.
+2. **Apply Catalog Refinements & Re-Cluster Clean Unseen Pool:** Once existing groups are human-verified pure, re-run `stage2_cluster_unseen.py` on the freshly purified `needs_human` pool (`22,767` tokens) — and add a touching-pair splitter for retired `G61` pairs when full segmentation is next re-run.
+3. **Validate Watchlist & Hypotheses:** Monitor `EYE_MULTI_DOT` (`125r L3` `( : )`), `G01A` (`∀`), `G01B` (`▼`), and `G01_UPPER_RIGHT_ASCENDER` alongside the catalog sweep.
 
 

@@ -20,9 +20,9 @@
       "folio": "1v",
       "line": 9,
       "rtl": 5,
-      "canonical_id": "G01",
-      "review_confidence": "medium",
-      "note": "Human-reviewed keep at medium (messy scribal hand, uncertain G01; 15x15, d=0.2183)"
+      "canonical_id": "G31",
+      "review_confidence": "high",
+      "note": "Human-reassigned from G01 med to G31 (1v L9 R5, 15x15; messy scribal hand — not added as seed)."
     },
     "P003_R_L03_R18": {
       "folio": "2r",
@@ -90,12 +90,128 @@
       "canonical_id": "UNMATCHED_V",
       "review_confidence": "needs_human",
       "note": "Ejected from G31 (v-like token, not a triangular flagged stem)."
+    },
+    "P004_L_L02_R12": {
+      "folio": "2v",
+      "line": 2,
+      "rtl": 12,
+      "canonical_id": "G01A",
+      "review_confidence": "high",
+      "use_as_seed": true,
+      "note": "Human-reassigned from G01 med to G01A (horned upside-down A; 19x16, prior d=0.2098)."
+    },
+    "P004_L_L12_R07": {
+      "folio": "2v",
+      "line": 12,
+      "rtl": 7,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 high (2v L12 R7, 14x14, prior d=0.2005)."
+    },
+    "P005_R_L12_R16": {
+      "folio": "4r",
+      "line": 12,
+      "rtl": 16,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 high (4r L12 R16, 14x16, prior d=0.2217)."
+    },
+    "P006_R_L01_R06": {
+      "folio": "5r",
+      "line": 1,
+      "rtl": 6,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 high (5r L1 R6, 11x13, prior d=0.1912)."
+    },
+    "P006_R_L08_R14": {
+      "folio": "5r",
+      "line": 8,
+      "rtl": 14,
+      "canonical_id": "G01B",
+      "review_confidence": "high",
+      "use_as_seed": true,
+      "note": "Human-verified intentional solid filled upside-down wedge (▼); anchor seed for G01B (5r L8 R14, 17x15, sits two tokens away from crisp hollow G01 at 5r L8 R16)."
+    },
+    "P006_R_L11_R15": {
+      "folio": "5r",
+      "line": 11,
+      "rtl": 15,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 high (5r L11 R15, 12x13, prior d=0.224; note slight upper-right ascender — logged on upside-down-flag hypothesis watchlist)."
+    },
+    "P006_R_L12_R22": {
+      "folio": "5r",
+      "line": 12,
+      "rtl": 22,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 high (5r L12 R22, 10x11, prior d=0.218)."
+    },
+    "P007_L_L05_R08": {
+      "folio": "5v",
+      "line": 5,
+      "rtl": 8,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "use_as_seed": true,
+      "note": "Human-verified crisp compact G01 high (5v L5 R8, 11x12, prior d=0.207; added as compact scale seed)."
+    },
+    "P007_L_L08_R01": {
+      "folio": "5v",
+      "line": 8,
+      "rtl": 1,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 high (5v L8 R1, 13x14, prior d=0.203)."
+    },
+    "P007_L_L08_R10": {
+      "folio": "5v",
+      "line": 8,
+      "rtl": 10,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 high (5v L8 R10, 15x12, prior d=0.189)."
+    },
+    "P007_L_L09_R20": {
+      "folio": "5v",
+      "line": 9,
+      "rtl": 20,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 high (5v L9 R20, 10x11, prior d=0.185)."
+    },
+    "P007_L_L10_R10": {
+      "folio": "5v",
+      "line": 10,
+      "rtl": 10,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "note": "Human-verified G01 high (5v L10 R10, 13x11, prior d=0.201)."
+    },
+    "P107_L_L05_R13": {
+      "folio": "105v",
+      "line": 5,
+      "rtl": 13,
+      "canonical_id": "G01",
+      "review_confidence": "high",
+      "use_as_seed": true,
+      "note": "Crisp hollow wide flat wedge (105v L5 R13, 17x11) preserved as wide hollow seed for G01 after retiring G59."
     }
   },
   "group_decisions": {
     "G61": {
       "action": "retire_and_split",
       "note": "Touching pair of existing signs (G01 -> G06 / G01 -> G05) merged due to frequent adjacency; retire G61 and split touching pairs."
+    },
+    "G59": {
+      "action": "retire_and_merge_into_G01",
+      "target": "G01",
+      "seed_raw_ids": [
+        "P107_L_L05_R13"
+      ],
+      "note": "Distributional cosine vs G01 is 0.959 prev / 0.961 next and visually identical on 104 same-line pairs (just ~2-3px flatter mid-line). Retired G59 and re-matched from scratch using only 1 crisp hollow wide seed (105v L5 R13, 17x11) + G01/G01B size guard (w<=21, h>=9) so solid filled wedges route to G01B and 21-28px non-wedge outliers eject cleanly to needs_human."
     },
     "G12": {
       "action": "retire_and_redistribute",
@@ -112,9 +228,19 @@
       "parent": "G01",
       "short_name": "Horned Upside-Down A (\u2200)",
       "seed_raw_ids": [
-        "P004_L_L05_R10"
+        "P004_L_L05_R10",
+        "P004_L_L02_R12"
       ],
-      "note": "Keep G01 for flat closed wedge (\u2207); spin out deliberate horned upside-down A (\u2200) into G01A (seeded from 2v L5 R9 + crisp G01_HORNED_A watchlist tokens)."
+      "note": "Keep G01 for flat hollow closed wedge (\u2207); spin out deliberate horned upside-down A (\u2200) into G01A (seeded from 2v L5 R9, 2v L2 R12 + crisp G01_HORNED_A watchlist tokens)."
+    },
+    "G01B": {
+      "action": "spin_out_from_G01",
+      "parent": "G01",
+      "short_name": "Solid Filled Wedge (\u25bc)",
+      "seed_raw_ids": [
+        "P006_R_L08_R14"
+      ],
+      "note": "Spin out deliberate solid-filled upside-down wedge (\u25bc) from hollow G01 (\u2207), anchored on 5r L8 R14 (P006_R_L08_R14) with an eroded-interior solid-fill topological guard (w>=13, h>=11, hole_area==0, solidity>=0.80, interior_p90_dark>=65)."
     },
     "G31": {
       "action": "rebuild_seeds",
@@ -133,5 +259,12 @@
   "pipeline_fixes_queued": [
     "Clean G06 Folio 1r seeds: remove non-rings 1r L4 R9 (double-arc) and 1r L9 R10/R11 (open arches).",
     "Extend Priority-2 split-eye merger to catch G02 -> CAND_G19 (dx <= 3, comb_w <= 24) into G17 (13 split eyes found)."
+  ],
+  "paleographic_hypotheses": [
+    {
+      "id": "G01_UPPER_RIGHT_ASCENDER",
+      "status": "watching",
+      "note": "Some G01 wedges exhibit an elevated upper-right ascender/ligature (potential upside-down flag counterpart to G31's downward-descending flag, e.g. 5r L11 R15). Holding inside G01 for now until more corpus examples accumulate."
+    }
   ]
 }

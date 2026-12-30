@@ -187,6 +187,77 @@ def run_rematch_v2() -> None:
                     if cr.size > 0:
                         human_extra_seeds["G01A"].append((cr, t["w"], t["h"]))
 
+    # Helper for G01A horned top-gap check (keeps flat ∇ out of G01A)
+    def has_top_horns(cr: np.ndarray) -> bool:
+        if cr.shape[0] < 9 or cr.shape[1] < 9:
+            return False
+        _, bw = cv2.threshold(cr, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+        ncc, lab, st, _ = cv2.connectedComponentsWithStats(bw)
+        if ncc < 2:
+            return False
+        main_i = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+        m = (lab == main_i).astype(np.uint8)
+        ys, xs = np.where(m > 0)
+        if len(xs) == 0:
+            return False
+        m = m[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
+        H_m, W_m = m.shape
+        if H_m < 9 or W_m < 9:
+            return False
+        top = m[: max(3, int(round(0.22 * H_m))), :]
+        cxs = np.where(top.any(axis=0))[0]
+        if len(cxs) < 3:
+            return False
+        gap_frac = 1.0 - (len(cxs) / max(1, cxs[-1] - cxs[0] + 1))
+        mid_top = float(top[:, int(0.35 * W_m) : max(int(0.35 * W_m) + 1, int(0.65 * W_m))].mean())
+        return gap_frac >= 0.14 and mid_top <= 0.35
+
+    # Helper for G01B intentional solid-filled wedge (▼) vs hollow G01 (∇)
+    def is_solid_filled_wedge(im: np.ndarray, x: int, y: int, w: int, h: int) -> bool:
+        if w < 13 or h < 10:
+            return False
+        H_im, W_im = im.shape
+        x0, y0 = max(0, x), max(0, y)
+        x1, y1 = min(W_im, x + w), min(H_im, y + h)
+        crop = im[y0:y1, x0:x1]
+        if crop.size == 0:
+            return False
+        py0, py1 = max(0, y0 - 8), min(H_im, y1 + 8)
+        px0, px1 = max(0, x0 - 8), min(W_im, x1 + 8)
+        bg = float(np.percentile(im[py0:py1, px0:px1], 85))
+        mask = ((bg - crop.astype(np.float32)) > 45.0).astype(np.uint8)
+        cnts, hier = cv2.findContours(mask, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+        if not cnts or hier is None:
+            return False
+        outer_idx = max(range(len(cnts)), key=lambda i: cv2.contourArea(cnts[i]))
+        outer_area = cv2.contourArea(cnts[outer_idx])
+        hull_area = cv2.contourArea(cv2.convexHull(cnts[outer_idx]))
+        if hull_area <= 1.0:
+            return False
+        hole_area = sum(cv2.contourArea(cnts[i]) for i, hrow in enumerate(hier[0]) if hrow[3] == outer_idx)
+        if hole_area > 0:
+            return False
+        solidity = outer_area / hull_area
+        if solidity < 0.80:
+            return False
+        filled_mask = np.zeros_like(mask)
+        cv2.drawContours(filled_mask, [cnts[outer_idx]], -1, 1, -1)
+        eroded = cv2.erode(filled_mask, np.ones((3, 3), np.uint8), iterations=1)
+        if int(eroded.sum()) < 4:
+            return False
+        interior_p90_dark = bg - float(np.percentile(crop[eroded > 0], 90))
+        if interior_p90_dark < 65.0:
+            return False
+        # Strict midpoint-threshold pinhole check + deep 5x5 core area check (rejects small-pinhole hollow ∇)
+        ink_p10 = float(np.percentile(crop[mask > 0], 10))
+        span = max(1.0, bg - ink_p10)
+        strict_mask = (crop.astype(np.float32) < ink_p10 + 0.45 * span).astype(np.uint8)
+        _, sh = cv2.findContours(strict_mask, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+        if sh is not None and any(hrow[3] != -1 for hrow in sh[0]):
+            return False
+        er2 = cv2.erode(filled_mask, np.ones((5, 5), np.uint8), iterations=1)
+        return int(er2.sum()) >= 35
+
     # Temporarily bypass padded promoted_crops for those 5 signs during bank construction
     bank1 = _build_clean_bank(root, human_extra_seeds, max_per_sign=5)
     print(f"Pass 1 crisp bank: {len(bank1['cids'])} exemplars across {len(set(bank1['cids']))} signs")
@@ -212,9 +283,14 @@ def run_rematch_v2() -> None:
             t = toks[idx]
             if t["folio_guess"] in seen_f:
                 continue
-            seen_f.add(t["folio_guess"])
             im = fol_cache[t["folio_guess"]]
-            extra_seeds[cid].append((im[t["y"] : t["y"] + t["h"], t["x"] : t["x"] + t["w"]], t["w"], t["h"]))
+            cr = im[t["y"] : t["y"] + t["h"], t["x"] : t["x"] + t["w"]]
+            if cid == "G01A" and not has_top_horns(cr):
+                continue
+            if cid == "G01B" and not is_solid_filled_wedge(im, t["x"], t["y"], t["w"], t["h"]):
+                continue
+            seen_f.add(t["folio_guess"])
+            extra_seeds[cid].append((cr, t["w"], t["h"]))
             if len(extra_seeds[cid]) >= 6:
                 break
 
@@ -225,31 +301,6 @@ def run_rematch_v2() -> None:
 
     # Load refreshed Folio 1r gold ground truth from folio1r_resolved_tokens.json
     f1_gold = {t["raw_id"]: t for t in json.loads((stage1 / "folio1r_resolved_tokens.json").read_text(encoding="utf-8"))}
-
-    # Helper for G01A horned top-gap check (keeps flat ∇ out of G01A)
-    def has_top_horns(cr: np.ndarray) -> bool:
-        if cr.shape[0] < 9 or cr.shape[1] < 9:
-            return False
-        _, bw = cv2.threshold(cr, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
-        ncc, lab, st, _ = cv2.connectedComponentsWithStats(bw)
-        if ncc < 2:
-            return False
-        main_i = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
-        m = (lab == main_i).astype(np.uint8)
-        ys, xs = np.where(m > 0)
-        if len(xs) == 0:
-            return False
-        m = m[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
-        H_m, W_m = m.shape
-        if H_m < 9 or W_m < 9:
-            return False
-        top = m[: max(3, int(round(0.22 * H_m))), :]
-        cxs = np.where(top.any(axis=0))[0]
-        if len(cxs) < 3:
-            return False
-        gap_frac = 1.0 - (len(cxs) / max(1, cxs[-1] - cxs[0] + 1))
-        mid_top = float(top[:, int(0.35 * W_m) : max(int(0.35 * W_m) + 1, int(0.65 * W_m))].mean())
-        return gap_frac >= 0.14 and mid_top <= 0.35
 
     old_conf_cnt = sum(1 for t in toks if t["review_confidence"] != "needs_human")
     old_counts = Counter(t["canonical_id"] for t in toks if t["review_confidence"] != "needs_human")
@@ -307,6 +358,29 @@ def run_rematch_v2() -> None:
                         conf = "needs_human"
                     elif best_d > V2_HIGH_DIST:
                         conf = "medium"
+
+        # G01B (solid filled ▼) <-> G01 (hollow ∇) bidirectional interior-fill guard + physical outlier bounds
+        if best_cid in ("G01", "G01B") and conf != "needs_human":
+            # Reject wide multi-prong/compound outliers (w>21) and tiny fragments (h<9) from G01/G01B
+            if t["w"] > 21 or t["h"] < 9:
+                conf = "needs_human"
+            else:
+                im = fol_cache[t["folio_guess"]]
+                solid_ok = is_solid_filled_wedge(im, t["x"], t["y"], t["w"], t["h"])
+                if best_cid == "G01B" and not solid_ok:
+                    best_cid = "G01"
+                    best_cls = "glyph"
+                    if m["second_cid"] == "G01":
+                        best_d = m["second_dist"]
+                        if best_d > V2_MED_DIST:
+                            conf = "needs_human"
+                        elif best_d > V2_HIGH_DIST:
+                            conf = "medium"
+                elif best_cid == "G01" and solid_ok:
+                    cr = im[t["y"] : t["y"] + t["h"], t["x"] : t["x"] + t["w"]]
+                    if not has_top_horns(cr):
+                        best_cid = "G01B"
+                        best_cls = "glyph"
 
         # Preserve topological G03 (closed-bowl 9) vs G05 (open crescent ')') tie-breaker
         if best_cid == "G03" and conf != "needs_human" and m["second_cid"] == "G05" and m["second_dist"] <= best_d + 0.045:
@@ -539,9 +613,10 @@ def _build_clean_bank(
         if not seed_feats:
             continue
 
-        chosen = _select_diverse_seeds(seed_feats, max_k=max_per_sign)
+        k_lim = 6 if cid == "G01" else max_per_sign
+        chosen = _select_diverse_seeds(seed_feats, max_k=k_lim)
         if has_tight_promoted and 0 not in chosen:
-            chosen = [0] + chosen[: max_per_sign - 1]
+            chosen = [0] + chosen[: k_lim - 1]
 
         for idx_s in chosen:
             sv, hv, b28, dt28, wf, hf = seed_feats[idx_s]
