@@ -173,11 +173,13 @@ Clustered `7,891` clean `UNMATCHED_CANDIDATE` tokens into 119 recurring families
 - **Retired `G59` (`Flat Right-Angled Wedge`) with Zero-Outlier Selective Re-Matching (`61 → 60` active signs):**
   - Distributional comparison showed `G59` had `0.959` predecessor cosine and `0.961` follower cosine vs. `G01` (vs. `0.762` follower cosine for distinct `G31` and `0.863` for `G01B`) and looked visually identical to `G01` across 104 same-line pairs (`12r L4`, `10v L8`, `5v L3`).
   - Rather than blindly merging `G59` tokens into `G01`, retired `G59`, added only 1 crisp hollow wide seed (`105v L5 R13` / `P107_L_L05_R13`, `17×11`) + 1 compact hollow seed (`5v L5 R8` / `P007_L_L05_R08`, `11×12`) to `G01`, added a `w <= 21, h >= 9` physical outlier bound on `G01`/`G01B`, and re-scored all 462 former `G59` tokens from scratch: **`225` hollow wide wedges → `G01`**, **`12` solid filled wedges → `G01B`**, **`40` → `G31`**, **`8` → `G01A`**, **`27` → `G23`/`G32`/`G57`**, and **`150` non-wedge outliers cleanly ejected to `needs_human`** (15/15 worst `G59 → G01` migrations visually verified pure hollow `∇`).
-- **Additional Human Overrides (`11 → 24` total in `output/stage1/human_overrides.json`):**
+- **Additional Human Overrides (`11 → 28` total in `output/stage1/human_overrides.json`) & Guard Fallback Fix:**
   - Reassigned `1v L9 R5` (`P003_L_L09_R05`) → `G31` (`high`); `2v L2 R12` (`P004_L_L02_R12`) → `G01A` (`high`, seed); `5r L8 R14` (`P006_R_L08_R14`) → `G01B` (`high`, seed).
   - Promoted 10 `G01` tokens to `high` (`2v L12 R7`, `4r L12 R16`, `5r L1 R6`, `5r L11 R15`, `5r L12 R22`, `5v L5 R8`, `5v L8 R1`, `5v L8 R10`, `5v L9 R20`, `5v L10 R10`).
+  - Ejected 4 non-`G01` tokens to `needs_human`: `7v L9 R3` (`P009_L_L09_R03` → `CAND_G03` blotted comma-blob), `8v L12 R13` (`P010_L_L12_R13` → `UNMATCHED_OPEN_Y`), `8v L3 R15` (`P010_L_L03_R15` → `UNMATCHED_OPEN_Y` under line-final canopy), and `24r L8 R10` (`P025_R_L08_R10` → `UNMATCHED_BLOB`).
+  - Fixed `G01A`/`G01B` guard fallback in `src/stage2_rematch_v2.py` (`_fallback_to_g01`) to re-score failed guard tokens directly against `G01`'s sub-bank (auto-purging ~209 non-`G01` fallback leaks like `8v L3 R15`).
   - Logged `G01_UPPER_RIGHT_ASCENDER` under `paleographic_hypotheses` (monitoring `G01` tokens with an elevated upper-right stem such as `5r L11 R15`).
-- **Updated Corpus Metrics (`V = 60`, `164` exemplars):** **`13,680 / 36,447`** confirmed (`37.5%`, `7,699 high`, `5,981 med`), **`G01` = `1,501` (`73.8% high`, `clean`)**, **`G01A` = `35`**, **`G01B` = `114` (`83.3% high`, `clean`)**, **`G31` = `237` (`clean`)**, **MI = `1.0799 bits`** (`H(Xt|Xt-1) = 3.1964`, `z = -58.89` within-line shuffled, Zipf $R^2 = 0.8051$).
+- **Updated Corpus Metrics (`V = 60`, `164` exemplars):** **`13,468 / 36,447`** confirmed (`37.0%`, `7,471 high`, `5,997 med`), **`G01` = `1,292` (`68.3% high`, `clean`)**, **`G01A` = `35`**, **`G01B` = `111` (`82.9% high`, `MedD=0.129`, `clean`)**, **`G31` = `237` (`clean`)**, **MI = `1.0896 bits`** (`H(Xt|Xt-1) = 3.1993`, `z = -53.25` atomic / `-59.31` split, Zipf $R^2 = 0.8027$).
 
 ---
 

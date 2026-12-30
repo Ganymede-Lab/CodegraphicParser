@@ -2,15 +2,15 @@
   "corpus_ligatures_kept": {
     "pass_name": "Full Corpus (Ligatures Atomic)",
     "split_ligatures": false,
-    "tokens": 13680,
+    "tokens": 13468,
     "vocab": 60,
     "lines": 2304,
-    "bigrams_total": 5637,
+    "bigrams_total": 5483,
     "unique_bigrams": 672,
     "coverage_pct": {
-      "top_10": 75.28,
-      "top_20": 90.75,
-      "top_30": 98.0,
+      "top_10": 74.91,
+      "top_20": 90.63,
+      "top_30": 97.97,
       "top_50": 99.9,
       "top_100": 100.0
     },
@@ -18,127 +18,127 @@
       {
         "canonical_id": "G07",
         "count": 2167,
-        "pct": 15.84
+        "pct": 16.09
       },
       {
         "canonical_id": "G01",
-        "count": 1501,
-        "pct": 10.97
+        "count": 1292,
+        "pct": 9.59
       },
       {
         "canonical_id": "G04",
         "count": 1261,
-        "pct": 9.22
+        "pct": 9.36
       },
       {
         "canonical_id": "G03",
         "count": 1219,
-        "pct": 8.91
+        "pct": 9.05
       },
       {
         "canonical_id": "G06",
         "count": 1054,
-        "pct": 7.7
+        "pct": 7.83
       },
       {
         "canonical_id": "G08",
         "count": 896,
-        "pct": 6.55
+        "pct": 6.65
       },
       {
         "canonical_id": "G05",
         "count": 818,
-        "pct": 5.98
+        "pct": 6.07
       },
       {
         "canonical_id": "G02",
         "count": 515,
-        "pct": 3.76
+        "pct": 3.82
       },
       {
         "canonical_id": "G09",
         "count": 472,
-        "pct": 3.45
+        "pct": 3.5
       },
       {
         "canonical_id": "G20A",
         "count": 395,
-        "pct": 2.89
+        "pct": 2.93
       },
       {
         "canonical_id": "G17",
         "count": 271,
-        "pct": 1.98
+        "pct": 2.01
       },
       {
         "canonical_id": "G58",
         "count": 261,
-        "pct": 1.91
+        "pct": 1.94
       },
       {
         "canonical_id": "G19",
         "count": 259,
-        "pct": 1.89
+        "pct": 1.92
       },
       {
         "canonical_id": "G31",
         "count": 237,
-        "pct": 1.73
+        "pct": 1.76
       },
       {
         "canonical_id": "G28",
         "count": 210,
-        "pct": 1.54
+        "pct": 1.56
       },
       {
         "canonical_id": "G56",
         "count": 208,
-        "pct": 1.52
+        "pct": 1.54
       },
       {
         "canonical_id": "G23",
         "count": 187,
-        "pct": 1.37
+        "pct": 1.39
       },
       {
         "canonical_id": "G11",
         "count": 174,
-        "pct": 1.27
+        "pct": 1.29
       },
       {
         "canonical_id": "G60",
         "count": 167,
-        "pct": 1.22
+        "pct": 1.24
       },
       {
         "canonical_id": "G62",
         "count": 143,
-        "pct": 1.05
+        "pct": 1.06
       },
       {
         "canonical_id": "G10",
         "count": 141,
-        "pct": 1.03
+        "pct": 1.05
       },
       {
         "canonical_id": "G20B",
         "count": 126,
-        "pct": 0.92
+        "pct": 0.94
       },
       {
         "canonical_id": "G57",
         "count": 122,
-        "pct": 0.89
+        "pct": 0.91
       },
       {
         "canonical_id": "G01B",
-        "count": 114,
-        "pct": 0.83
+        "count": 111,
+        "pct": 0.82
       },
       {
         "canonical_id": "G16",
         "count": 108,
-        "pct": 0.79
+        "pct": 0.8
       }
     ],
     "top_bigrams_freq": [
@@ -147,26 +147,26 @@
         "left_prev": "G07",
         "right_next": "G07",
         "count": 484,
-        "expected": 178.59,
-        "pmi": 1.438,
-        "npmi": 0.406
+        "expected": 181.59,
+        "pmi": 1.414,
+        "npmi": 0.404
       },
       {
         "pair_rtl": "G03 \u2192 G01",
         "left_prev": "G03",
         "right_next": "G01",
-        "count": 409,
-        "expected": 99.58,
-        "pmi": 2.038,
-        "npmi": 0.539
+        "count": 370,
+        "expected": 86.83,
+        "pmi": 2.091,
+        "npmi": 0.538
       },
       {
         "pair_rtl": "G04 \u2192 G07",
         "left_prev": "G04",
         "right_next": "G07",
         "count": 152,
-        "expected": 72.58,
-        "pmi": 1.066,
+        "expected": 72.91,
+        "pmi": 1.06,
         "npmi": 0.205
       },
       {
@@ -174,35 +174,26 @@
         "left_prev": "G06",
         "right_next": "G07",
         "count": 99,
-        "expected": 64.03,
-        "pmi": 0.629,
-        "npmi": 0.108
-      },
-      {
-        "pair_rtl": "G01 \u2192 G04",
-        "left_prev": "G01",
-        "right_next": "G04",
-        "count": 85,
-        "expected": 39.07,
-        "pmi": 1.122,
-        "npmi": 0.185
+        "expected": 64.74,
+        "pmi": 0.613,
+        "npmi": 0.106
       },
       {
         "pair_rtl": "G08 \u2192 G19",
         "left_prev": "G08",
         "right_next": "G19",
         "count": 83,
-        "expected": 8.88,
-        "pmi": 3.225,
-        "npmi": 0.53
+        "expected": 8.95,
+        "pmi": 3.214,
+        "npmi": 0.532
       },
       {
         "pair_rtl": "G56 \u2192 G20A",
         "left_prev": "G56",
         "right_next": "G20A",
         "count": 82,
-        "expected": 2.71,
-        "pmi": 4.92,
+        "expected": 2.77,
+        "pmi": 4.888,
         "npmi": 0.806
       },
       {
@@ -210,117 +201,126 @@
         "left_prev": "G20A",
         "right_next": "G20A",
         "count": 81,
-        "expected": 6.79,
-        "pmi": 3.577,
-        "npmi": 0.584
+        "expected": 6.94,
+        "pmi": 3.544,
+        "npmi": 0.583
       },
       {
-        "pair_rtl": "G01 \u2192 G06",
+        "pair_rtl": "G01 \u2192 G04",
         "left_prev": "G01",
-        "right_next": "G06",
-        "count": 70,
-        "expected": 38.26,
-        "pmi": 0.872,
-        "npmi": 0.138
+        "right_next": "G04",
+        "count": 77,
+        "expected": 34.38,
+        "pmi": 1.163,
+        "npmi": 0.189
       },
       {
         "pair_rtl": "G02 \u2192 G07",
         "left_prev": "G02",
         "right_next": "G07",
         "count": 69,
-        "expected": 43.13,
-        "pmi": 0.678,
-        "npmi": 0.107
+        "expected": 43.55,
+        "pmi": 0.664,
+        "npmi": 0.105
       },
       {
         "pair_rtl": "G03 \u2192 G31",
         "left_prev": "G03",
         "right_next": "G31",
         "count": 69,
-        "expected": 16.55,
-        "pmi": 2.059,
-        "npmi": 0.324
+        "expected": 15.96,
+        "pmi": 2.112,
+        "npmi": 0.335
       },
       {
         "pair_rtl": "G58 \u2192 G08",
         "left_prev": "G58",
         "right_next": "G08",
         "count": 68,
-        "expected": 7.45,
-        "pmi": 3.19,
-        "npmi": 0.5
+        "expected": 7.55,
+        "pmi": 3.17,
+        "npmi": 0.501
       },
       {
         "pair_rtl": "G16 \u2192 G03",
         "left_prev": "G16",
         "right_next": "G03",
         "count": 66,
-        "expected": 5.99,
-        "pmi": 3.461,
-        "npmi": 0.539
+        "expected": 6.06,
+        "pmi": 3.446,
+        "npmi": 0.54
       },
       {
         "pair_rtl": "G05 \u2192 G07",
         "left_prev": "G05",
         "right_next": "G07",
         "count": 66,
-        "expected": 45.41,
-        "pmi": 0.539,
-        "npmi": 0.084
+        "expected": 45.11,
+        "pmi": 0.549,
+        "npmi": 0.086
+      },
+      {
+        "pair_rtl": "G01 \u2192 G06",
+        "left_prev": "G01",
+        "right_next": "G06",
+        "count": 60,
+        "expected": 33.47,
+        "pmi": 0.842,
+        "npmi": 0.129
       },
       {
         "pair_rtl": "G28 \u2192 G01",
         "left_prev": "G28",
         "right_next": "G01",
-        "count": 59,
-        "expected": 15.57,
-        "pmi": 1.922,
-        "npmi": 0.292
-      },
-      {
-        "pair_rtl": "G01 \u2192 G03",
-        "left_prev": "G01",
-        "right_next": "G03",
         "count": 55,
-        "expected": 41.3,
-        "pmi": 0.413,
-        "npmi": 0.062
+        "expected": 13.74,
+        "pmi": 2.001,
+        "npmi": 0.301
       },
       {
         "pair_rtl": "G07 \u2192 G04",
         "left_prev": "G07",
         "right_next": "G04",
         "count": 55,
-        "expected": 64.2,
-        "pmi": -0.223,
-        "npmi": -0.033
-      },
-      {
-        "pair_rtl": "G05 \u2192 G01",
-        "left_prev": "G05",
-        "right_next": "G01",
-        "count": 54,
-        "expected": 32.65,
-        "pmi": 0.726,
-        "npmi": 0.108
+        "expected": 64.22,
+        "pmi": -0.224,
+        "npmi": -0.034
       },
       {
         "pair_rtl": "G07 \u2192 G03",
         "left_prev": "G07",
         "right_next": "G03",
         "count": 54,
-        "expected": 67.87,
-        "pmi": -0.33,
-        "npmi": -0.049
+        "expected": 68.14,
+        "pmi": -0.335,
+        "npmi": -0.05
+      },
+      {
+        "pair_rtl": "G07 \u2192 G05",
+        "left_prev": "G07",
+        "right_next": "G05",
+        "count": 53,
+        "expected": 46.84,
+        "pmi": 0.178,
+        "npmi": 0.027
       },
       {
         "pair_rtl": "G02 \u2192 G01",
         "left_prev": "G02",
         "right_next": "G01",
-        "count": 53,
-        "expected": 31.01,
-        "pmi": 0.773,
-        "npmi": 0.115
+        "count": 50,
+        "expected": 28.23,
+        "pmi": 0.825,
+        "npmi": 0.122
+      },
+      {
+        "pair_rtl": "G01 \u2192 G03",
+        "left_prev": "G01",
+        "right_next": "G03",
+        "count": 48,
+        "expected": 36.48,
+        "pmi": 0.396,
+        "npmi": 0.058
       }
     ],
     "top_bigrams_pmi": [
@@ -329,8 +329,8 @@
         "left_prev": "G56",
         "right_next": "G20A",
         "count": 82,
-        "expected": 2.71,
-        "pmi": 4.92,
+        "expected": 2.77,
+        "pmi": 4.888,
         "npmi": 0.806
       },
       {
@@ -338,8 +338,8 @@
         "left_prev": "G10",
         "right_next": "G16",
         "count": 15,
-        "expected": 0.81,
-        "pmi": 4.215,
+        "expected": 0.82,
+        "pmi": 4.196,
         "npmi": 0.493
       },
       {
@@ -347,36 +347,36 @@
         "left_prev": "G09",
         "right_next": "G16",
         "count": 42,
-        "expected": 2.55,
-        "pmi": 4.044,
-        "npmi": 0.572
+        "expected": 2.58,
+        "pmi": 4.025,
+        "npmi": 0.573
       },
       {
         "pair_rtl": "G20A \u2192 G20B",
         "left_prev": "G20A",
         "right_next": "G20B",
         "count": 30,
-        "expected": 2.14,
-        "pmi": 3.809,
-        "npmi": 0.504
+        "expected": 2.2,
+        "pmi": 3.769,
+        "npmi": 0.502
       },
       {
         "pair_rtl": "G20A \u2192 G20A",
         "left_prev": "G20A",
         "right_next": "G20A",
         "count": 81,
-        "expected": 6.79,
-        "pmi": 3.577,
-        "npmi": 0.584
+        "expected": 6.94,
+        "pmi": 3.544,
+        "npmi": 0.583
       },
       {
         "pair_rtl": "G16 \u2192 G03",
         "left_prev": "G16",
         "right_next": "G03",
         "count": 66,
-        "expected": 5.99,
-        "pmi": 3.461,
-        "npmi": 0.539
+        "expected": 6.06,
+        "pmi": 3.446,
+        "npmi": 0.54
       },
       {
         "pair_rtl": "G57 \u2192 G06",
@@ -384,43 +384,43 @@
         "right_next": "G06",
         "count": 17,
         "expected": 1.81,
-        "pmi": 3.235,
-        "npmi": 0.386
+        "pmi": 3.234,
+        "npmi": 0.388
       },
       {
         "pair_rtl": "G08 \u2192 G19",
         "left_prev": "G08",
         "right_next": "G19",
         "count": 83,
-        "expected": 8.88,
-        "pmi": 3.225,
-        "npmi": 0.53
+        "expected": 8.95,
+        "pmi": 3.214,
+        "npmi": 0.532
       },
       {
         "pair_rtl": "G58 \u2192 G08",
         "left_prev": "G58",
         "right_next": "G08",
         "count": 68,
-        "expected": 7.45,
-        "pmi": 3.19,
-        "npmi": 0.5
+        "expected": 7.55,
+        "pmi": 3.17,
+        "npmi": 0.501
       },
       {
         "pair_rtl": "G20A \u2192 G60",
         "left_prev": "G20A",
         "right_next": "G60",
         "count": 22,
-        "expected": 2.51,
-        "pmi": 3.132,
-        "npmi": 0.391
+        "expected": 2.5,
+        "pmi": 3.135,
+        "npmi": 0.394
       },
       {
         "pair_rtl": "G04 \u2192 G57",
         "left_prev": "G04",
         "right_next": "G57",
         "count": 46,
-        "expected": 5.42,
-        "pmi": 3.085,
+        "expected": 5.47,
+        "pmi": 3.072,
         "npmi": 0.445
       },
       {
@@ -428,8 +428,8 @@
         "left_prev": "G20B",
         "right_next": "G08",
         "count": 32,
-        "expected": 3.98,
-        "pmi": 3.008,
+        "expected": 4.03,
+        "pmi": 2.988,
         "npmi": 0.403
       },
       {
@@ -437,17 +437,17 @@
         "left_prev": "G62",
         "right_next": "G08",
         "count": 26,
-        "expected": 4.36,
-        "pmi": 2.577,
-        "npmi": 0.332
+        "expected": 4.42,
+        "pmi": 2.557,
+        "npmi": 0.331
       },
       {
         "pair_rtl": "G23 \u2192 G03",
         "left_prev": "G23",
         "right_next": "G03",
         "count": 22,
-        "expected": 3.75,
-        "pmi": 2.551,
+        "expected": 3.79,
+        "pmi": 2.536,
         "npmi": 0.319
       },
       {
@@ -456,26 +456,35 @@
         "right_next": "G57",
         "count": 16,
         "expected": 3.39,
-        "pmi": 2.238,
-        "npmi": 0.265
+        "pmi": 2.241,
+        "npmi": 0.266
       },
       {
         "pair_rtl": "G03 \u2192 G31",
         "left_prev": "G03",
         "right_next": "G31",
         "count": 69,
-        "expected": 16.55,
-        "pmi": 2.059,
-        "npmi": 0.324
+        "expected": 15.96,
+        "pmi": 2.112,
+        "npmi": 0.335
       },
       {
         "pair_rtl": "G03 \u2192 G01",
         "left_prev": "G03",
         "right_next": "G01",
-        "count": 409,
-        "expected": 99.58,
-        "pmi": 2.038,
-        "npmi": 0.539
+        "count": 370,
+        "expected": 86.83,
+        "pmi": 2.091,
+        "npmi": 0.538
+      },
+      {
+        "pair_rtl": "G28 \u2192 G01",
+        "left_prev": "G28",
+        "right_next": "G01",
+        "count": 55,
+        "expected": 13.74,
+        "pmi": 2.001,
+        "npmi": 0.301
       },
       {
         "pair_rtl": "G31 \u2192 G03",
@@ -483,55 +492,46 @@
         "right_next": "G03",
         "count": 29,
         "expected": 7.51,
-        "pmi": 1.949,
-        "npmi": 0.256
+        "pmi": 1.948,
+        "npmi": 0.258
       },
       {
-        "pair_rtl": "G28 \u2192 G01",
-        "left_prev": "G28",
-        "right_next": "G01",
-        "count": 59,
-        "expected": 15.57,
-        "pmi": 1.922,
-        "npmi": 0.292
-      },
-      {
-        "pair_rtl": "G01 \u2192 G10",
-        "left_prev": "G01",
-        "right_next": "G10",
-        "count": 15,
-        "expected": 4.16,
-        "pmi": 1.85,
-        "npmi": 0.216
+        "pair_rtl": "G03 \u2192 G23",
+        "left_prev": "G03",
+        "right_next": "G23",
+        "count": 45,
+        "expected": 13.57,
+        "pmi": 1.729,
+        "npmi": 0.25
       }
     ],
     "entropy": {
-      "H_unigram": 4.3121,
-      "H_joint_bigram": 7.5199,
-      "H_prev_marginal": 4.3235,
-      "H_cond_bigram": 3.1964,
-      "mutual_info_bits": 1.0799,
+      "H_unigram": 4.3275,
+      "H_joint_bigram": 7.5456,
+      "H_prev_marginal": 4.3463,
+      "H_cond_bigram": 3.1993,
+      "mutual_info_bits": 1.0896,
       "shuffled_within_line": {
-        "mean": 4.0562,
-        "std": 0.0146
+        "mean": 4.0673,
+        "std": 0.0163
       },
       "shuffled_across_corpus": {
-        "mean": 4.1176,
-        "std": 0.0157
+        "mean": 4.1266,
+        "std": 0.0154
       },
-      "delta_vs_within_line": -0.8598,
-      "z_vs_within_line": -58.89,
-      "delta_vs_across_corpus": -0.9212,
-      "z_vs_across_corpus": -58.68
+      "delta_vs_within_line": -0.868,
+      "z_vs_within_line": -53.25,
+      "delta_vs_across_corpus": -0.9273,
+      "z_vs_across_corpus": -60.22
     },
     "zipf": {
       "vocab": 60,
-      "tokens": 13680,
-      "slope": -2.2769,
-      "intercept": 4.6651,
-      "r2": 0.8051,
-      "zipf_exponent_s": 2.2769,
-      "ks_stat": 0.5691,
+      "tokens": 13468,
+      "slope": -2.2692,
+      "intercept": 4.6534,
+      "r2": 0.8027,
+      "zipf_exponent_s": 2.2692,
+      "ks_stat": 0.5788,
       "ranks": [
         1,
         2,
@@ -596,7 +596,7 @@
       ],
       "freqs": [
         2167,
-        1501,
+        1292,
         1261,
         1219,
         1054,
@@ -618,7 +618,7 @@
         141,
         126,
         122,
-        114,
+        111,
         108,
         94,
         89,
@@ -657,445 +657,445 @@
         1
       ],
       "fitted_freqs": [
-        46247.4,
-        9542.86,
-        3790.88,
-        1969.11,
-        1184.73,
-        782.23,
-        550.68,
-        406.31,
-        310.74,
-        244.46,
-        196.77,
-        161.41,
-        134.52,
-        113.63,
-        97.11,
-        83.84,
-        73.03,
-        64.12,
-        56.69,
-        50.44,
-        45.14,
-        40.6,
-        36.69,
-        33.31,
-        30.35,
-        27.76,
-        25.47,
-        23.45,
-        21.65,
-        20.04,
-        18.6,
-        17.3,
+        45014.85,
+        9337.96,
+        3721.02,
+        1937.08,
+        1167.45,
+        771.89,
+        544.05,
+        401.83,
+        307.59,
+        242.18,
+        195.08,
+        160.12,
+        133.53,
+        112.86,
+        96.5,
+        83.36,
+        72.64,
+        63.81,
+        56.44,
+        50.24,
+        44.97,
+        40.47,
+        36.58,
+        33.22,
+        30.28,
+        27.7,
+        25.43,
+        23.41,
+        21.62,
+        20.02,
+        18.58,
+        17.29,
         16.13,
         15.07,
         14.11,
-        13.23,
-        12.43,
-        11.7,
-        11.03,
-        10.41,
-        9.84,
-        9.31,
-        8.83,
-        8.38,
-        7.96,
-        7.57,
-        7.21,
-        6.87,
-        6.56,
-        6.26,
-        5.99,
-        5.73,
-        5.48,
-        5.26,
-        5.04,
-        4.84,
-        4.65,
-        4.47,
-        4.3,
-        4.13
+        13.24,
+        12.44,
+        11.71,
+        11.04,
+        10.42,
+        9.85,
+        9.33,
+        8.84,
+        8.39,
+        7.98,
+        7.59,
+        7.23,
+        6.89,
+        6.58,
+        6.28,
+        6.0,
+        5.75,
+        5.5,
+        5.27,
+        5.06,
+        4.86,
+        4.67,
+        4.48,
+        4.31,
+        4.15
       ],
-      "note": "V=60 signs; KS=0.569 vs discrete Zipf(s=2.28)."
+      "note": "V=60 signs; KS=0.579 vs discrete Zipf(s=2.27)."
     },
     "positional": {
-      "grand_total": 13129,
+      "grand_total": 12886,
       "position_totals": {
-        "initial": 560,
-        "interior": 12210,
-        "final": 359
+        "initial": 554,
+        "interior": 11983,
+        "final": 349
       },
       "eligible_glyphs_tested": 32,
       "min_count_threshold": 25,
-      "chi2_stat": 266.49,
-      "chi2_p": 3.616e-27,
-      "g_test_stat": 268.08,
-      "g_test_p": 1.95e-27,
+      "chi2_stat": 260.21,
+      "chi2_p": 4.117e-26,
+      "g_test_stat": 262.91,
+      "g_test_p": 1.45e-26,
       "dof": 62,
       "top_initial_lift": [
         {
           "canonical_id": "G33",
           "total": 29,
           "initial_count": 3,
-          "initial_lift": 2.425,
+          "initial_lift": 2.406,
           "interior_count": 25,
           "interior_lift": 0.927,
           "final_count": 1,
-          "final_lift": 1.261
+          "final_lift": 1.273
         },
         {
           "canonical_id": "G04",
-          "total": 1205,
+          "total": 1203,
           "initial_count": 101,
-          "initial_lift": 1.965,
-          "interior_count": 1076,
+          "initial_lift": 1.953,
+          "interior_count": 1074,
           "interior_lift": 0.96,
           "final_count": 28,
-          "final_lift": 0.85
-        },
-        {
-          "canonical_id": "G56",
-          "total": 200,
-          "initial_count": 15,
-          "initial_lift": 1.758,
-          "interior_count": 185,
-          "interior_lift": 0.995,
-          "final_count": 0,
-          "final_lift": 0.0
+          "final_lift": 0.859
         },
         {
           "canonical_id": "G11",
           "total": 162,
           "initial_count": 12,
-          "initial_lift": 1.737,
+          "initial_lift": 1.723,
           "interior_count": 149,
           "interior_lift": 0.989,
           "final_count": 1,
-          "final_lift": 0.226
+          "final_lift": 0.228
         },
         {
           "canonical_id": "G10",
           "total": 135,
           "initial_count": 10,
-          "initial_lift": 1.737,
+          "initial_lift": 1.723,
           "interior_count": 116,
           "interior_lift": 0.924,
           "final_count": 9,
-          "final_lift": 2.438
+          "final_lift": 2.462
+        },
+        {
+          "canonical_id": "G56",
+          "total": 199,
+          "initial_count": 14,
+          "initial_lift": 1.636,
+          "interior_count": 185,
+          "interior_lift": 1.0,
+          "final_count": 0,
+          "final_lift": 0.0
         },
         {
           "canonical_id": "G17",
-          "total": 262,
+          "total": 261,
           "initial_count": 17,
-          "initial_lift": 1.521,
-          "interior_count": 243,
+          "initial_lift": 1.515,
+          "interior_count": 242,
           "interior_lift": 0.997,
           "final_count": 2,
-          "final_lift": 0.279
+          "final_lift": 0.283
         },
         {
           "canonical_id": "G09",
           "total": 452,
           "initial_count": 26,
-          "initial_lift": 1.349,
+          "initial_lift": 1.338,
           "interior_count": 410,
           "interior_lift": 0.975,
           "final_count": 16,
-          "final_lift": 1.295
+          "final_lift": 1.307
         },
         {
           "canonical_id": "G18",
           "total": 92,
           "initial_count": 5,
-          "initial_lift": 1.274,
+          "initial_lift": 1.264,
           "interior_count": 81,
           "interior_lift": 0.947,
           "final_count": 6,
-          "final_lift": 2.385
+          "final_lift": 2.408
         },
         {
           "canonical_id": "G02",
-          "total": 500,
+          "total": 498,
           "initial_count": 27,
-          "initial_lift": 1.266,
-          "interior_count": 468,
+          "initial_lift": 1.261,
+          "interior_count": 466,
           "interior_lift": 1.006,
           "final_count": 5,
-          "final_lift": 0.366
+          "final_lift": 0.371
         },
         {
           "canonical_id": "G03",
-          "total": 1176,
+          "total": 1171,
           "initial_count": 58,
-          "initial_lift": 1.156,
-          "interior_count": 1106,
+          "initial_lift": 1.152,
+          "interior_count": 1101,
           "interior_lift": 1.011,
           "final_count": 12,
-          "final_lift": 0.373
+          "final_lift": 0.378
         }
       ],
       "top_final_lift": [
         {
           "canonical_id": "G20B",
-          "total": 119,
+          "total": 118,
           "initial_count": 5,
-          "initial_lift": 0.985,
+          "initial_lift": 0.986,
           "interior_count": 105,
-          "interior_lift": 0.949,
-          "final_count": 9,
-          "final_lift": 2.766
+          "interior_lift": 0.957,
+          "final_count": 8,
+          "final_lift": 2.503
         },
         {
           "canonical_id": "G10",
           "total": 135,
           "initial_count": 10,
-          "initial_lift": 1.737,
+          "initial_lift": 1.723,
           "interior_count": 116,
           "interior_lift": 0.924,
           "final_count": 9,
-          "final_lift": 2.438
+          "final_lift": 2.462
         },
         {
           "canonical_id": "G18",
           "total": 92,
           "initial_count": 5,
-          "initial_lift": 1.274,
+          "initial_lift": 1.264,
           "interior_count": 81,
           "interior_lift": 0.947,
           "final_count": 6,
-          "final_lift": 2.385
+          "final_lift": 2.408
         },
         {
           "canonical_id": "G14",
           "total": 78,
           "initial_count": 2,
-          "initial_lift": 0.601,
+          "initial_lift": 0.596,
           "interior_count": 71,
           "interior_lift": 0.979,
           "final_count": 5,
-          "final_lift": 2.344
+          "final_lift": 2.367
         },
         {
           "canonical_id": "G01B",
-          "total": 106,
+          "total": 102,
           "initial_count": 2,
-          "initial_lift": 0.442,
-          "interior_count": 98,
-          "interior_lift": 0.994,
+          "initial_lift": 0.456,
+          "interior_count": 94,
+          "interior_lift": 0.991,
           "final_count": 6,
-          "final_lift": 2.07
+          "final_lift": 2.172
+        },
+        {
+          "canonical_id": "G01",
+          "total": 1236,
+          "initial_count": 16,
+          "initial_lift": 0.301,
+          "interior_count": 1151,
+          "interior_lift": 1.001,
+          "final_count": 69,
+          "final_lift": 2.061
         },
         {
           "canonical_id": "G16",
           "total": 108,
           "initial_count": 3,
-          "initial_lift": 0.651,
+          "initial_lift": 0.646,
           "interior_count": 99,
           "interior_lift": 0.986,
           "final_count": 6,
-          "final_lift": 2.032
-        },
-        {
-          "canonical_id": "G01",
-          "total": 1443,
-          "initial_count": 21,
-          "initial_lift": 0.341,
-          "interior_count": 1344,
-          "interior_lift": 1.001,
-          "final_count": 78,
-          "final_lift": 1.977
+          "final_lift": 2.051
         },
         {
           "canonical_id": "G39",
-          "total": 88,
+          "total": 87,
           "initial_count": 3,
-          "initial_lift": 0.799,
-          "interior_count": 81,
-          "interior_lift": 0.99,
+          "initial_lift": 0.802,
+          "interior_count": 80,
+          "interior_lift": 0.989,
           "final_count": 4,
-          "final_lift": 1.662
+          "final_lift": 1.698
         },
         {
           "canonical_id": "G60",
           "total": 160,
           "initial_count": 4,
-          "initial_lift": 0.586,
+          "initial_lift": 0.581,
           "interior_count": 149,
           "interior_lift": 1.001,
           "final_count": 7,
-          "final_lift": 1.6
+          "final_lift": 1.615
         },
         {
           "canonical_id": "G08",
-          "total": 855,
+          "total": 853,
           "initial_count": 42,
-          "initial_lift": 1.152,
-          "interior_count": 778,
+          "initial_lift": 1.145,
+          "interior_count": 776,
           "interior_lift": 0.978,
           "final_count": 35,
-          "final_lift": 1.497
+          "final_lift": 1.515
         }
       ],
       "all_glyph_lifts": [
         {
           "canonical_id": "G07",
-          "total": 2076,
+          "total": 2069,
           "initial_count": 62,
-          "initial_lift": 0.7,
-          "interior_count": 1961,
+          "initial_lift": 0.697,
+          "interior_count": 1954,
           "interior_lift": 1.016,
           "final_count": 53,
-          "final_lift": 0.934
+          "final_lift": 0.946
         },
         {
           "canonical_id": "G01",
-          "total": 1443,
-          "initial_count": 21,
-          "initial_lift": 0.341,
-          "interior_count": 1344,
+          "total": 1236,
+          "initial_count": 16,
+          "initial_lift": 0.301,
+          "interior_count": 1151,
           "interior_lift": 1.001,
-          "final_count": 78,
-          "final_lift": 1.977
+          "final_count": 69,
+          "final_lift": 2.061
         },
         {
           "canonical_id": "G04",
-          "total": 1205,
+          "total": 1203,
           "initial_count": 101,
-          "initial_lift": 1.965,
-          "interior_count": 1076,
+          "initial_lift": 1.953,
+          "interior_count": 1074,
           "interior_lift": 0.96,
           "final_count": 28,
-          "final_lift": 0.85
+          "final_lift": 0.859
         },
         {
           "canonical_id": "G03",
-          "total": 1176,
+          "total": 1171,
           "initial_count": 58,
-          "initial_lift": 1.156,
-          "interior_count": 1106,
+          "initial_lift": 1.152,
+          "interior_count": 1101,
           "interior_lift": 1.011,
           "final_count": 12,
-          "final_lift": 0.373
+          "final_lift": 0.378
         },
         {
           "canonical_id": "G06",
-          "total": 1014,
+          "total": 1010,
           "initial_count": 46,
-          "initial_lift": 1.064,
-          "interior_count": 947,
+          "initial_lift": 1.059,
+          "interior_count": 943,
           "interior_lift": 1.004,
           "final_count": 21,
-          "final_lift": 0.757
+          "final_lift": 0.768
         },
         {
           "canonical_id": "G08",
-          "total": 855,
+          "total": 853,
           "initial_count": 42,
-          "initial_lift": 1.152,
-          "interior_count": 778,
+          "initial_lift": 1.145,
+          "interior_count": 776,
           "interior_lift": 0.978,
           "final_count": 35,
-          "final_lift": 1.497
+          "final_lift": 1.515
         },
         {
           "canonical_id": "G05",
           "total": 776,
           "initial_count": 38,
-          "initial_lift": 1.148,
+          "initial_lift": 1.139,
           "interior_count": 728,
           "interior_lift": 1.009,
           "final_count": 10,
-          "final_lift": 0.471
+          "final_lift": 0.476
         },
         {
           "canonical_id": "G02",
-          "total": 500,
+          "total": 498,
           "initial_count": 27,
-          "initial_lift": 1.266,
-          "interior_count": 468,
+          "initial_lift": 1.261,
+          "interior_count": 466,
           "interior_lift": 1.006,
           "final_count": 5,
-          "final_lift": 0.366
+          "final_lift": 0.371
         },
         {
           "canonical_id": "G09",
           "total": 452,
           "initial_count": 26,
-          "initial_lift": 1.349,
+          "initial_lift": 1.338,
           "interior_count": 410,
           "interior_lift": 0.975,
           "final_count": 16,
-          "final_lift": 1.295
+          "final_lift": 1.307
         },
         {
           "canonical_id": "G20A",
-          "total": 385,
+          "total": 384,
           "initial_count": 7,
-          "initial_lift": 0.426,
-          "interior_count": 372,
+          "initial_lift": 0.424,
+          "interior_count": 371,
           "interior_lift": 1.039,
           "final_count": 6,
-          "final_lift": 0.57
+          "final_lift": 0.577
         },
         {
           "canonical_id": "G17",
-          "total": 262,
+          "total": 261,
           "initial_count": 17,
-          "initial_lift": 1.521,
-          "interior_count": 243,
+          "initial_lift": 1.515,
+          "interior_count": 242,
           "interior_lift": 0.997,
           "final_count": 2,
-          "final_lift": 0.279
+          "final_lift": 0.283
         },
         {
           "canonical_id": "G19",
-          "total": 251,
+          "total": 249,
           "initial_count": 10,
           "initial_lift": 0.934,
-          "interior_count": 232,
-          "interior_lift": 0.994,
+          "interior_count": 230,
+          "interior_lift": 0.993,
           "final_count": 9,
-          "final_lift": 1.311
+          "final_lift": 1.335
         },
         {
           "canonical_id": "G58",
           "total": 246,
           "initial_count": 9,
-          "initial_lift": 0.858,
+          "initial_lift": 0.851,
           "interior_count": 231,
           "interior_lift": 1.01,
           "final_count": 6,
-          "final_lift": 0.892
+          "final_lift": 0.901
         },
         {
           "canonical_id": "G31",
           "total": 232,
           "initial_count": 6,
-          "initial_lift": 0.606,
+          "initial_lift": 0.602,
           "interior_count": 223,
           "interior_lift": 1.034,
           "final_count": 3,
-          "final_lift": 0.473
+          "final_lift": 0.477
         },
         {
           "canonical_id": "G28",
-          "total": 200,
+          "total": 199,
           "initial_count": 4,
-          "initial_lift": 0.469,
-          "interior_count": 194,
+          "initial_lift": 0.468,
+          "interior_count": 193,
           "interior_lift": 1.043,
           "final_count": 2,
-          "final_lift": 0.366
+          "final_lift": 0.371
         },
         {
           "canonical_id": "G56",
-          "total": 200,
-          "initial_count": 15,
-          "initial_lift": 1.758,
+          "total": 199,
+          "initial_count": 14,
+          "initial_lift": 1.636,
           "interior_count": 185,
-          "interior_lift": 0.995,
+          "interior_lift": 1.0,
           "final_count": 0,
           "final_lift": 0.0
         },
@@ -1103,131 +1103,131 @@
           "canonical_id": "G23",
           "total": 177,
           "initial_count": 5,
-          "initial_lift": 0.662,
+          "initial_lift": 0.657,
           "interior_count": 171,
           "interior_lift": 1.039,
           "final_count": 1,
-          "final_lift": 0.207
+          "final_lift": 0.209
         },
         {
           "canonical_id": "G11",
           "total": 162,
           "initial_count": 12,
-          "initial_lift": 1.737,
+          "initial_lift": 1.723,
           "interior_count": 149,
           "interior_lift": 0.989,
           "final_count": 1,
-          "final_lift": 0.226
+          "final_lift": 0.228
         },
         {
           "canonical_id": "G60",
           "total": 160,
           "initial_count": 4,
-          "initial_lift": 0.586,
+          "initial_lift": 0.581,
           "interior_count": 149,
           "interior_lift": 1.001,
           "final_count": 7,
-          "final_lift": 1.6
+          "final_lift": 1.615
         },
         {
           "canonical_id": "G62",
-          "total": 140,
+          "total": 139,
           "initial_count": 3,
           "initial_lift": 0.502,
-          "interior_count": 132,
-          "interior_lift": 1.014,
+          "interior_count": 131,
+          "interior_lift": 1.013,
           "final_count": 5,
-          "final_lift": 1.306
+          "final_lift": 1.328
         },
         {
           "canonical_id": "G10",
           "total": 135,
           "initial_count": 10,
-          "initial_lift": 1.737,
+          "initial_lift": 1.723,
           "interior_count": 116,
           "interior_lift": 0.924,
           "final_count": 9,
-          "final_lift": 2.438
+          "final_lift": 2.462
         },
         {
           "canonical_id": "G20B",
-          "total": 119,
+          "total": 118,
           "initial_count": 5,
-          "initial_lift": 0.985,
+          "initial_lift": 0.986,
           "interior_count": 105,
-          "interior_lift": 0.949,
-          "final_count": 9,
-          "final_lift": 2.766
+          "interior_lift": 0.957,
+          "final_count": 8,
+          "final_lift": 2.503
         },
         {
           "canonical_id": "G57",
           "total": 117,
           "initial_count": 2,
-          "initial_lift": 0.401,
+          "initial_lift": 0.398,
           "interior_count": 113,
           "interior_lift": 1.039,
           "final_count": 2,
-          "final_lift": 0.625
+          "final_lift": 0.631
         },
         {
           "canonical_id": "G16",
           "total": 108,
           "initial_count": 3,
-          "initial_lift": 0.651,
+          "initial_lift": 0.646,
           "interior_count": 99,
           "interior_lift": 0.986,
           "final_count": 6,
-          "final_lift": 2.032
+          "final_lift": 2.051
         },
         {
           "canonical_id": "G01B",
-          "total": 106,
+          "total": 102,
           "initial_count": 2,
-          "initial_lift": 0.442,
-          "interior_count": 98,
-          "interior_lift": 0.994,
+          "initial_lift": 0.456,
+          "interior_count": 94,
+          "interior_lift": 0.991,
           "final_count": 6,
-          "final_lift": 2.07
+          "final_lift": 2.172
         },
         {
           "canonical_id": "G18",
           "total": 92,
           "initial_count": 5,
-          "initial_lift": 1.274,
+          "initial_lift": 1.264,
           "interior_count": 81,
           "interior_lift": 0.947,
           "final_count": 6,
-          "final_lift": 2.385
+          "final_lift": 2.408
         },
         {
           "canonical_id": "G39",
-          "total": 88,
+          "total": 87,
           "initial_count": 3,
-          "initial_lift": 0.799,
-          "interior_count": 81,
-          "interior_lift": 0.99,
+          "initial_lift": 0.802,
+          "interior_count": 80,
+          "interior_lift": 0.989,
           "final_count": 4,
-          "final_lift": 1.662
+          "final_lift": 1.698
         },
         {
           "canonical_id": "G14",
           "total": 78,
           "initial_count": 2,
-          "initial_lift": 0.601,
+          "initial_lift": 0.596,
           "interior_count": 71,
           "interior_lift": 0.979,
           "final_count": 5,
-          "final_lift": 2.344
+          "final_lift": 2.367
         },
         {
           "canonical_id": "G46A",
-          "total": 75,
+          "total": 74,
           "initial_count": 2,
-          "initial_lift": 0.625,
-          "interior_count": 72,
+          "initial_lift": 0.629,
+          "interior_count": 71,
           "interior_lift": 1.032,
           "final_count": 1,
-          "final_lift": 0.488
+          "final_lift": 0.499
         },
         {
           "canonical_id": "G22",
@@ -1237,7 +1237,7 @@
           "interior_count": 37,
           "interior_lift": 1.047,
           "final_count": 1,
-          "final_lift": 0.962
+          "final_lift": 0.972
         },
         {
           "canonical_id": "G01A",
@@ -1253,17 +1253,17 @@
           "canonical_id": "G33",
           "total": 29,
           "initial_count": 3,
-          "initial_lift": 2.425,
+          "initial_lift": 2.406,
           "interior_count": 25,
           "interior_lift": 0.927,
           "final_count": 1,
-          "final_lift": 1.261
+          "final_lift": 1.273
         },
         {
           "canonical_id": "G21",
           "total": 23,
           "initial_count": 1,
-          "initial_lift": 1.019,
+          "initial_lift": 1.011,
           "interior_count": 22,
           "interior_lift": 1.029,
           "final_count": 0,
@@ -1273,7 +1273,7 @@
           "canonical_id": "G32",
           "total": 20,
           "initial_count": 1,
-          "initial_lift": 1.172,
+          "initial_lift": 1.163,
           "interior_count": 19,
           "interior_lift": 1.022,
           "final_count": 0,
@@ -1283,7 +1283,7 @@
           "canonical_id": "G48",
           "total": 19,
           "initial_count": 1,
-          "initial_lift": 1.234,
+          "initial_lift": 1.224,
           "interior_count": 18,
           "interior_lift": 1.019,
           "final_count": 0,
@@ -1297,23 +1297,23 @@
           "interior_count": 17,
           "interior_lift": 1.016,
           "final_count": 1,
-          "final_lift": 2.032
+          "final_lift": 2.051
         },
         {
           "canonical_id": "G27",
           "total": 15,
           "initial_count": 3,
-          "initial_lift": 4.689,
+          "initial_lift": 4.652,
           "interior_count": 11,
           "interior_lift": 0.789,
           "final_count": 1,
-          "final_lift": 2.438
+          "final_lift": 2.462
         },
         {
           "canonical_id": "G30",
           "total": 15,
           "initial_count": 1,
-          "initial_lift": 1.563,
+          "initial_lift": 1.551,
           "interior_count": 14,
           "interior_lift": 1.004,
           "final_count": 0,
@@ -1397,17 +1397,17 @@
           "interior_count": 5,
           "interior_lift": 0.896,
           "final_count": 1,
-          "final_lift": 6.095
+          "final_lift": 6.154
         },
         {
           "canonical_id": "G29",
           "total": 6,
           "initial_count": 2,
-          "initial_lift": 7.815,
+          "initial_lift": 7.753,
           "interior_count": 2,
           "interior_lift": 0.358,
           "final_count": 2,
-          "final_lift": 12.19
+          "final_lift": 12.308
         },
         {
           "canonical_id": "G63",
@@ -1427,7 +1427,7 @@
           "interior_count": 2,
           "interior_lift": 0.717,
           "final_count": 1,
-          "final_lift": 12.19
+          "final_lift": 12.308
         },
         {
           "canonical_id": "G26",
@@ -1447,7 +1447,7 @@
           "interior_count": 2,
           "interior_lift": 0.717,
           "final_count": 1,
-          "final_lift": 12.19
+          "final_lift": 12.308
         },
         {
           "canonical_id": "G40",
@@ -1463,7 +1463,7 @@
           "canonical_id": "G42",
           "total": 1,
           "initial_count": 1,
-          "initial_lift": 23.445,
+          "initial_lift": 23.26,
           "interior_count": 0,
           "interior_lift": 0.0,
           "final_count": 0,
@@ -1497,7 +1497,7 @@
           "interior_count": 0,
           "interior_lift": 0.0,
           "final_count": 1,
-          "final_lift": 36.571
+          "final_lift": 36.923
         },
         {
           "canonical_id": "G55",
@@ -1517,7 +1517,7 @@
           "interior_count": 0,
           "interior_lift": 0.0,
           "final_count": 1,
-          "final_lift": 36.571
+          "final_lift": 36.923
         },
         {
           "canonical_id": "G51",
@@ -1545,15 +1545,15 @@
   "corpus_ligatures_split": {
     "pass_name": "Full Corpus (Ligatures Split)",
     "split_ligatures": true,
-    "tokens": 13782,
+    "tokens": 13570,
     "vocab": 57,
     "lines": 2304,
-    "bigrams_total": 5739,
+    "bigrams_total": 5585,
     "unique_bigrams": 644,
     "coverage_pct": {
-      "top_10": 75.5,
-      "top_20": 91.13,
-      "top_30": 98.34,
+      "top_10": 75.14,
+      "top_20": 91.02,
+      "top_30": 98.31,
       "top_50": 99.95,
       "top_100": 100.0
     },
@@ -1561,127 +1561,127 @@
       {
         "canonical_id": "G07",
         "count": 2173,
-        "pct": 15.77
+        "pct": 16.01
       },
       {
         "canonical_id": "G01",
-        "count": 1501,
-        "pct": 10.89
+        "count": 1292,
+        "pct": 9.52
       },
       {
         "canonical_id": "G04",
         "count": 1261,
-        "pct": 9.15
+        "pct": 9.29
       },
       {
         "canonical_id": "G03",
         "count": 1219,
-        "pct": 8.84
+        "pct": 8.98
       },
       {
         "canonical_id": "G06",
         "count": 1057,
-        "pct": 7.67
+        "pct": 7.79
       },
       {
         "canonical_id": "G08",
         "count": 976,
-        "pct": 7.08
+        "pct": 7.19
       },
       {
         "canonical_id": "G05",
         "count": 818,
-        "pct": 5.94
+        "pct": 6.03
       },
       {
         "canonical_id": "G02",
         "count": 527,
-        "pct": 3.82
+        "pct": 3.88
       },
       {
         "canonical_id": "G09",
         "count": 478,
-        "pct": 3.47
+        "pct": 3.52
       },
       {
         "canonical_id": "G20A",
         "count": 395,
-        "pct": 2.87
+        "pct": 2.91
       },
       {
         "canonical_id": "G17",
         "count": 271,
-        "pct": 1.97
+        "pct": 2.0
       },
       {
         "canonical_id": "G19",
         "count": 265,
-        "pct": 1.92
+        "pct": 1.95
       },
       {
         "canonical_id": "G58",
         "count": 261,
-        "pct": 1.89
+        "pct": 1.92
       },
       {
         "canonical_id": "G31",
         "count": 237,
-        "pct": 1.72
+        "pct": 1.75
       },
       {
         "canonical_id": "G28",
         "count": 210,
-        "pct": 1.52
+        "pct": 1.55
       },
       {
         "canonical_id": "G56",
         "count": 208,
-        "pct": 1.51
+        "pct": 1.53
       },
       {
         "canonical_id": "G23",
         "count": 187,
-        "pct": 1.36
+        "pct": 1.38
       },
       {
         "canonical_id": "G11",
         "count": 175,
-        "pct": 1.27
+        "pct": 1.29
       },
       {
         "canonical_id": "G18",
         "count": 174,
-        "pct": 1.26
+        "pct": 1.28
       },
       {
         "canonical_id": "G60",
         "count": 167,
-        "pct": 1.21
+        "pct": 1.23
       },
       {
         "canonical_id": "G62",
         "count": 143,
-        "pct": 1.04
+        "pct": 1.05
       },
       {
         "canonical_id": "G10",
         "count": 141,
-        "pct": 1.02
+        "pct": 1.04
       },
       {
         "canonical_id": "G20B",
         "count": 126,
-        "pct": 0.91
+        "pct": 0.93
       },
       {
         "canonical_id": "G57",
         "count": 122,
-        "pct": 0.89
+        "pct": 0.9
       },
       {
-        "canonical_id": "G01B",
-        "count": 114,
-        "pct": 0.83
+        "canonical_id": "G16",
+        "count": 111,
+        "pct": 0.82
       }
     ],
     "top_bigrams_freq": [
@@ -1690,26 +1690,26 @@
         "left_prev": "G07",
         "right_next": "G07",
         "count": 484,
-        "expected": 176.97,
-        "pmi": 1.452,
-        "npmi": 0.407
+        "expected": 179.85,
+        "pmi": 1.428,
+        "npmi": 0.405
       },
       {
         "pair_rtl": "G03 \u2192 G01",
         "left_prev": "G03",
         "right_next": "G01",
-        "count": 409,
-        "expected": 97.81,
-        "pmi": 2.064,
-        "npmi": 0.542
+        "count": 370,
+        "expected": 85.25,
+        "pmi": 2.118,
+        "npmi": 0.541
       },
       {
         "pair_rtl": "G04 \u2192 G07",
         "left_prev": "G04",
         "right_next": "G07",
         "count": 152,
-        "expected": 71.69,
-        "pmi": 1.084,
+        "expected": 71.98,
+        "pmi": 1.078,
         "npmi": 0.207
       },
       {
@@ -1717,35 +1717,26 @@
         "left_prev": "G06",
         "right_next": "G07",
         "count": 99,
-        "expected": 63.62,
-        "pmi": 0.638,
-        "npmi": 0.109
+        "expected": 64.3,
+        "pmi": 0.623,
+        "npmi": 0.107
       },
       {
         "pair_rtl": "G08 \u2192 G19",
         "left_prev": "G08",
         "right_next": "G19",
         "count": 85,
-        "expected": 9.89,
-        "pmi": 3.103,
-        "npmi": 0.511
-      },
-      {
-        "pair_rtl": "G01 \u2192 G04",
-        "left_prev": "G01",
-        "right_next": "G04",
-        "count": 85,
-        "expected": 38.37,
-        "pmi": 1.147,
-        "npmi": 0.189
+        "expected": 9.98,
+        "pmi": 3.091,
+        "npmi": 0.512
       },
       {
         "pair_rtl": "G56 \u2192 G20A",
         "left_prev": "G56",
         "right_next": "G20A",
         "count": 82,
-        "expected": 2.66,
-        "pmi": 4.946,
+        "expected": 2.72,
+        "pmi": 4.914,
         "npmi": 0.807
       },
       {
@@ -1753,97 +1744,97 @@
         "left_prev": "G18",
         "right_next": "G08",
         "count": 81,
-        "expected": 9.19,
-        "pmi": 3.139,
-        "npmi": 0.511
+        "expected": 9.34,
+        "pmi": 3.117,
+        "npmi": 0.51
       },
       {
         "pair_rtl": "G20A \u2192 G20A",
         "left_prev": "G20A",
         "right_next": "G20A",
         "count": 81,
-        "expected": 6.67,
-        "pmi": 3.602,
-        "npmi": 0.586
+        "expected": 6.82,
+        "pmi": 3.571,
+        "npmi": 0.585
       },
       {
-        "pair_rtl": "G01 \u2192 G06",
+        "pair_rtl": "G01 \u2192 G04",
         "left_prev": "G01",
-        "right_next": "G06",
-        "count": 70,
-        "expected": 37.87,
-        "pmi": 0.886,
-        "npmi": 0.139
+        "right_next": "G04",
+        "count": 77,
+        "expected": 33.75,
+        "pmi": 1.19,
+        "npmi": 0.193
       },
       {
         "pair_rtl": "G02 \u2192 G07",
         "left_prev": "G02",
         "right_next": "G07",
         "count": 69,
-        "expected": 44.85,
-        "pmi": 0.621,
-        "npmi": 0.097
+        "expected": 45.3,
+        "pmi": 0.607,
+        "npmi": 0.096
       },
       {
         "pair_rtl": "G03 \u2192 G31",
         "left_prev": "G03",
         "right_next": "G31",
         "count": 69,
-        "expected": 16.26,
-        "pmi": 2.085,
-        "npmi": 0.327
+        "expected": 15.67,
+        "pmi": 2.139,
+        "npmi": 0.337
       },
       {
         "pair_rtl": "G58 \u2192 G08",
         "left_prev": "G58",
         "right_next": "G08",
         "count": 68,
-        "expected": 8.96,
-        "pmi": 2.923,
-        "npmi": 0.457
+        "expected": 9.11,
+        "pmi": 2.901,
+        "npmi": 0.456
       },
       {
         "pair_rtl": "G16 \u2192 G03",
         "left_prev": "G16",
         "right_next": "G03",
         "count": 66,
-        "expected": 6.1,
-        "pmi": 3.436,
-        "npmi": 0.533
+        "expected": 6.16,
+        "pmi": 3.422,
+        "npmi": 0.534
       },
       {
         "pair_rtl": "G05 \u2192 G07",
         "left_prev": "G05",
         "right_next": "G07",
         "count": 66,
-        "expected": 44.85,
-        "pmi": 0.557,
-        "npmi": 0.087
+        "expected": 44.53,
+        "pmi": 0.568,
+        "npmi": 0.089
+      },
+      {
+        "pair_rtl": "G01 \u2192 G06",
+        "left_prev": "G01",
+        "right_next": "G06",
+        "count": 60,
+        "expected": 33.12,
+        "pmi": 0.857,
+        "npmi": 0.131
       },
       {
         "pair_rtl": "G28 \u2192 G01",
         "left_prev": "G28",
         "right_next": "G01",
-        "count": 59,
-        "expected": 15.3,
-        "pmi": 1.948,
-        "npmi": 0.295
-      },
-      {
-        "pair_rtl": "G01 \u2192 G03",
-        "left_prev": "G01",
-        "right_next": "G03",
         "count": 55,
-        "expected": 40.57,
-        "pmi": 0.439,
-        "npmi": 0.065
+        "expected": 13.49,
+        "pmi": 2.028,
+        "npmi": 0.304
       },
       {
         "pair_rtl": "G07 \u2192 G04",
         "left_prev": "G07",
         "right_next": "G04",
         "count": 55,
-        "expected": 63.26,
+        "expected": 63.25,
         "pmi": -0.202,
         "npmi": -0.03
       },
@@ -1852,18 +1843,27 @@
         "left_prev": "G07",
         "right_next": "G05",
         "count": 54,
-        "expected": 46.34,
-        "pmi": 0.221,
-        "npmi": 0.033
+        "expected": 46.14,
+        "pmi": 0.227,
+        "npmi": 0.034
       },
       {
-        "pair_rtl": "G05 \u2192 G01",
-        "left_prev": "G05",
-        "right_next": "G01",
+        "pair_rtl": "G07 \u2192 G03",
+        "left_prev": "G07",
+        "right_next": "G03",
         "count": 54,
-        "expected": 32.07,
-        "pmi": 0.752,
-        "npmi": 0.112
+        "expected": 67.11,
+        "pmi": -0.314,
+        "npmi": -0.047
+      },
+      {
+        "pair_rtl": "G02 \u2192 G01",
+        "left_prev": "G02",
+        "right_next": "G01",
+        "count": 50,
+        "expected": 29.2,
+        "pmi": 0.776,
+        "npmi": 0.114
       }
     ],
     "top_bigrams_pmi": [
@@ -1872,8 +1872,8 @@
         "left_prev": "G56",
         "right_next": "G20A",
         "count": 82,
-        "expected": 2.66,
-        "pmi": 4.946,
+        "expected": 2.72,
+        "pmi": 4.914,
         "npmi": 0.807
       },
       {
@@ -1881,8 +1881,8 @@
         "left_prev": "G10",
         "right_next": "G16",
         "count": 15,
-        "expected": 0.83,
-        "pmi": 4.179,
+        "expected": 0.84,
+        "pmi": 4.16,
         "npmi": 0.487
       },
       {
@@ -1890,36 +1890,36 @@
         "left_prev": "G09",
         "right_next": "G16",
         "count": 42,
-        "expected": 2.68,
-        "pmi": 3.968,
-        "npmi": 0.559
+        "expected": 2.72,
+        "pmi": 3.948,
+        "npmi": 0.56
       },
       {
         "pair_rtl": "G20A \u2192 G20B",
         "left_prev": "G20A",
         "right_next": "G20B",
         "count": 30,
-        "expected": 2.1,
-        "pmi": 3.835,
-        "npmi": 0.506
+        "expected": 2.16,
+        "pmi": 3.796,
+        "npmi": 0.503
       },
       {
         "pair_rtl": "G20A \u2192 G20A",
         "left_prev": "G20A",
         "right_next": "G20A",
         "count": 81,
-        "expected": 6.67,
-        "pmi": 3.602,
-        "npmi": 0.586
+        "expected": 6.82,
+        "pmi": 3.571,
+        "npmi": 0.585
       },
       {
         "pair_rtl": "G16 \u2192 G03",
         "left_prev": "G16",
         "right_next": "G03",
         "count": 66,
-        "expected": 6.1,
-        "pmi": 3.436,
-        "npmi": 0.533
+        "expected": 6.16,
+        "pmi": 3.422,
+        "npmi": 0.534
       },
       {
         "pair_rtl": "G57 \u2192 G06",
@@ -1928,7 +1928,7 @@
         "count": 17,
         "expected": 1.79,
         "pmi": 3.249,
-        "npmi": 0.387
+        "npmi": 0.389
       },
       {
         "pair_rtl": "G20A \u2192 G60",
@@ -1936,25 +1936,25 @@
         "right_next": "G60",
         "count": 22,
         "expected": 2.46,
-        "pmi": 3.158,
-        "npmi": 0.393
+        "pmi": 3.162,
+        "npmi": 0.396
       },
       {
         "pair_rtl": "G18 \u2192 G08",
         "left_prev": "G18",
         "right_next": "G08",
         "count": 81,
-        "expected": 9.19,
-        "pmi": 3.139,
-        "npmi": 0.511
+        "expected": 9.34,
+        "pmi": 3.117,
+        "npmi": 0.51
       },
       {
         "pair_rtl": "G04 \u2192 G57",
         "left_prev": "G04",
         "right_next": "G57",
         "count": 46,
-        "expected": 5.32,
-        "pmi": 3.111,
+        "expected": 5.37,
+        "pmi": 3.098,
         "npmi": 0.447
       },
       {
@@ -1962,35 +1962,35 @@
         "left_prev": "G08",
         "right_next": "G19",
         "count": 85,
-        "expected": 9.89,
-        "pmi": 3.103,
-        "npmi": 0.511
+        "expected": 9.98,
+        "pmi": 3.091,
+        "npmi": 0.512
       },
       {
         "pair_rtl": "G58 \u2192 G08",
         "left_prev": "G58",
         "right_next": "G08",
         "count": 68,
-        "expected": 8.96,
-        "pmi": 2.923,
-        "npmi": 0.457
+        "expected": 9.11,
+        "pmi": 2.901,
+        "npmi": 0.456
       },
       {
         "pair_rtl": "G20B \u2192 G08",
         "left_prev": "G20B",
         "right_next": "G08",
         "count": 32,
-        "expected": 4.79,
-        "pmi": 2.741,
-        "npmi": 0.366
+        "expected": 4.86,
+        "pmi": 2.719,
+        "npmi": 0.365
       },
       {
         "pair_rtl": "G23 \u2192 G03",
         "left_prev": "G23",
         "right_next": "G03",
         "count": 22,
-        "expected": 3.69,
-        "pmi": 2.577,
+        "expected": 3.72,
+        "pmi": 2.562,
         "npmi": 0.321
       },
       {
@@ -1998,36 +1998,45 @@
         "left_prev": "G62",
         "right_next": "G08",
         "count": 26,
-        "expected": 5.24,
-        "pmi": 2.31,
-        "npmi": 0.297
+        "expected": 5.32,
+        "pmi": 2.288,
+        "npmi": 0.295
       },
       {
         "pair_rtl": "G05 \u2192 G57",
         "left_prev": "G05",
         "right_next": "G57",
         "count": 16,
-        "expected": 3.33,
-        "pmi": 2.264,
-        "npmi": 0.267
+        "expected": 3.32,
+        "pmi": 2.267,
+        "npmi": 0.268
       },
       {
         "pair_rtl": "G03 \u2192 G31",
         "left_prev": "G03",
         "right_next": "G31",
         "count": 69,
-        "expected": 16.26,
-        "pmi": 2.085,
-        "npmi": 0.327
+        "expected": 15.67,
+        "pmi": 2.139,
+        "npmi": 0.337
       },
       {
         "pair_rtl": "G03 \u2192 G01",
         "left_prev": "G03",
         "right_next": "G01",
-        "count": 409,
-        "expected": 97.81,
-        "pmi": 2.064,
-        "npmi": 0.542
+        "count": 370,
+        "expected": 85.25,
+        "pmi": 2.118,
+        "npmi": 0.541
+      },
+      {
+        "pair_rtl": "G28 \u2192 G01",
+        "left_prev": "G28",
+        "right_next": "G01",
+        "count": 55,
+        "expected": 13.49,
+        "pmi": 2.028,
+        "npmi": 0.304
       },
       {
         "pair_rtl": "G31 \u2192 G03",
@@ -2036,45 +2045,36 @@
         "count": 29,
         "expected": 7.38,
         "pmi": 1.975,
-        "npmi": 0.259
-      },
-      {
-        "pair_rtl": "G28 \u2192 G01",
-        "left_prev": "G28",
-        "right_next": "G01",
-        "count": 59,
-        "expected": 15.3,
-        "pmi": 1.948,
-        "npmi": 0.295
+        "npmi": 0.26
       }
     ],
     "entropy": {
-      "H_unigram": 4.2894,
-      "H_joint_bigram": 7.4938,
-      "H_prev_marginal": 4.3122,
-      "H_cond_bigram": 3.1816,
-      "mutual_info_bits": 1.0652,
+      "H_unigram": 4.3041,
+      "H_joint_bigram": 7.5176,
+      "H_prev_marginal": 4.3338,
+      "H_cond_bigram": 3.1838,
+      "mutual_info_bits": 1.0743,
       "shuffled_within_line": {
-        "mean": 4.0588,
-        "std": 0.0151
+        "mean": 4.0676,
+        "std": 0.0149
       },
       "shuffled_across_corpus": {
-        "mean": 4.1105,
-        "std": 0.0154
+        "mean": 4.119,
+        "std": 0.0157
       },
-      "delta_vs_within_line": -0.8772,
-      "z_vs_within_line": -58.09,
-      "delta_vs_across_corpus": -0.9289,
-      "z_vs_across_corpus": -60.32
+      "delta_vs_within_line": -0.8838,
+      "z_vs_within_line": -59.31,
+      "delta_vs_across_corpus": -0.9352,
+      "z_vs_across_corpus": -59.56
     },
     "zipf": {
       "vocab": 57,
-      "tokens": 13782,
-      "slope": -2.3242,
-      "intercept": 4.6989,
-      "r2": 0.7856,
-      "zipf_exponent_s": 2.3242,
-      "ks_stat": 0.5805,
+      "tokens": 13570,
+      "slope": -2.3163,
+      "intercept": 4.687,
+      "r2": 0.7832,
+      "zipf_exponent_s": 2.3163,
+      "ks_stat": 0.5902,
       "ranks": [
         1,
         2,
@@ -2136,7 +2136,7 @@
       ],
       "freqs": [
         2173,
-        1501,
+        1292,
         1261,
         1219,
         1057,
@@ -2159,7 +2159,7 @@
         141,
         126,
         122,
-        114,
+        111,
         111,
         89,
         76,
@@ -2194,442 +2194,442 @@
         1
       ],
       "fitted_freqs": [
-        49996.94,
-        9983.64,
-        3890.61,
-        1993.58,
-        1186.85,
-        776.9,
-        542.96,
-        398.09,
-        302.75,
-        237.0,
-        189.9,
-        155.13,
-        128.8,
-        108.42,
-        92.36,
-        79.49,
-        69.04,
-        60.46,
-        53.32,
-        47.32,
-        42.25,
-        37.92,
-        34.2,
-        30.98,
-        28.17,
-        25.72,
-        23.56,
-        21.65,
-        19.95,
-        18.44,
-        17.09,
+        48637.47,
+        9765.55,
+        3817.84,
+        1960.75,
+        1169.37,
+        766.55,
+        536.38,
+        393.68,
+        299.68,
+        234.79,
+        188.28,
+        153.91,
+        127.86,
+        107.7,
+        91.79,
+        79.04,
+        68.69,
+        60.17,
+        53.09,
+        47.14,
+        42.1,
+        37.8,
+        34.1,
+        30.9,
+        28.11,
+        25.67,
+        23.52,
+        21.62,
+        19.94,
+        18.43,
+        17.08,
         15.87,
         14.78,
         13.79,
-        12.89,
-        12.07,
-        11.33,
-        10.65,
-        10.02,
-        9.45,
-        8.92,
-        8.44,
-        7.99,
-        7.57,
-        7.19,
-        6.83,
-        6.5,
-        6.19,
-        5.9,
-        5.63,
-        5.37,
-        5.14,
-        4.91,
-        4.7,
-        4.51,
-        4.32,
-        4.15
+        12.9,
+        12.08,
+        11.34,
+        10.66,
+        10.04,
+        9.47,
+        8.94,
+        8.45,
+        8.01,
+        7.59,
+        7.21,
+        6.85,
+        6.51,
+        6.2,
+        5.92,
+        5.64,
+        5.39,
+        5.15,
+        4.93,
+        4.72,
+        4.53,
+        4.34,
+        4.17
       ],
-      "note": "V=57 signs; KS=0.581 vs discrete Zipf(s=2.32)."
+      "note": "V=57 signs; KS=0.590 vs discrete Zipf(s=2.32)."
     },
     "positional": {
-      "grand_total": 13231,
+      "grand_total": 12988,
       "position_totals": {
-        "initial": 560,
-        "interior": 12312,
-        "final": 359
+        "initial": 554,
+        "interior": 12085,
+        "final": 349
       },
       "eligible_glyphs_tested": 31,
       "min_count_threshold": 25,
-      "chi2_stat": 259.53,
-      "chi2_p": 1.223e-26,
-      "g_test_stat": 261.58,
-      "g_test_p": 5.493e-27,
+      "chi2_stat": 253.19,
+      "chi2_p": 1.43e-25,
+      "g_test_stat": 256.43,
+      "g_test_p": 4.078e-26,
       "dof": 60,
       "top_initial_lift": [
         {
           "canonical_id": "G33",
           "total": 29,
           "initial_count": 3,
-          "initial_lift": 2.444,
+          "initial_lift": 2.425,
           "interior_count": 25,
           "interior_lift": 0.926,
           "final_count": 1,
-          "final_lift": 1.271
+          "final_lift": 1.283
         },
         {
           "canonical_id": "G04",
-          "total": 1205,
+          "total": 1203,
           "initial_count": 101,
-          "initial_lift": 1.98,
-          "interior_count": 1076,
-          "interior_lift": 0.96,
+          "initial_lift": 1.968,
+          "interior_count": 1074,
+          "interior_lift": 0.959,
           "final_count": 28,
-          "final_lift": 0.856
-        },
-        {
-          "canonical_id": "G56",
-          "total": 200,
-          "initial_count": 15,
-          "initial_lift": 1.772,
-          "interior_count": 185,
-          "interior_lift": 0.994,
-          "final_count": 0,
-          "final_lift": 0.0
+          "final_lift": 0.866
         },
         {
           "canonical_id": "G10",
           "total": 135,
           "initial_count": 10,
-          "initial_lift": 1.75,
+          "initial_lift": 1.737,
           "interior_count": 116,
           "interior_lift": 0.923,
           "final_count": 9,
-          "final_lift": 2.457
+          "final_lift": 2.481
         },
         {
           "canonical_id": "G11",
           "total": 163,
           "initial_count": 12,
-          "initial_lift": 1.739,
+          "initial_lift": 1.726,
           "interior_count": 150,
           "interior_lift": 0.989,
           "final_count": 1,
-          "final_lift": 0.226
+          "final_lift": 0.228
+        },
+        {
+          "canonical_id": "G56",
+          "total": 199,
+          "initial_count": 14,
+          "initial_lift": 1.649,
+          "interior_count": 185,
+          "interior_lift": 0.999,
+          "final_count": 0,
+          "final_lift": 0.0
         },
         {
           "canonical_id": "G17",
-          "total": 262,
+          "total": 261,
           "initial_count": 17,
-          "initial_lift": 1.533,
-          "interior_count": 243,
-          "interior_lift": 0.997,
+          "initial_lift": 1.527,
+          "interior_count": 242,
+          "interior_lift": 0.996,
           "final_count": 2,
-          "final_lift": 0.281
+          "final_lift": 0.285
         },
         {
           "canonical_id": "G09",
           "total": 458,
           "initial_count": 26,
-          "initial_lift": 1.341,
+          "initial_lift": 1.331,
           "interior_count": 416,
           "interior_lift": 0.976,
           "final_count": 16,
-          "final_lift": 1.288
+          "final_lift": 1.3
         },
         {
           "canonical_id": "G02",
-          "total": 512,
+          "total": 510,
           "initial_count": 27,
-          "initial_lift": 1.246,
-          "interior_count": 480,
+          "initial_lift": 1.241,
+          "interior_count": 478,
           "interior_lift": 1.007,
           "final_count": 5,
-          "final_lift": 0.36
+          "final_lift": 0.365
         },
         {
           "canonical_id": "G03",
-          "total": 1176,
+          "total": 1171,
           "initial_count": 58,
-          "initial_lift": 1.165,
-          "interior_count": 1106,
-          "interior_lift": 1.011,
+          "initial_lift": 1.161,
+          "interior_count": 1101,
+          "interior_lift": 1.01,
           "final_count": 12,
-          "final_lift": 0.376
+          "final_lift": 0.381
         },
         {
           "canonical_id": "G05",
           "total": 776,
           "initial_count": 38,
-          "initial_lift": 1.157,
+          "initial_lift": 1.148,
           "interior_count": 728,
           "interior_lift": 1.008,
           "final_count": 10,
-          "final_lift": 0.475
+          "final_lift": 0.48
         }
       ],
       "top_final_lift": [
         {
           "canonical_id": "G20B",
-          "total": 119,
+          "total": 118,
           "initial_count": 5,
           "initial_lift": 0.993,
           "interior_count": 105,
-          "interior_lift": 0.948,
-          "final_count": 9,
-          "final_lift": 2.787
+          "interior_lift": 0.956,
+          "final_count": 8,
+          "final_lift": 2.523
         },
         {
           "canonical_id": "G10",
           "total": 135,
           "initial_count": 10,
-          "initial_lift": 1.75,
+          "initial_lift": 1.737,
           "interior_count": 116,
           "interior_lift": 0.923,
           "final_count": 9,
-          "final_lift": 2.457
+          "final_lift": 2.481
         },
         {
           "canonical_id": "G01B",
-          "total": 106,
+          "total": 102,
           "initial_count": 2,
-          "initial_lift": 0.446,
-          "interior_count": 98,
-          "interior_lift": 0.994,
+          "initial_lift": 0.46,
+          "interior_count": 94,
+          "interior_lift": 0.99,
           "final_count": 6,
-          "final_lift": 2.086
+          "final_lift": 2.189
+        },
+        {
+          "canonical_id": "G01",
+          "total": 1237,
+          "initial_count": 16,
+          "initial_lift": 0.303,
+          "interior_count": 1152,
+          "interior_lift": 1.001,
+          "final_count": 69,
+          "final_lift": 2.076
         },
         {
           "canonical_id": "G16",
           "total": 111,
           "initial_count": 3,
-          "initial_lift": 0.639,
+          "initial_lift": 0.634,
           "interior_count": 102,
           "interior_lift": 0.988,
           "final_count": 6,
-          "final_lift": 1.992
-        },
-        {
-          "canonical_id": "G01",
-          "total": 1444,
-          "initial_count": 21,
-          "initial_lift": 0.344,
-          "interior_count": 1345,
-          "interior_lift": 1.001,
-          "final_count": 78,
-          "final_lift": 1.991
+          "final_lift": 2.012
         },
         {
           "canonical_id": "G39",
-          "total": 88,
+          "total": 87,
           "initial_count": 3,
-          "initial_lift": 0.805,
-          "interior_count": 81,
-          "interior_lift": 0.989,
+          "initial_lift": 0.808,
+          "interior_count": 80,
+          "interior_lift": 0.988,
           "final_count": 4,
-          "final_lift": 1.675
+          "final_lift": 1.711
         },
         {
           "canonical_id": "G60",
           "total": 160,
           "initial_count": 4,
-          "initial_lift": 0.591,
+          "initial_lift": 0.586,
           "interior_count": 149,
           "interior_lift": 1.001,
           "final_count": 7,
-          "final_lift": 1.612
+          "final_lift": 1.628
         },
         {
           "canonical_id": "G08",
-          "total": 933,
+          "total": 931,
           "initial_count": 42,
-          "initial_lift": 1.064,
-          "interior_count": 851,
+          "initial_lift": 1.058,
+          "interior_count": 849,
           "interior_lift": 0.98,
           "final_count": 40,
-          "final_lift": 1.58
+          "final_lift": 1.599
         },
         {
           "canonical_id": "G62",
-          "total": 140,
+          "total": 139,
           "initial_count": 3,
           "initial_lift": 0.506,
-          "interior_count": 132,
+          "interior_count": 131,
           "interior_lift": 1.013,
           "final_count": 5,
-          "final_lift": 1.316
+          "final_lift": 1.339
         },
         {
-          "canonical_id": "G18",
-          "total": 170,
-          "initial_count": 7,
-          "initial_lift": 0.973,
-          "interior_count": 157,
-          "interior_lift": 0.992,
-          "final_count": 6,
-          "final_lift": 1.301
+          "canonical_id": "G19",
+          "total": 255,
+          "initial_count": 10,
+          "initial_lift": 0.919,
+          "interior_count": 236,
+          "interior_lift": 0.995,
+          "final_count": 9,
+          "final_lift": 1.313
         }
       ],
       "all_glyph_lifts": [
         {
           "canonical_id": "G07",
-          "total": 2082,
+          "total": 2075,
           "initial_count": 62,
-          "initial_lift": 0.704,
-          "interior_count": 1967,
+          "initial_lift": 0.7,
+          "interior_count": 1960,
           "interior_lift": 1.015,
           "final_count": 53,
-          "final_lift": 0.938
+          "final_lift": 0.951
         },
         {
           "canonical_id": "G01",
-          "total": 1444,
-          "initial_count": 21,
-          "initial_lift": 0.344,
-          "interior_count": 1345,
+          "total": 1237,
+          "initial_count": 16,
+          "initial_lift": 0.303,
+          "interior_count": 1152,
           "interior_lift": 1.001,
-          "final_count": 78,
-          "final_lift": 1.991
+          "final_count": 69,
+          "final_lift": 2.076
         },
         {
           "canonical_id": "G04",
-          "total": 1205,
+          "total": 1203,
           "initial_count": 101,
-          "initial_lift": 1.98,
-          "interior_count": 1076,
-          "interior_lift": 0.96,
+          "initial_lift": 1.968,
+          "interior_count": 1074,
+          "interior_lift": 0.959,
           "final_count": 28,
-          "final_lift": 0.856
+          "final_lift": 0.866
         },
         {
           "canonical_id": "G03",
-          "total": 1176,
+          "total": 1171,
           "initial_count": 58,
-          "initial_lift": 1.165,
-          "interior_count": 1106,
-          "interior_lift": 1.011,
+          "initial_lift": 1.161,
+          "interior_count": 1101,
+          "interior_lift": 1.01,
           "final_count": 12,
-          "final_lift": 0.376
+          "final_lift": 0.381
         },
         {
           "canonical_id": "G06",
-          "total": 1017,
+          "total": 1013,
           "initial_count": 46,
-          "initial_lift": 1.069,
-          "interior_count": 949,
+          "initial_lift": 1.065,
+          "interior_count": 945,
           "interior_lift": 1.003,
           "final_count": 22,
-          "final_lift": 0.797
+          "final_lift": 0.808
         },
         {
           "canonical_id": "G08",
-          "total": 933,
+          "total": 931,
           "initial_count": 42,
-          "initial_lift": 1.064,
-          "interior_count": 851,
+          "initial_lift": 1.058,
+          "interior_count": 849,
           "interior_lift": 0.98,
           "final_count": 40,
-          "final_lift": 1.58
+          "final_lift": 1.599
         },
         {
           "canonical_id": "G05",
           "total": 776,
           "initial_count": 38,
-          "initial_lift": 1.157,
+          "initial_lift": 1.148,
           "interior_count": 728,
           "interior_lift": 1.008,
           "final_count": 10,
-          "final_lift": 0.475
+          "final_lift": 0.48
         },
         {
           "canonical_id": "G02",
-          "total": 512,
+          "total": 510,
           "initial_count": 27,
-          "initial_lift": 1.246,
-          "interior_count": 480,
+          "initial_lift": 1.241,
+          "interior_count": 478,
           "interior_lift": 1.007,
           "final_count": 5,
-          "final_lift": 0.36
+          "final_lift": 0.365
         },
         {
           "canonical_id": "G09",
           "total": 458,
           "initial_count": 26,
-          "initial_lift": 1.341,
+          "initial_lift": 1.331,
           "interior_count": 416,
           "interior_lift": 0.976,
           "final_count": 16,
-          "final_lift": 1.288
+          "final_lift": 1.3
         },
         {
           "canonical_id": "G20A",
-          "total": 385,
+          "total": 384,
           "initial_count": 7,
-          "initial_lift": 0.43,
-          "interior_count": 372,
+          "initial_lift": 0.427,
+          "interior_count": 371,
           "interior_lift": 1.038,
           "final_count": 6,
-          "final_lift": 0.574
+          "final_lift": 0.581
         },
         {
           "canonical_id": "G17",
-          "total": 262,
+          "total": 261,
           "initial_count": 17,
-          "initial_lift": 1.533,
-          "interior_count": 243,
-          "interior_lift": 0.997,
+          "initial_lift": 1.527,
+          "interior_count": 242,
+          "interior_lift": 0.996,
           "final_count": 2,
-          "final_lift": 0.281
+          "final_lift": 0.285
         },
         {
           "canonical_id": "G19",
-          "total": 257,
+          "total": 255,
           "initial_count": 10,
           "initial_lift": 0.919,
-          "interior_count": 238,
+          "interior_count": 236,
           "interior_lift": 0.995,
           "final_count": 9,
-          "final_lift": 1.291
+          "final_lift": 1.313
         },
         {
           "canonical_id": "G58",
           "total": 246,
           "initial_count": 9,
-          "initial_lift": 0.864,
+          "initial_lift": 0.858,
           "interior_count": 231,
           "interior_lift": 1.009,
           "final_count": 6,
-          "final_lift": 0.899
+          "final_lift": 0.908
         },
         {
           "canonical_id": "G31",
           "total": 232,
           "initial_count": 6,
-          "initial_lift": 0.611,
+          "initial_lift": 0.606,
           "interior_count": 223,
           "interior_lift": 1.033,
           "final_count": 3,
-          "final_lift": 0.477
+          "final_lift": 0.481
         },
         {
           "canonical_id": "G28",
-          "total": 200,
+          "total": 199,
           "initial_count": 4,
-          "initial_lift": 0.473,
-          "interior_count": 194,
+          "initial_lift": 0.471,
+          "interior_count": 193,
           "interior_lift": 1.042,
           "final_count": 2,
-          "final_lift": 0.369
+          "final_lift": 0.374
         },
         {
           "canonical_id": "G56",
-          "total": 200,
-          "initial_count": 15,
-          "initial_lift": 1.772,
+          "total": 199,
+          "initial_count": 14,
+          "initial_lift": 1.649,
           "interior_count": 185,
-          "interior_lift": 0.994,
+          "interior_lift": 0.999,
           "final_count": 0,
           "final_lift": 0.0
         },
@@ -2637,121 +2637,121 @@
           "canonical_id": "G23",
           "total": 177,
           "initial_count": 5,
-          "initial_lift": 0.667,
+          "initial_lift": 0.662,
           "interior_count": 171,
           "interior_lift": 1.038,
           "final_count": 1,
-          "final_lift": 0.208
+          "final_lift": 0.21
         },
         {
           "canonical_id": "G18",
           "total": 170,
           "initial_count": 7,
-          "initial_lift": 0.973,
+          "initial_lift": 0.965,
           "interior_count": 157,
-          "interior_lift": 0.992,
+          "interior_lift": 0.993,
           "final_count": 6,
-          "final_lift": 1.301
+          "final_lift": 1.313
         },
         {
           "canonical_id": "G11",
           "total": 163,
           "initial_count": 12,
-          "initial_lift": 1.739,
+          "initial_lift": 1.726,
           "interior_count": 150,
           "interior_lift": 0.989,
           "final_count": 1,
-          "final_lift": 0.226
+          "final_lift": 0.228
         },
         {
           "canonical_id": "G60",
           "total": 160,
           "initial_count": 4,
-          "initial_lift": 0.591,
+          "initial_lift": 0.586,
           "interior_count": 149,
           "interior_lift": 1.001,
           "final_count": 7,
-          "final_lift": 1.612
+          "final_lift": 1.628
         },
         {
           "canonical_id": "G62",
-          "total": 140,
+          "total": 139,
           "initial_count": 3,
           "initial_lift": 0.506,
-          "interior_count": 132,
+          "interior_count": 131,
           "interior_lift": 1.013,
           "final_count": 5,
-          "final_lift": 1.316
+          "final_lift": 1.339
         },
         {
           "canonical_id": "G10",
           "total": 135,
           "initial_count": 10,
-          "initial_lift": 1.75,
+          "initial_lift": 1.737,
           "interior_count": 116,
           "interior_lift": 0.923,
           "final_count": 9,
-          "final_lift": 2.457
+          "final_lift": 2.481
         },
         {
           "canonical_id": "G20B",
-          "total": 119,
+          "total": 118,
           "initial_count": 5,
           "initial_lift": 0.993,
           "interior_count": 105,
-          "interior_lift": 0.948,
-          "final_count": 9,
-          "final_lift": 2.787
+          "interior_lift": 0.956,
+          "final_count": 8,
+          "final_lift": 2.523
         },
         {
           "canonical_id": "G57",
           "total": 117,
           "initial_count": 2,
-          "initial_lift": 0.404,
+          "initial_lift": 0.401,
           "interior_count": 113,
           "interior_lift": 1.038,
           "final_count": 2,
-          "final_lift": 0.63
+          "final_lift": 0.636
         },
         {
           "canonical_id": "G16",
           "total": 111,
           "initial_count": 3,
-          "initial_lift": 0.639,
+          "initial_lift": 0.634,
           "interior_count": 102,
           "interior_lift": 0.988,
           "final_count": 6,
-          "final_lift": 1.992
+          "final_lift": 2.012
         },
         {
           "canonical_id": "G01B",
-          "total": 106,
+          "total": 102,
           "initial_count": 2,
-          "initial_lift": 0.446,
-          "interior_count": 98,
-          "interior_lift": 0.994,
+          "initial_lift": 0.46,
+          "interior_count": 94,
+          "interior_lift": 0.99,
           "final_count": 6,
-          "final_lift": 2.086
+          "final_lift": 2.189
         },
         {
           "canonical_id": "G39",
-          "total": 88,
+          "total": 87,
           "initial_count": 3,
-          "initial_lift": 0.805,
-          "interior_count": 81,
-          "interior_lift": 0.989,
+          "initial_lift": 0.808,
+          "interior_count": 80,
+          "interior_lift": 0.988,
           "final_count": 4,
-          "final_lift": 1.675
+          "final_lift": 1.711
         },
         {
           "canonical_id": "G46A",
-          "total": 75,
+          "total": 74,
           "initial_count": 2,
-          "initial_lift": 0.63,
-          "interior_count": 72,
-          "interior_lift": 1.032,
+          "initial_lift": 0.634,
+          "interior_count": 71,
+          "interior_lift": 1.031,
           "final_count": 1,
-          "final_lift": 0.491
+          "final_lift": 0.503
         },
         {
           "canonical_id": "G22",
@@ -2761,7 +2761,7 @@
           "interior_count": 37,
           "interior_lift": 1.046,
           "final_count": 1,
-          "final_lift": 0.97
+          "final_lift": 0.979
         },
         {
           "canonical_id": "G01A",
@@ -2777,17 +2777,17 @@
           "canonical_id": "G33",
           "total": 29,
           "initial_count": 3,
-          "initial_lift": 2.444,
+          "initial_lift": 2.425,
           "interior_count": 25,
           "interior_lift": 0.926,
           "final_count": 1,
-          "final_lift": 1.271
+          "final_lift": 1.283
         },
         {
           "canonical_id": "G21",
           "total": 23,
           "initial_count": 1,
-          "initial_lift": 1.027,
+          "initial_lift": 1.019,
           "interior_count": 22,
           "interior_lift": 1.028,
           "final_count": 0,
@@ -2797,7 +2797,7 @@
           "canonical_id": "G32",
           "total": 20,
           "initial_count": 1,
-          "initial_lift": 1.181,
+          "initial_lift": 1.172,
           "interior_count": 19,
           "interior_lift": 1.021,
           "final_count": 0,
@@ -2807,7 +2807,7 @@
           "canonical_id": "G48",
           "total": 19,
           "initial_count": 1,
-          "initial_lift": 1.244,
+          "initial_lift": 1.234,
           "interior_count": 18,
           "interior_lift": 1.018,
           "final_count": 0,
@@ -2821,23 +2821,23 @@
           "interior_count": 17,
           "interior_lift": 1.015,
           "final_count": 1,
-          "final_lift": 2.048
+          "final_lift": 2.067
         },
         {
           "canonical_id": "G27",
           "total": 15,
           "initial_count": 3,
-          "initial_lift": 4.725,
+          "initial_lift": 4.689,
           "interior_count": 11,
           "interior_lift": 0.788,
           "final_count": 1,
-          "final_lift": 2.457
+          "final_lift": 2.481
         },
         {
           "canonical_id": "G30",
           "total": 15,
           "initial_count": 1,
-          "initial_lift": 1.575,
+          "initial_lift": 1.563,
           "interior_count": 14,
           "interior_lift": 1.003,
           "final_count": 0,
@@ -2901,17 +2901,17 @@
           "interior_count": 5,
           "interior_lift": 0.896,
           "final_count": 1,
-          "final_lift": 6.143
+          "final_lift": 6.202
         },
         {
           "canonical_id": "G29",
           "total": 6,
           "initial_count": 2,
-          "initial_lift": 7.876,
+          "initial_lift": 7.815,
           "interior_count": 2,
           "interior_lift": 0.358,
           "final_count": 2,
-          "final_lift": 12.285
+          "final_lift": 12.405
         },
         {
           "canonical_id": "G63",
@@ -2931,7 +2931,7 @@
           "interior_count": 2,
           "interior_lift": 0.716,
           "final_count": 1,
-          "final_lift": 12.285
+          "final_lift": 12.405
         },
         {
           "canonical_id": "G26",
@@ -2957,7 +2957,7 @@
           "canonical_id": "G42",
           "total": 1,
           "initial_count": 1,
-          "initial_lift": 23.627,
+          "initial_lift": 23.444,
           "interior_count": 0,
           "interior_lift": 0.0,
           "final_count": 0,
@@ -2991,7 +2991,7 @@
           "interior_count": 0,
           "interior_lift": 0.0,
           "final_count": 1,
-          "final_lift": 36.855
+          "final_lift": 37.215
         },
         {
           "canonical_id": "G43",
@@ -3001,7 +3001,7 @@
           "interior_count": 0,
           "interior_lift": 0.0,
           "final_count": 1,
-          "final_lift": 36.855
+          "final_lift": 37.215
         },
         {
           "canonical_id": "G51",

@@ -297,10 +297,25 @@ def run_rematch_v2() -> None:
     bank2 = _build_clean_bank(root, extra_seeds, max_per_sign=5)
     print(f"Pass 2 crisp bank: {len(bank2['cids'])} exemplars across {len(set(bank2['cids']))} signs")
     res2 = match_batch_v2(sv_all, hv_all, bin_all, dt_all, w_all, h_all, bank2)
+    # Build tiny G01-only sub-bank so failed G01A/G01B guard fallbacks check exact G01 distance & gates
+    g01_mask = bank2["cids"] == "G01"
+    g01_bank = {k: v[g01_mask] for k, v in bank2.items()}
     print(f"Matched all {N:,} tokens in {time.time()-t0:.1f}s")
 
     # Load refreshed Folio 1r gold ground truth from folio1r_resolved_tokens.json
     f1_gold = {t["raw_id"]: t for t in json.loads((stage1 / "folio1r_resolved_tokens.json").read_text(encoding="utf-8"))}
+
+    def _fallback_to_g01(tok_idx: int) -> Tuple[str, str, float, str]:
+        m_g01 = match_batch_v2(
+            sv_all[tok_idx : tok_idx + 1],
+            hv_all[tok_idx : tok_idx + 1],
+            bin_all[tok_idx : tok_idx + 1],
+            dt_all[tok_idx : tok_idx + 1],
+            w_all[tok_idx : tok_idx + 1],
+            h_all[tok_idx : tok_idx + 1],
+            g01_bank,
+        )[0]
+        return "G01", "glyph", float(m_g01["v2_dist"]), m_g01["conf"]
 
     old_conf_cnt = sum(1 for t in toks if t["review_confidence"] != "needs_human")
     old_counts = Counter(t["canonical_id"] for t in toks if t["review_confidence"] != "needs_human")
@@ -345,19 +360,12 @@ def run_rematch_v2() -> None:
         best_d = m["v2_dist"]
         conf = m["conf"]
 
-        # G01A (horned ∀) topological guard: if matched G01A without top horns, route to G01 instead
+        # G01A (horned ∀) topological guard: if matched G01A without top horns, score directly against G01 exemplars
         if best_cid == "G01A" and conf != "needs_human":
             im = fol_cache[t["folio_guess"]]
             cr = im[t["y"] : t["y"] + t["h"], t["x"] : t["x"] + t["w"]]
             if not has_top_horns(cr):
-                best_cid = "G01"
-                best_cls = "glyph"
-                if m["second_cid"] == "G01":
-                    best_d = m["second_dist"]
-                    if best_d > V2_MED_DIST:
-                        conf = "needs_human"
-                    elif best_d > V2_HIGH_DIST:
-                        conf = "medium"
+                best_cid, best_cls, best_d, conf = _fallback_to_g01(idx)
 
         # G01B (solid filled ▼) <-> G01 (hollow ∇) bidirectional interior-fill guard + physical outlier bounds
         if best_cid in ("G01", "G01B") and conf != "needs_human":
@@ -368,14 +376,7 @@ def run_rematch_v2() -> None:
                 im = fol_cache[t["folio_guess"]]
                 solid_ok = is_solid_filled_wedge(im, t["x"], t["y"], t["w"], t["h"])
                 if best_cid == "G01B" and not solid_ok:
-                    best_cid = "G01"
-                    best_cls = "glyph"
-                    if m["second_cid"] == "G01":
-                        best_d = m["second_dist"]
-                        if best_d > V2_MED_DIST:
-                            conf = "needs_human"
-                        elif best_d > V2_HIGH_DIST:
-                            conf = "medium"
+                    best_cid, best_cls, best_d, conf = _fallback_to_g01(idx)
                 elif best_cid == "G01" and solid_ok:
                     cr = im[t["y"] : t["y"] + t["h"], t["x"] : t["x"] + t["w"]]
                     if not has_top_horns(cr):
