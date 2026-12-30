@@ -6,7 +6,7 @@ Chronological engineering log, paleographic observations, bug fixes, human-in-th
 
 ## 1. Guiding Principles & Guardrails
 
-1. **Neutral Sign IDs Only:** Every canonical token carries a neutral label (`G01`–`G56`, `G20A`/`G20B`, `G46A`/`G46B`). Unicode lookalikes (`∇`, `乙`, `Я`, `୨`, `( · )`, `·)`) are strictly casual visual shorthand for human review — never phonetic or linguistic assumptions.
+1. **Neutral Sign IDs Only:** Every canonical token carries a neutral label (`G01`–`G63`, `G20A`/`G20B`, `G46A`/`G46B`). Unicode lookalikes (`∇`, `乙`, `Я`, `୨`, `( · )`, `·)`) are strictly casual visual shorthand for human review — never phonetic or linguistic assumptions.
 2. **Human-in-the-Loop Promotion:** Unseen clusters (`needs_human`) are never auto-promoted into the confirmed corpus without visual inspection across multiple folios.
 3. **Clean Separation of Concerns:** Non-textual elements (`UNDER` underlines, `DOT_C` multi-dot rosettes, `ORNAM` colophon ornaments, `ILLUS` framed illustrations, `NOISE`) are routed to sidecar tables and act as hard adjacency barriers for bigram statistics.
 4. **Wide-Cut Guardrails (`src/wide_split_guard.py`):**
@@ -127,11 +127,23 @@ Clustered `7,891` clean `UNMATCHED_CANDIDATE` tokens into 119 recurring families
 - **Variant Watchlist (`src/stage2_variant_watchlist.py`):** Saved `output/stage2/variant_watchlist.csv/.json` tracking **15 `EYE_MULTI_DOT`** candidates (`125r L3`, etc.) and **35 `G01_HORNED_A` (`∀`)** tokens (**22.9%** line-final).
 - **Live GitHub Pages Site (`docs/`):** Deployed interactive Corpus Dashboard + 61-Sign Searchable Catalog + High-Priority Human Token Queue + 5 Daily Quest Sets (`docs/index.html`) AND lazy-loaded **447-Folio Page-by-Page Workbench** (`docs/folio1r.html` + `docs/folios/`).
 
+### H. 447-Folio Page-by-Page Workbench & Expandable Visual Occurrences Explorer (`src/build_folio_assets.py`, `src/build_folio_workbench_pages.py`, `docs/`)
+- **Lazy-Loaded 447-Folio Asset Pipeline (`src/build_folio_assets.py`):**
+  - Exported normalized WebP scans (`docs/folios/img/{folio}.webp`, `11.74 MB` across 447 folios, ~27 KB/page), per-folio token JSONs (`docs/folios/data/{folio}.json`, `5.89 MB`), and `docs/folios/manifest.json` (`63.2 KB`).
+  - Upgraded `docs/folio1r.html` into a full **447-Folio Page-by-Page Workbench** with `◀ Prev` / `Next ▶` buttons, folio dropdown (`1r`–`224r`), quick-jump box, `←`/`→` keyboard navigation, `?folio=93r` deep-linking, confidence/line/sign overlays, zoomed glyph inspector, line strips, and per-folio CSV/JSON export.
+- **Expandable Visual Occurrences Explorer (commit `f11bfab`):**
+  - Extended `src/build_folio_assets.py` to export 61 compact per-sign occurrence indexes under `docs/folios/signs/{cid}.json` (`1.35 MB` total covering all **28,030** confirmed tokens; row schema `[fol, ln, rtl, x, y, w, h, conf, dist, prev, next, pos]`).
+  - Added **`▸ Expand All Visual Occurrences (N)`** directly inside the Sign Detail Inspector in `docs/index.html`: lazily fetches the sign's JSON index and crops live `<canvas>` thumbnails on the fly from cached `docs/folios/img/{fol}.webp` scans (zero duplicate image storage).
+  - Supports **24-at-a-time** incremental loading (`Load 24 More`, `+96 More`, `Reset to 24`), **Table** (with RTL context `prev → sign → next`, dimensions, confidence/boundary badges, distance, and `Open ↗` workbench deep link) vs. **Visual Grid** contact-sheet toggle, filters (`All`, `High`, `Med`, `Line-Initial`, `Line-Final`, folio/neighbor search), and **Folio Order / Best Match First / Outliers First** sorting for rapid visual QA of high-distance edge cases.
+- **Documentation & Git Hygiene:** Added `notebook_paper_draft.md` and `*.notebook.md` to `.gitignore` so running Gemini Notebook paper drafts stay strictly local and out of GitHub while engineering notes live in `DEV_NOTES.md`.
+
 ---
 
 ## 5. Active Queue & Next Steps (Batch 2)
 
 1. **Review Fresh Batch 2 Unseen Wave (`NEW_01`–`NEW_20`, 1,571 / 6,081 unseen tokens)** via the **Daily Decipherment Quest Board (`Q1`–`Q5`)** on https://ganymede-lab.github.io/CodegraphicParser/ (or `output/stage2/needs_human_candidates_sheet.png`).
-2. **Validate Watchlist Items:** Monitor the `15` `EYE_MULTI_DOT` and `35` `G01_HORNED_A` (`∀`) tokens in `output/stage2/variant_watchlist.csv` across Quest Cards before deciding on any `G01B` split.
-3. **Iterate Batch 2 → Batch N Promotions:** Continue expanding verified sign inventory toward the full long-tail inventory (staying spoiler-free), watching coverage climb past 85–90%+ and Zipf slope relax, then transition to general line-structure analysis!
+2. **Validate Watchlist Items:** Monitor the `15` `EYE_MULTI_DOT` (e.g., `125r L3` Double-Dot Eye `( : )`) and `35` `G01_HORNED_A` (`∀`, e.g., `195r L4`) tokens in `output/stage2/variant_watchlist.csv` across Quest Cards before deciding on any `G01B` split.
+3. **Visual Audit via Occurrences Explorer:** Use **`Sort: Outliers First`** inside any cataloged sign's expandable visual occurrences table to catch misassigned high-distance tokens or hidden variants early.
+4. **Iterate Batch 2 → Batch N Promotions:** Continue expanding verified sign inventory toward the full long-tail inventory (staying spoiler-free), watching coverage climb past 85–90%+ and Zipf slope relax, then transition to general line-structure analysis.
+
 

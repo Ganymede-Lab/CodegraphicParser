@@ -36,11 +36,11 @@ An auditable, human-in-the-loop computer vision and statistical cryptanalysis pi
    - Splits all 223 double-page spreads at 300 DPI grayscale via vertical spine/ink-density gutter detection across the 35–65% band, generating a full QA contact sheet (`output/stage2/spread_gutter_qa.png`).
    - Masks framed illustrations cleanly, normalizes every folio to Folio 1r scale in right-to-left (`rtl_idx`) reading order, routes rules/dot-rosettes/marginalia to `corpus_sidecar.csv`, matches against verified exemplars (`high <= 0.16`, `medium <= 0.23`, else `needs_human`), and clusters recurring unseen signs (`NEW_01`–`NEW_20`) for human-in-the-loop review.
 
-3. **Stage 3 — Baseline Corpus Statistics & Interactive Dashboard (`src/stage3_corpus_stats.py`, `src/build_stage3_dashboard.py`)**
+3. **Stage 3 — Baseline Corpus Statistics, Interactive Dashboard & 447-Folio Workbench (`src/stage3_corpus_stats.py`, `src/build_folio_assets.py`, `src/build_stage3_dashboard.py`)**
    - Computes unigrams, strict adjacent RTL bigrams (enforcing `dx <= 14 px` and sidecar barriers), PMI/NPMI, Shannon & conditional bigram entropy vs. Monte Carlo shuffled baselines, Zipf OLS + KS diagnostics, and line-initial/interior/final positional bias ($\chi^2$ and $G$-test).
-   - Bundles all data, exemplar thumbnails, and searchable visual sign catalog into standalone HTML artifacts:
-     - `output/stage3/rohonc_corpus_dashboard.html` — Stage 1–3 audit, entropy/Zipf/PMI/positional charts, and searchable 54-sign catalog with RTL neighbor inspector.
-     - `output/page_001/rohonc_page1_table.html` — Interactive Folio 1r character table & canvas overlay.
+   - Builds the live GitHub Pages site (`docs/`) and standalone HTML artifacts:
+     - `docs/index.html` (`output/stage3/rohonc_corpus_dashboard.html`) — Stage 1–3 audit, entropy/Zipf/PMI/positional charts, High-Priority Human Token Queue, Daily Decipherment Quest Board (`Q1`–`Q5`), and searchable **61-sign catalog** with RTL neighbor inspector and **expandable visual occurrences explorer** (lazy-loaded `<canvas>` crops across all 28,030 confirmed occurrences).
+     - `docs/folio1r.html` + `docs/folios/` — Lazy-loaded **447-Folio Page-by-Page Workbench** with WebP folio scans, per-folio JSON overlays, and per-sign occurrence indexes (`docs/folios/signs/*.json`).
 
 ---
 
@@ -55,21 +55,24 @@ pip install -r requirements.txt
 mkdir -p data
 curl -L -o data/Rohonci_Codex_K_114cs.pdf "https://real-ms.mtak.hu/80/6/Rohonci_Codex_K_114cs.pdf"
 
-# 2. Run Stage 1 + human-verified exemplar splits/promotions
+# 2. Run Stage 1 + human-verified exemplar splits/promotions (G01–G63)
 PYTHONPATH=. python src/segment_page.py
 PYTHONPATH=. python src/stage1_resolve.py
 PYTHONPATH=. python src/stage1_split_g20.py
 PYTHONPATH=. python src/stage1_split_g46.py
 PYTHONPATH=. python src/stage1_promote_g56.py
+PYTHONPATH=. python src/stage1_promote_batch1.py
 
-# 3. Run Stage 2 (300-DPI spread splitter + 447-folio segmentation + unseen clustering)
+# 3. Run Stage 2 (300-DPI spread splitter + 447-folio segmentation + watchlist + unseen clustering)
 PYTHONPATH=. python src/stage2_split_spreads.py
 PYTHONPATH=. python src/stage2_segment_corpus.py
 PYTHONPATH=. python src/stage2_suspicious_pairs.py
+PYTHONPATH=. python src/stage2_variant_watchlist.py
 PYTHONPATH=. python src/stage2_cluster_unseen.py
 
-# 4. Run Stage 3 statistics & rebuild standalone HTML dashboard
+# 4. Run Stage 3 statistics, 447-folio/sign assets & rebuild GitHub Pages dashboard
 PYTHONPATH=. python src/stage3_corpus_stats.py
+PYTHONPATH=. python src/build_folio_assets.py
 PYTHONPATH=. python src/build_stage3_dashboard.py
 ```
 
@@ -78,10 +81,11 @@ PYTHONPATH=. python src/build_stage3_dashboard.py
 ## Repository Map
 
 - [`DEV_NOTES.md`](DEV_NOTES.md) — Full chronological engineering log, paleographic discoveries, bug fixes, human-in-the-loop audit decisions, and queued next steps.
-- `src/` — All Stage 1–3 segmentation, matching, clustering, statistics, and HTML bundling scripts.
+- `src/` — All Stage 1–3 segmentation, matching, clustering, statistics, folio-asset, and HTML bundling scripts.
+- `docs/` — Deployed GitHub Pages site (`index.html`, `folio1r.html`, `folios/img/*.webp`, `folios/data/*.json`, `folios/signs/*.json`).
 - `output/stage1/` — Folio 1r deterministic audit tables, `sign_catalog.json`, `exemplars.npz`, promoted exemplar crops, and wide-crop audit sheets.
-- `output/stage2/` — Spread manifest, 447-folio token table (`corpus_tokens.csv`), sidecar & watchlist tables, and human-review visual galleries (`needs_human_candidates_sheet.png`, 300-DPI zooms, etc.).
+- `output/stage2/` — Spread manifest, 447-folio token table (`corpus_tokens.csv`), sidecar & variant watchlist tables, and human-review visual galleries (`needs_human_candidates_sheet.png`, 300-DPI zooms, etc.).
 - `output/stage3/` — Statistical JSON/CSV reports (`stage3_stats.json`, PMI bigrams, positional lifts, communicative pairs) and standalone `rohonc_corpus_dashboard.html`.
 - `output/page_001/` — Folio 1r crops, annotated overlay, contact sheet, and interactive `rohonc_page1_table.html`.
 
-> **Methodological Note:** All sign IDs (`G01`–`G56`, `G20A`/`G20B`, `G46A`/`G46B`) are strictly neutral visual identifiers. Any Unicode lookalikes (`∇`, `乙`, `Я`, `୨`, `( · )`) appearing in notes or UI labels are visual shorthand only — never phonetic or linguistic claims.
+> **Methodological Note:** All sign IDs (`G01`–`G63`, `G20A`/`G20B`, `G46A`/`G46B`) are strictly neutral visual identifiers. Any Unicode lookalikes (`∇`, `乙`, `Я`, `୨`, `( · )`, `·)`) appearing in notes or UI labels are visual shorthand only — never phonetic or linguistic claims.
