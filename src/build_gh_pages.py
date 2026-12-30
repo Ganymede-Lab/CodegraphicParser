@@ -134,7 +134,7 @@ def adapt_for_gh_pages(html: str, active: str) -> str:
 
 
 def build_gh_pages() -> None:
-    root = Path("/home/antigravity/rohonc-codex")
+    root = Path(__file__).resolve().parent.parent
     docs = root / "docs"
     docs.mkdir(parents=True, exist_ok=True)
     (docs / ".nojekyll").write_text("", encoding="utf-8")

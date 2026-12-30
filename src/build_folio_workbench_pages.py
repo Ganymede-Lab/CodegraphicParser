@@ -146,9 +146,11 @@ __SITE_NAV__
               <div class="flex flex-wrap items-center gap-1.5">
                 <span id="detId" class="font-mono font-semibold text-sm">Select a glyph</span>
                 <span id="detConf" class="px-1.5 py-0.5 rounded border font-mono text-xs hidden"></span>
-                <button id="detGroupBtn" type="button" class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono font-semibold cursor-pointer hidden" style="color:var(--link);"></button>
+                <button id="detGroupBtn" type="button" class="px-1.5 py-0.5 rounded border border-[var(--border)] font-mono font-semibold cursor-pointer hidden" style="color:var(--link);" title="Filter this folio to all matching signs"></button>
+                <a id="detCatalogLink" href="./index.html" class="px-1.5 py-0.5 rounded border border-[var(--primary)] font-mono text-xs hidden hover:opacity-90" style="color:var(--link);" title="Inspect this sign in the Sign Catalog">Catalog ↗</a>
               </div>
-              <div id="detName" class="font-medium text-xs"></div>
+              <div id="detBelongs" class="font-semibold text-xs hidden"></div>
+              <div id="detName" class="font-medium text-xs text-[var(--muted-foreground)]"></div>
               <div id="detMeta" class="text-[var(--muted-foreground)] font-mono leading-relaxed">Click any bounding box on the scan or row in the table.</div>
               <div class="flex flex-wrap items-center gap-1.5 pt-1">
                 <input id="detLabelInput" type="text" placeholder="Assign draft label…" class="flex-1 min-w-[120px] bg-[var(--background)] border border-[var(--border)] rounded px-2 py-1 text-xs text-[var(--foreground)]" />
@@ -310,14 +312,24 @@ __SITE_NAV__
 
     function getFilteredItems() {
       const q = filterSearch.trim().toLowerCase();
+      const signM = q.match(/^g0*(\d+)([ab])?$/i);
+      const normG = signM ? (parseInt(signM[1], 10) < 10 ? `g0${parseInt(signM[1], 10)}${(signM[2] || "").toLowerCase()}` : `g${parseInt(signM[1], 10)}${(signM[2] || "").toLowerCase()}`) : null;
+      const lrM = q.match(/^l0*(\d+)\s*r0*(\d+)$/i);
       const base = getVisibleItems().filter(it => {
         if (filterLine !== "all" && String(it.line) !== filterLine) return false;
         if (filterConf === "confirmed" && it.conf !== "high" && it.conf !== "medium") return false;
         else if (filterConf !== "all" && filterConf !== "confirmed" && it.conf !== filterConf) return false;
         if (filterGroup !== "all" && it.cid !== filterGroup) return false;
         if (q) {
-          const hay = `${it.id} ${it.cid} ${signShortName(it.cid)} ${it.conf} L${it.line} R${it.rtl} ${userLabels[it.id] || ""}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+          if (normG) {
+            const cidL = it.cid.toLowerCase();
+            if (cidL !== normG && cidL !== `cand_${normG}` && !( !signM[2] && cidL.startsWith(normG) && /^g\d+[ab]$/.test(cidL) )) return false;
+          } else if (lrM) {
+            if (it.line !== parseInt(lrM[1], 10) || it.rtl !== parseInt(lrM[2], 10)) return false;
+          } else {
+            const hay = `${it.id} ${it.cid} ${signShortName(it.cid)} ${it.conf} L${it.line} R${it.rtl} ${userLabels[it.id] || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
         }
         return true;
       });
@@ -391,6 +403,8 @@ __SITE_NAV__
       const detId = document.getElementById("detId");
       const detConf = document.getElementById("detConf");
       const detGroupBtn = document.getElementById("detGroupBtn");
+      const detCatalogLink = document.getElementById("detCatalogLink");
+      const detBelongs = document.getElementById("detBelongs");
       const detName = document.getElementById("detName");
       const detMeta = document.getElementById("detMeta");
       const detInp = document.getElementById("detLabelInput");
@@ -402,6 +416,8 @@ __SITE_NAV__
         detId.textContent = "Select a glyph";
         detConf.classList.add("hidden");
         detGroupBtn.classList.add("hidden");
+        detCatalogLink.classList.add("hidden");
+        detBelongs.classList.add("hidden");
         detName.textContent = "";
         detMeta.textContent = "Click any bounding box on the scan or row in the table.";
         detInp.value = "";
@@ -415,7 +431,24 @@ __SITE_NAV__
       detConf.textContent = it.conf;
       detGroupBtn.textContent = it.cid;
       detGroupBtn.classList.remove("hidden");
-      detName.textContent = signShortName(it.cid) + (signDesc(it.cid) ? ` — ${signDesc(it.cid)}` : "");
+
+      const isCand = it.cid && it.cid.startsWith("CAND_");
+      const targetG = isCand ? it.cid.slice(5) : (SIGN_CAT[it.cid] ? it.cid : null);
+      if (targetG && SIGN_CAT[targetG]) {
+        detCatalogLink.href = `./index.html?sign=${encodeURIComponent(targetG)}`;
+        detCatalogLink.textContent = isCand ? `Nearest ${targetG} ↗` : `View ${targetG} ↗`;
+        detCatalogLink.classList.remove("hidden");
+        detBelongs.textContent = isCand
+          ? `Unseen (needs_human) • Nearest sign: ${targetG} — ${SIGN_CAT[targetG].short_name}`
+          : `Belongs to ${targetG} — ${SIGN_CAT[targetG].short_name}`;
+        detBelongs.classList.remove("hidden");
+        detName.textContent = SIGN_CAT[targetG].description || "";
+      } else {
+        detCatalogLink.classList.add("hidden");
+        detBelongs.textContent = `Class: ${it.cid} — ${signShortName(it.cid)}`;
+        detBelongs.classList.remove("hidden");
+        detName.textContent = signDesc(it.cid) || "";
+      }
       detMeta.textContent = `${it.id} • ${it.w}×${it.h}px • area ${it.area}${it.dist !== null ? ` • dist ${it.dist}` : ""}`;
       detInp.value = userLabels[it.id] || "";
 
@@ -618,7 +651,7 @@ __SITE_NAV__
       img.src = `./folios/img/${fol}.webp`;
     }
 
-    async function loadFolioByIndex(idx) {
+    async function loadFolioByIndex(idx, initialTarget = null) {
       if (!MANIFEST || !MANIFEST.folios.length) return;
       idx = Math.max(0, Math.min(MANIFEST.folios.length - 1, idx));
       currentIdx = idx;
@@ -636,6 +669,11 @@ __SITE_NAV__
       try {
         const u = new URL(window.location.href);
         u.searchParams.set("folio", fol);
+        if (!initialTarget) {
+          u.searchParams.delete("token");
+          u.searchParams.delete("line");
+          u.searchParams.delete("rtl");
+        }
         history.replaceState(null, "", u.toString());
       } catch (_) {}
 
@@ -658,6 +696,17 @@ __SITE_NAV__
       currentFolioData = dataResp;
       currentImg = imgLoaded;
       allItems = [...(dataResp.tokens || []), ...(dataResp.sidecar || [])];
+
+      if (initialTarget) {
+        let hit = null;
+        if (initialTarget.token) {
+          hit = allItems.find(x => x.id.toUpperCase() === initialTarget.token.toUpperCase());
+        }
+        if (!hit && initialTarget.line) {
+          hit = allItems.find(x => x.line === initialTarget.line && (!initialTarget.rtl || x.rtl === initialTarget.rtl));
+        }
+        if (hit) selectedId = hit.id;
+      }
 
       const nMain = (dataResp.tokens || []).length;
       const nConf = (dataResp.tokens || []).filter(t => t.conf === "high" || t.conf === "medium").length;
@@ -871,12 +920,16 @@ __SITE_NAV__
         ).join("");
         const params = new URLSearchParams(window.location.search);
         const startFol = params.get("folio");
+        const startTok = params.get("token");
+        const startLine = params.get("line") ? parseInt(params.get("line"), 10) : null;
+        const startRtl = params.get("rtl") ? parseInt(params.get("rtl"), 10) : null;
         let startIdx = 0;
         if (startFol) {
           const found = MANIFEST.folios.findIndex(f => f.folio.toLowerCase() === startFol.toLowerCase());
           if (found >= 0) startIdx = found;
         }
-        await loadFolioByIndex(startIdx);
+        const initialTarget = (startTok || startLine) ? { token: startTok, line: startLine, rtl: startRtl } : null;
+        await loadFolioByIndex(startIdx, initialTarget);
       } catch (err) {
         document.getElementById("folioMetaBadge").textContent = "Failed to load folio manifest (serve via HTTP / GitHub Pages)";
         console.error(err);
@@ -889,7 +942,7 @@ __THEME_TOGGLE__</body>
 
 
 def build_folio_workbench_pages() -> None:
-    docs = Path("/home/antigravity/rohonc-codex/docs")
+    docs = Path(__file__).resolve().parent.parent / "docs"
     docs.mkdir(parents=True, exist_ok=True)
     html = (
         WORKBENCH_HTML

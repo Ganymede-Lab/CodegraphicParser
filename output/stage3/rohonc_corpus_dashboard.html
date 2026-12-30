@@ -33,7 +33,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <div class="relative flex items-center">
-          <input id="quickSearch" type="search" placeholder="Search signs (G17, eye, wedge, 7-hook…)" class="w-56 sm:w-64 bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]" />
+          <input id="quickSearch" type="search" placeholder="Search sign or token (G17, NEW_01, 160r L10, eye…)" class="w-60 sm:w-72 bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]" />
         </div>
         <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
           Analysis Pass
@@ -56,19 +56,22 @@
       <button data-tab="audit" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] font-medium cursor-pointer">Stage 1 &amp; 2 Audit</button>
     </nav>
 
+    <!-- Clicked Token Inspector (shows exact G## membership when any token is clicked) -->
+    <div id="tokenInspector" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-3.5 space-y-2 min-w-0"></div>
+
     <!-- TAB: Sign Catalog & Search -->
     <section id="tab-catalog" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-semibold">Canonical Sign Catalog &amp; Visual Naming Search</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Search by neutral ID (e.g., <span class="font-mono">G17</span>, <span class="font-mono">G20A</span>, <span class="font-mono">G56</span>), visual shorthand (<span class="font-mono">eye</span>, <span class="font-mono">wedge</span>, <span class="font-mono">Z-foot</span>, <span class="font-mono">7-hook</span>, <span class="font-mono">pretzel</span>), or stroke features. Tap any card to inspect neighbors &amp; folios.</p>
+            <h2 class="text-sm font-semibold">Canonical Sign Catalog &amp; Token Lookup</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Search by sign ID (<span class="font-mono">G01</span>, <span class="font-mono">G17</span>, <span class="font-mono">G20A</span>), Batch 2 token (<span class="font-mono">NEW_01</span>), folio/line (<span class="font-mono">160r L10</span>), raw token ID (<span class="font-mono">P161_R_L10_R13</span>), or visual keywords (<span class="font-mono">eye</span>, <span class="font-mono">wedge</span>, <span class="font-mono">pretzel</span>).</p>
           </div>
           <span id="catalogCountBadge" class="text-xs font-mono px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">—</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <input id="catSearch" type="search" placeholder="Filter by ID, visual name, symbol (∇, 乙, ୨), or description…" class="flex-1 min-w-[210px] bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]" />
+          <input id="catSearch" type="search" placeholder="Search G## ID, NEW_## token, 160r L10, P161_..., or visual name…" class="flex-1 min-w-[210px] bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]" />
           <div class="flex flex-wrap items-center gap-1" id="catFilterBtns">
             <button data-cat-filter="all" class="cat-filter-btn tab-active px-2.5 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">All</button>
             <button data-cat-filter="glyph" class="cat-filter-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">Glyphs</button>
@@ -78,12 +81,15 @@
           </div>
           <select id="catSort" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--foreground)]">
             <option value="count">Sort: Corpus Count</option>
-            <option value="id">Sort: Sign ID (G01–G56)</option>
+            <option value="id">Sort: Sign ID (G01–G63)</option>
             <option value="init_lift">Sort: Line-Initial Lift</option>
             <option value="final_lift">Sort: Line-Final Lift</option>
           </select>
         </div>
       </div>
+
+      <!-- Specific Token / Unseen Candidate Search Results -->
+      <div id="tokenSearchResults" class="hidden space-y-2.5 min-w-0"></div>
 
       <!-- Detail Inspector (opens when any sign is clicked) -->
       <div id="signInspector" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 space-y-3 min-w-0"></div>
@@ -932,7 +938,7 @@
               <td class="py-1.5 px-2 font-mono whitespace-nowrap text-[var(--muted-foreground)]">${ctxStr}</td>
               <td class="py-1.5 px-2 font-mono tabular-nums text-right text-[var(--muted-foreground)]">${dist.toFixed(3)}</td>
               <td class="py-1.5 px-2 text-right whitespace-nowrap">
-                <a href="./folio1r.html?folio=${encodeURIComponent(fol)}" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-xs" title="Inspect Folio ${escHtml(fol)} in Workbench">Open ↗</a>
+                <a href="./folio1r.html?folio=${encodeURIComponent(fol)}&line=${ln}&rtl=${rtl}" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-xs" title="Inspect ${escHtml(fol)} L${ln} R${rtl} in Workbench">Open ↗</a>
               </td>
             </tr>
           `;
@@ -958,11 +964,11 @@
         const cardsHtml = visible.map((r, idx) => {
           const [fol, ln, rtl, x, y, w, h, confC, dist, prevC, nextC, posF] = r;
           return `
-            <a href="./folio1r.html?folio=${encodeURIComponent(fol)}" class="rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-1.5 flex flex-col items-center gap-1 transition-colors" title="${escHtml(fol)} L${ln} R${rtl} • ${confC === 'h' ? 'high' : 'med'} (d=${dist.toFixed(3)}) • ${prevC || '·'} → ${escHtml(item.canonical_id)} → ${nextC || '·'}">
+            <a href="./folio1r.html?folio=${encodeURIComponent(fol)}&line=${ln}&rtl=${rtl}" class="rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-1.5 flex flex-col items-center gap-1 transition-colors" title="${escHtml(fol)} L${ln} R${rtl} • ${escHtml(item.canonical_id)} • ${confC === 'h' ? 'high' : 'med'} (d=${dist.toFixed(3)}) • ${prevC || '·'} → ${escHtml(item.canonical_id)} → ${nextC || '·'}">
               <canvas data-occ-idx="${idx}" class="occ-crop-canvas pixelated rounded border border-[var(--border)] bg-white block" width="76" height="48"></canvas>
               <div class="w-full flex items-center justify-between text-xs font-mono px-0.5">
                 <span class="font-semibold truncate">${escHtml(fol)} L${ln}</span>
-                <span class="text-[var(--muted-foreground)]">${dist.toFixed(2)}</span>
+                <span class="text-[var(--muted-foreground)]">${escHtml(item.canonical_id)} · ${dist.toFixed(2)}</span>
               </div>
             </a>
           `;
@@ -1169,33 +1175,462 @@
       if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function renderCatalog() {
-      const qTokens = catQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      let items = CATALOG_LIST.filter(item => {
-        if (catFilter === "glyph" && item.token_class !== "glyph") return false;
-        if (catFilter === "ligature" && item.token_class !== "ligature") return false;
-        if (catFilter === "promoted_split" && item.status !== "promoted" && item.status !== "split") return false;
-        if (catFilter === "high_freq" && item.count < 200) return false;
-        if (qTokens.length) {
-          const hay = `${item.canonical_id} ${item.short_name} ${item.description} ${item.keywords} ${item.status} ${item.token_class} ${(item.samples || []).join(" ")}`.toLowerCase();
-          return qTokens.every(tok => hay.includes(tok));
+    // =========================================================================
+    // Live Folio Manifest / Token Lookup + Clicked Token Inspector
+    // =========================================================================
+    let FOLIO_MANIFEST_PROMISE = null;
+    const FOLIO_DATA_CACHE = new Map();
+    let tokenSearchSeq = 0;
+
+    function getFolioManifest() {
+      if (!FOLIO_MANIFEST_PROMISE) {
+        FOLIO_MANIFEST_PROMISE = fetch("./folios/manifest.json")
+          .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+      }
+      return FOLIO_MANIFEST_PROMISE;
+    }
+
+    function getFolioData(fol) {
+      if (FOLIO_DATA_CACHE.has(fol)) return FOLIO_DATA_CACHE.get(fol);
+      const p = fetch(`./folios/data/${encodeURIComponent(fol)}.json`)
+        .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+      FOLIO_DATA_CACHE.set(fol, p);
+      return p;
+    }
+
+    function normalizeSignIdQuery(raw) {
+      const m = raw.trim().match(/^g0*(\d+)([ab])?$/i);
+      if (!m) return null;
+      const num = parseInt(m[1], 10);
+      const suf = (m[2] || "").toUpperCase();
+      const padded = num < 10 ? `G0${num}${suf}` : `G${num}${suf}`;
+      return { padded, base: num < 10 ? `G0${num}` : `G${num}`, hasSuffix: Boolean(suf) };
+    }
+
+    function normalizeCandIdQuery(raw) {
+      const m = raw.trim().match(/^new[\s_-]*0*(\d+)$/i);
+      if (!m) return null;
+      const num = parseInt(m[1], 10);
+      return num < 10 ? `NEW_0${num}` : `NEW_${num}`;
+    }
+
+    function parseRawTokenIdQuery(raw) {
+      const s = raw.trim().toUpperCase();
+      // Matches P001_L02_R05 or P161_R_L10_R13 or P226_S_L01_R01
+      const m1 = s.match(/^P0*(\d+)_L0*(\d+)_R0*(\d+)$/);
+      if (m1) return { rawId: s, pdfPage: parseInt(m1[1], 10) === 1 ? 2 : parseInt(m1[1], 10), side: "R", line: parseInt(m1[2], 10), rtl: parseInt(m1[3], 10) };
+      const m2 = s.match(/^P0*(\d+)_([LRS])_L0*(\d+)_R0*(\d+)$/);
+      if (m2) return { rawId: s, pdfPage: parseInt(m2[1], 10), side: m2[2], line: parseInt(m2[3], 10), rtl: parseInt(m2[4], 10) };
+      return null;
+    }
+
+    function parseFolioLocQuery(raw) {
+      const m = raw.trim().match(/^(\d+[rv])(?:\s*[:,\s]\s*L0*(\d+))?(?:\s*[:,\s]\s*R0*(\d+))?$/i);
+      if (!m) return null;
+      if (!m[2] && !m[3]) return null; // require at least a line so plain folio names don't hijack unless line is given
+      return {
+        folio: m[1].toLowerCase(),
+        line: m[2] ? parseInt(m[2], 10) : null,
+        rtl: m[3] ? parseInt(m[3], 10) : null,
+      };
+    }
+
+    function describeTokenMembership(cid, conf, dist, candId) {
+      const isCand = cid && cid.startsWith("CAND_");
+      const targetG = isCand ? cid.slice(5) : (CATALOG_MAP[cid] ? cid : null);
+      const gMeta = targetG ? getSignMeta(targetG) : null;
+      if (conf === "high" || conf === "medium") {
+        return {
+          targetG,
+          headline: `Belongs to ${cid}${gMeta ? ` — ${gMeta.short_name}` : ""}`,
+          badgeHtml: `<span class="px-1.5 py-0.5 rounded border font-mono text-xs ${conf === 'high' ? 'badge-keep' : 'badge-split'}">${escHtml(conf)}${dist !== null && dist !== undefined ? ` • d=${Number(dist).toFixed(3)}` : ""}</span>`,
+          isConfirmed: true,
+        };
+      }
+      const nearLabel = targetG
+        ? `Nearest canonical sign: ${targetG}${gMeta ? ` (${gMeta.short_name})` : ""}`
+        : `Unmatched (${cid || "UNSEEN"})`;
+      return {
+        targetG,
+        headline: `${candId ? `${candId} • ` : ""}Unseen (needs_human) — ${nearLabel}`,
+        badgeHtml: `<span class="px-1.5 py-0.5 rounded border font-mono text-xs badge-split">needs_human${dist !== null && dist !== undefined ? ` • d=${Number(dist).toFixed(3)}` : ""}</span>`,
+        isConfirmed: false,
+      };
+    }
+
+    function findHqClusterForRawId(rawId) {
+      if (!rawId) return null;
+      const up = rawId.toUpperCase();
+      for (const item of HQ_LIST) {
+        if ((item.samples || []).some(s => (s.raw_id || "").toUpperCase() === up)) return item;
+      }
+      return null;
+    }
+
+    async function openTokenInspector({ rawId, label, folio, line, rtl, candId, closestG, dist, thumb }) {
+      const box = document.getElementById("tokenInspector");
+      if (!box) return;
+      const fol = folio || (label ? String(label).split(/\s+/)[0] : "");
+      const parsedRaw = rawId ? parseRawTokenIdQuery(rawId) : null;
+      const ln = line || (parsedRaw ? parsedRaw.line : null);
+      const rPos = rtl || (parsedRaw ? parsedRaw.rtl : null);
+      const hqItem = (candId && HQ_MAP[candId]) || findHqClusterForRawId(rawId);
+
+      const renderPanel = (liveTok) => {
+        const effCid = liveTok ? liveTok.cid : (closestG ? `CAND_${closestG}` : "");
+        const effConf = liveTok ? liveTok.conf : "needs_human";
+        const effDist = liveTok ? liveTok.dist : dist;
+        const effLine = liveTok ? liveTok.line : ln;
+        const effRtl = liveTok ? liveTok.rtl : rPos;
+        const effId = (liveTok && liveTok.id) || rawId || label || "Token";
+        const mem = describeTokenMembership(effCid, effConf, effDist, hqItem ? hqItem.candidate_id : candId);
+        const wbUrl = fol
+          ? `./folio1r.html?folio=${encodeURIComponent(fol)}${effId && effId.startsWith("P") ? `&token=${encodeURIComponent(effId)}` : (effLine ? `&line=${effLine}${effRtl ? `&rtl=${effRtl}` : ""}` : "")}`
+          : "./folio1r.html";
+
+        const gBtnHtml = mem.targetG && CATALOG_MAP[mem.targetG]
+          ? `<button type="button" data-inspect-cid="${escHtml(mem.targetG)}" class="inspect-sign-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--primary)] bg-[var(--background)] hover:opacity-90 text-xs font-medium cursor-pointer">${glyphThumbHtml(mem.targetG, 20)}<span>Inspect ${escHtml(mem.targetG)} in Catalog</span></button>`
+          : "";
+        const clusterNearBtn = hqItem && hqItem.closest_existing && hqItem.closest_existing !== mem.targetG && CATALOG_MAP[hqItem.closest_existing]
+          ? `<button type="button" data-inspect-cid="${escHtml(hqItem.closest_existing)}" class="inspect-sign-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-mono cursor-pointer">Cluster near ${escHtml(hqItem.closest_existing)}</button>`
+          : "";
+
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="shrink-0">
+                ${thumb
+                  ? `<img src="${thumb}" alt="${escHtml(effId)}" class="h-[60px] w-[88px] object-contain rounded-lg border border-[var(--border)] bg-white" />`
+                  : `<canvas id="tokInspCanvas" width="88" height="60" class="pixelated rounded-lg border border-[var(--border)] bg-white block"></canvas>`}
+              </div>
+              <div class="min-w-0 space-y-1 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono font-bold text-sm">${escHtml(fol ? `${fol}${effLine ? ` L${effLine}` : ""}${effRtl ? ` R${effRtl}` : ""}` : effId)}</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">${escHtml(effId)}</span>
+                  ${hqItem ? `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono font-semibold">${escHtml(hqItem.candidate_id)} (${hqItem.count}×)</span>` : ""}
+                  ${mem.badgeHtml}
+                </div>
+                <div class="text-sm font-semibold">${escHtml(mem.headline)}</div>
+                <div class="flex flex-wrap items-center gap-2 text-[var(--muted-foreground)] font-mono">
+                  ${liveTok ? `<span>Size: ${liveTok.w}×${liveTok.h}px</span><span>Mode: ${escHtml(liveTok.mode || liveTok.cls || "")}</span>` : `<span>Loading exact folio record…</span>`}
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  ${gBtnHtml}
+                  ${clusterNearBtn}
+                  <a href="${wbUrl}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-xs">Open Token on Folio ${escHtml(fol || "")} ↗</a>
+                </div>
+              </div>
+            </div>
+            <button type="button" id="btnCloseTokenInspector" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs cursor-pointer">Close ✕</button>
+          </div>
+        `;
+        document.getElementById("btnCloseTokenInspector").onclick = () => {
+          box.classList.add("hidden");
+          box.innerHTML = "";
+        };
+        if (!thumb && liveTok && fol) {
+          const cv = document.getElementById("tokInspCanvas");
+          if (cv) {
+            getFolioImage(fol).then(im => {
+              if (cv.isConnected) drawOccCrop(cv, im, liveTok.x, liveTok.y, liveTok.w, liveTok.h, liveTok.conf === "high" ? "h" : "m", 88, 60);
+            }).catch(() => {});
+          }
         }
-        return true;
-      });
+      };
+
+      renderPanel(null);
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      if (fol) {
+        try {
+          const fdata = await getFolioData(fol);
+          const all = [...(fdata.tokens || []), ...(fdata.sidecar || [])];
+          let tok = rawId ? all.find(t => t.id.toUpperCase() === rawId.toUpperCase()) : null;
+          if (!tok && ln && rPos) tok = all.find(t => t.line === ln && t.rtl === rPos);
+          if (!tok && ln) tok = all.find(t => t.line === ln);
+          if (tok) renderPanel(tok);
+        } catch (_) {}
+      }
+    }
+
+    function renderTokenSearchResults(rawQ) {
+      const host = document.getElementById("tokenSearchResults");
+      if (!host) return { hasDirectTokenQuery: false, localMatchCount: 0 };
+      const q = rawQ.trim();
+      if (!q) {
+        host.classList.add("hidden");
+        host.innerHTML = "";
+        return { hasDirectTokenQuery: false, localMatchCount: 0 };
+      }
+
+      const candNorm = normalizeCandIdQuery(q);
+      const rawParsed = parseRawTokenIdQuery(q);
+      const locParsed = parseFolioLocQuery(q);
+      const qLower = q.toLowerCase();
+
+      // 1. Match Batch 2 NEW_## candidates
+      let matchedCands = [];
+      if (candNorm) {
+        if (HQ_MAP[candNorm]) matchedCands = [HQ_MAP[candNorm]];
+      } else if (/^new/i.test(q)) {
+        matchedCands = HQ_LIST.filter(x => x.candidate_id.toLowerCase().includes(qLower.replace(/\s+/g, "_")));
+      }
+
+      // 2. Match embedded sample tokens & Stage 1 audit tokens
+      const matchedSampleTokens = [];
+      if (rawParsed || locParsed || qLower.startsWith("p0") || qLower.startsWith("p1") || qLower.startsWith("p2")) {
+        for (const item of HQ_LIST) {
+          for (const s of (item.samples || [])) {
+            const rid = (s.raw_id || "").toLowerCase();
+            const lbl = (s.label || "").toLowerCase();
+            const hitRaw = rawParsed && rid === rawParsed.rawId.toLowerCase();
+            const hitLoc = locParsed && lbl.startsWith(`${locParsed.folio} l${locParsed.line}`);
+            const hitSub = !rawParsed && !locParsed && rid.includes(qLower);
+            if (hitRaw || hitLoc || hitSub) {
+              matchedSampleTokens.push({ item, sample: s });
+            }
+          }
+        }
+      }
+
+      const hasDirectTokenQuery = Boolean(candNorm || rawParsed || locParsed);
+      if (!matchedCands.length && !matchedSampleTokens.length && !rawParsed && !locParsed) {
+        host.classList.add("hidden");
+        host.innerHTML = "";
+        return { hasDirectTokenQuery: false, localMatchCount: 0 };
+      }
+
+      const parts = [];
+      if (matchedCands.length) {
+        parts.push(`
+          <div class="bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-semibold">Batch 2 Unseen Token Candidate${matchedCands.length > 1 ? "s" : ""}</h3>
+                <span class="text-xs font-mono px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">${matchedCands.length} match${matchedCands.length === 1 ? "" : "es"}</span>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">Click any crop to see exact token &amp; nearest G##</span>
+            </div>
+            <div class="space-y-2.5">
+              ${matchedCands.map(item => {
+                const curV = reviewState.verdicts[item.candidate_id] || "";
+                const nearMeta = getSignMeta(item.closest_existing);
+                const cropsHtml = (item.samples || []).map(s => `
+                  <button type="button" class="inspect-token-btn text-center space-y-0.5 min-w-0 cursor-pointer group"
+                    data-token-rawid="${escHtml(s.raw_id || "")}" data-token-label="${escHtml(s.label || "")}"
+                    data-token-cand="${escHtml(item.candidate_id)}" data-token-near="${escHtml(item.closest_existing)}"
+                    data-token-dist="${item.median_dist_to_existing}" data-token-thumb="${escHtml(s.thumb || "")}"
+                    title="Click to inspect token ${escHtml(s.raw_id || s.label)} & its G## assignment">
+                    <img src="${s.thumb}" alt="${escHtml(item.candidate_id)} ${escHtml(s.label)}" class="w-full h-[54px] object-contain rounded border ${s.is_medoid ? 'border-[var(--warning)]' : 'border-[var(--border)]'} group-hover:border-[var(--primary)] bg-white" />
+                    <div class="font-mono text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] truncate">${escHtml(s.label)}</div>
+                  </button>
+                `).join("");
+                return `
+                  <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono font-bold text-sm">${escHtml(item.candidate_id)}</span>
+                        <span class="font-mono font-semibold">${item.count}×</span>
+                        <span class="font-mono text-[var(--muted-foreground)]">(${item.pct_of_unseen_pool}% • ${escHtml(item.median_size)})</span>
+                        <button type="button" data-inspect-cid="${escHtml(item.closest_existing)}" class="inspect-sign-btn inline-flex items-center gap-1 font-mono text-xs px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">
+                          <span>Nearest: ${escHtml(item.closest_existing)} (${escHtml(nearMeta.short_name)}, d=${item.median_dist_to_existing.toFixed(2)})</span>
+                        </button>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        ${curV ? `<span class="px-1.5 py-0.5 rounded border font-mono text-xs tab-active">✓ ${escHtml(curV)}</span>` : ""}
+                        ${hqStatusBadge(item)}
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${cropsHtml}</div>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-snug">${escHtml(item.cue)}</p>
+                    <div class="flex flex-wrap items-center gap-1.5">${renderVerdictButtons(item.candidate_id, TOKEN_VERDICTS, true)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `);
+      }
+
+      if (rawParsed || locParsed) {
+        parts.push(`<div id="liveTokenLookupSlot" class="bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] font-mono">Looking up exact token "${escHtml(q)}" across 447 folios…</div>`);
+      } else if (matchedSampleTokens.length) {
+        parts.push(`
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 text-xs">
+            <div class="font-semibold">Matching Sample Tokens (${matchedSampleTokens.length})</div>
+            <div class="flex flex-wrap gap-2">
+              ${matchedSampleTokens.map(({ item, sample }) => `
+                <button type="button" class="inspect-token-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer text-left"
+                  data-token-rawid="${escHtml(sample.raw_id || "")}" data-token-label="${escHtml(sample.label || "")}"
+                  data-token-cand="${escHtml(item.candidate_id)}" data-token-near="${escHtml(item.closest_existing)}"
+                  data-token-dist="${item.median_dist_to_existing}" data-token-thumb="${escHtml(sample.thumb || "")}">
+                  <img src="${sample.thumb}" class="h-10 w-14 object-contain rounded border border-[var(--border)] bg-white" />
+                  <div>
+                    <div class="font-mono font-semibold">${escHtml(sample.raw_id)} (${escHtml(sample.label)})</div>
+                    <div class="text-[var(--muted-foreground)]">${escHtml(item.candidate_id)} • Nearest: ${escHtml(item.closest_existing)}</div>
+                  </div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `);
+      }
+
+      host.classList.remove("hidden");
+      host.innerHTML = parts.join("");
+
+      // Async exact token lookup from ./folios/manifest.json + ./folios/data/{fol}.json
+      if (rawParsed || locParsed) {
+        const mySeq = ++tokenSearchSeq;
+        (async () => {
+          const slot = document.getElementById("liveTokenLookupSlot");
+          if (!slot) return;
+          try {
+            let fol = locParsed ? locParsed.folio : null;
+            if (!fol && rawParsed) {
+              const man = await getFolioManifest();
+              const entry = (man.folios || []).find(f => f.pdf_page === rawParsed.pdfPage && f.side === rawParsed.side);
+              if (entry) fol = entry.folio;
+            }
+            if (mySeq !== tokenSearchSeq || !slot.isConnected) return;
+            if (!fol) {
+              slot.innerHTML = `<div class="text-[var(--muted-foreground)]">No folio matched "${escHtml(q)}". Try a format like <span class="font-mono">160r L10</span>, <span class="font-mono">1r L2 R5</span>, or <span class="font-mono">P161_R_L10_R13</span>.</div>`;
+              return;
+            }
+            const fdata = await getFolioData(fol);
+            if (mySeq !== tokenSearchSeq || !slot.isConnected) return;
+            const all = [...(fdata.tokens || []), ...(fdata.sidecar || [])];
+            let hits = [];
+            if (rawParsed) {
+              hits = all.filter(t => t.id.toUpperCase() === rawParsed.rawId);
+              if (!hits.length) hits = all.filter(t => t.line === rawParsed.line && t.rtl === rawParsed.rtl);
+            } else if (locParsed) {
+              hits = all.filter(t => t.line === locParsed.line && (locParsed.rtl === null || t.rtl === locParsed.rtl));
+              hits.sort((a, b) => a.rtl - b.rtl);
+            }
+            if (!hits.length) {
+              slot.innerHTML = `<div class="text-[var(--muted-foreground)]">Folio ${escHtml(fol)} loaded, but no token matched "${escHtml(q)}". <a href="./folio1r.html?folio=${encodeURIComponent(fol)}" class="underline" style="color:var(--link);">Open Folio ${escHtml(fol)} ↗</a></div>`;
+              return;
+            }
+            slot.innerHTML = `
+              <div class="space-y-2.5 font-sans">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-semibold text-sm text-[var(--foreground)]">Exact Token Lookup — Folio ${escHtml(fol)} (${hits.length} token${hits.length === 1 ? "" : "s"})</div>
+                  <a href="./folio1r.html?folio=${encodeURIComponent(fol)}${hits.length === 1 ? `&token=${encodeURIComponent(hits[0].id)}` : ""}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-xs text-[var(--foreground)]">Open Folio ${escHtml(fol)} in Workbench ↗</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  ${hits.map((t, i) => {
+                    const hq = findHqClusterForRawId(t.id);
+                    const mem = describeTokenMembership(t.cid, t.conf, t.dist, hq ? hq.candidate_id : null);
+                    const gLink = mem.targetG && CATALOG_MAP[mem.targetG]
+                      ? `<button type="button" data-inspect-cid="${escHtml(mem.targetG)}" class="inspect-sign-btn px-2 py-0.5 rounded border border-[var(--primary)] bg-[var(--card)] hover:opacity-90 font-mono text-xs cursor-pointer">Inspect ${escHtml(mem.targetG)}</button>`
+                      : "";
+                    return `
+                      <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 flex items-start gap-2.5">
+                        <canvas data-lookup-idx="${i}" width="64" height="44" class="lookup-crop-canvas pixelated rounded border border-[var(--border)] bg-white shrink-0 block"></canvas>
+                        <div class="min-w-0 flex-1 space-y-1 text-xs">
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="font-mono font-bold text-[var(--foreground)]">${escHtml(fol)} L${t.line} R${t.rtl}</span>
+                            ${mem.badgeHtml}
+                          </div>
+                          <div class="font-semibold text-[var(--foreground)] leading-snug">${escHtml(mem.headline)}</div>
+                          <div class="font-mono text-[var(--muted-foreground)] truncate">${escHtml(t.id)} • ${t.w}×${t.h}px</div>
+                          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            ${gLink}
+                            <a href="./folio1r.html?folio=${encodeURIComponent(fol)}&token=${encodeURIComponent(t.id)}" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-mono text-xs text-[var(--foreground)]">Workbench ↗</a>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+            getFolioImage(fol).then(im => {
+              if (mySeq !== tokenSearchSeq || !slot.isConnected) return;
+              slot.querySelectorAll(".lookup-crop-canvas").forEach(cv => {
+                const t = hits[parseInt(cv.dataset.lookupIdx, 10)];
+                if (t) drawOccCrop(cv, im, t.x, t.y, t.w, t.h, t.conf === "high" ? "h" : "m", 64, 44);
+              });
+            }).catch(() => {});
+          } catch (err) {
+            if (mySeq !== tokenSearchSeq || !slot.isConnected) return;
+            slot.innerHTML = `<div class="text-[var(--muted-foreground)]">Could not load folio token index (${escHtml(String(err))}).</div>`;
+          }
+        })();
+      }
+
+      return { hasDirectTokenQuery, localMatchCount: matchedCands.length + matchedSampleTokens.length };
+    }
+
+    function renderCatalog() {
+      const rawQ = catQuery.trim();
+      const tokRes = renderTokenSearchResults(rawQ);
+      const signNorm = normalizeSignIdQuery(rawQ);
+      const qTokens = rawQ.toLowerCase().split(/\s+/).filter(Boolean);
+
+      let items = [];
+      if (tokRes.hasDirectTokenQuery) {
+        // User queried a specific NEW_## candidate, raw token ID, or folio:line — don't clutter with unrelated G## cards
+        items = [];
+      } else if (signNorm) {
+        // Exact canonical sign ID match (e.g. G1 -> G01, G17 -> G17, G20 -> G20A/G20B)
+        if (CATALOG_MAP[signNorm.padded]) {
+          items = [CATALOG_MAP[signNorm.padded]];
+        } else {
+          items = CATALOG_LIST.filter(item =>
+            item.canonical_id.toUpperCase() === signNorm.base ||
+            item.canonical_id.toUpperCase().startsWith(signNorm.base)
+          );
+        }
+      } else {
+        items = CATALOG_LIST.filter(item => {
+          if (catFilter === "glyph" && item.token_class !== "glyph") return false;
+          if (catFilter === "ligature" && item.token_class !== "ligature") return false;
+          if (catFilter === "promoted_split" && item.status !== "promoted" && item.status !== "split") return false;
+          if (catFilter === "high_freq" && item.count < 200) return false;
+          if (qTokens.length) {
+            // Strip historical Batch-1 NEW_## tags from keywords so NEW_## queries never collide with G57..G62
+            const cleanKw = (item.keywords || "").replace(/\bNEW_\d+\b/gi, "");
+            const cleanDesc = (item.description || "").replace(/\bNEW_\d+\b/gi, "");
+            const hay = `${item.canonical_id} ${item.short_name} ${cleanDesc} ${cleanKw} ${item.status} ${item.token_class} ${(item.samples || []).join(" ")}`.toLowerCase();
+            return qTokens.every(tok => hay.includes(tok));
+          }
+          return true;
+        });
+      }
 
       items = items.slice().sort((a, b) => {
+        if (qTokens.length && !signNorm) {
+          const ql = rawQ.toLowerCase();
+          const rank = (it) => {
+            if (it.canonical_id.toLowerCase() === ql) return 0;
+            if (it.canonical_id.toLowerCase().startsWith(ql)) return 1;
+            if ((it.short_name || "").toLowerCase().includes(ql)) return 2;
+            return 3;
+          };
+          const dRank = rank(a) - rank(b);
+          if (dRank !== 0) return dRank;
+        }
         if (catSort === "id") return a.canonical_id.localeCompare(b.canonical_id, undefined, { numeric: true });
         if (catSort === "init_lift") return (b.initial_lift ?? -1) - (a.initial_lift ?? -1);
         if (catSort === "final_lift") return (b.final_lift ?? -1) - (a.final_lift ?? -1);
         return b.count - a.count || a.canonical_id.localeCompare(b.canonical_id, undefined, { numeric: true });
       });
 
-      document.getElementById("catalogCountBadge").textContent = `Showing ${items.length} of ${CATALOG_LIST.length} verified signs`;
+      document.getElementById("catalogCountBadge").textContent = tokRes.hasDirectTokenQuery
+        ? `Token lookup: "${rawQ}"`
+        : `Showing ${items.length} of ${CATALOG_LIST.length} verified signs`;
       renderSignInspector();
 
       const grid = document.getElementById("catalogGrid");
       if (!items.length) {
-        grid.innerHTML = `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">No signs match "${escHtml(catQuery)}". Try searching by ID (G01, G17, G20A, G56) or shape keywords (eye, wedge, Z-foot, 7-hook, crescent, pretzel, dot).</div>`;
+        if (tokRes.hasDirectTokenQuery || tokRes.localMatchCount > 0) {
+          grid.innerHTML = "";
+        } else {
+          grid.innerHTML = `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">No signs or tokens match "${escHtml(catQuery)}". Try a sign ID (G01, G17, G20A), Batch 2 token (NEW_01), folio/line (160r L10), raw ID (P161_R_L10_R13), or visual keyword (eye, wedge, pretzel).</div>`;
+        }
         return;
       }
 
@@ -1297,6 +1732,15 @@
       quickSearchEl.value = catQuery;
       renderCatalog();
     });
+    const handleSearchEnter = (e) => {
+      if (e.key !== "Enter") return;
+      const sn = normalizeSignIdQuery(catQuery);
+      if (sn && CATALOG_MAP[sn.padded]) {
+        openSignInspector(sn.padded);
+      }
+    };
+    quickSearchEl.addEventListener("keydown", handleSearchEnter);
+    catSearchEl.addEventListener("keydown", handleSearchEnter);
 
     document.querySelectorAll(".cat-filter-btn").forEach(btn => {
       btn.onclick = () => {
@@ -1411,10 +1855,14 @@
         const curV = reviewState.verdicts[item.candidate_id] || "";
         const curNote = reviewState.notes[item.candidate_id] || "";
         const cropsHtml = (item.samples || []).map(s => `
-          <div class="text-center space-y-0.5 min-w-0">
-            <img src="${s.thumb}" alt="${escHtml(item.candidate_id)} ${escHtml(s.label)}" class="w-full h-[54px] object-contain rounded border ${s.is_medoid ? 'border-[var(--warning)]' : 'border-[var(--border)]'} bg-white" />
-            <div class="font-mono text-xs text-[var(--muted-foreground)] truncate">${escHtml(s.label)}</div>
-          </div>
+          <button type="button" class="inspect-token-btn text-center space-y-0.5 min-w-0 cursor-pointer group"
+            data-token-rawid="${escHtml(s.raw_id || "")}" data-token-label="${escHtml(s.label || "")}"
+            data-token-cand="${escHtml(item.candidate_id)}" data-token-near="${escHtml(item.closest_existing)}"
+            data-token-dist="${item.median_dist_to_existing}" data-token-thumb="${escHtml(s.thumb || "")}"
+            title="Click to inspect token ${escHtml(s.raw_id || s.label)} & its G## assignment">
+            <img src="${s.thumb}" alt="${escHtml(item.candidate_id)} ${escHtml(s.label)}" class="w-full h-[54px] object-contain rounded border ${s.is_medoid ? 'border-[var(--warning)]' : 'border-[var(--border)]'} group-hover:border-[var(--primary)] bg-white" />
+            <div class="font-mono text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] truncate">${escHtml(s.label)}</div>
+          </button>
         `).join("");
 
         return `
@@ -1479,7 +1927,13 @@
         if (!item) return "";
         const curV = reviewState.verdicts[cid] || "";
         const miniCrops = (item.samples || []).slice(0, 3).map(s => `
-          <img src="${s.thumb}" alt="${escHtml(cid)} ${escHtml(s.label)}" title="${escHtml(s.label)}" class="h-[42px] w-[62px] object-contain rounded border ${s.is_medoid ? 'border-[var(--warning)]' : 'border-[var(--border)]'} bg-white" />
+          <button type="button" class="inspect-token-btn cursor-pointer group"
+            data-token-rawid="${escHtml(s.raw_id || "")}" data-token-label="${escHtml(s.label || "")}"
+            data-token-cand="${escHtml(cid)}" data-token-near="${escHtml(item.closest_existing)}"
+            data-token-dist="${item.median_dist_to_existing}" data-token-thumb="${escHtml(s.thumb || "")}"
+            title="Click to inspect ${escHtml(s.label)} (${escHtml(s.raw_id || "")}) & its G## assignment">
+            <img src="${s.thumb}" alt="${escHtml(cid)} ${escHtml(s.label)}" class="h-[42px] w-[62px] object-contain rounded border ${s.is_medoid ? 'border-[var(--warning)]' : 'border-[var(--border)]'} group-hover:border-[var(--primary)] bg-white" />
+          </button>
         `).join("");
         return `
           <div class="rounded-lg border ${curV ? 'border-[var(--success)]' : 'border-[var(--border)]'} bg-[var(--background)] p-2.5 space-y-2">
@@ -1508,12 +1962,29 @@
       }
       const spV = reviewState.verdicts[sp.id] || "";
       const spNote = reviewState.notes[sp.id] || "";
-      const spCrops = (sp.crops || []).map(c => `
-        <div class="space-y-0.5">
-          <img src="${c.thumb}" alt="${escHtml(c.label)}" class="h-[60px] max-w-full object-contain rounded border border-[var(--warning)] bg-white" />
-          <div class="font-mono text-xs text-[var(--muted-foreground)]">${escHtml(c.label)}</div>
-        </div>
-      `).join("");
+      const SUSP_RAW_MAP = {
+        "125r L3": "P126_R_L03_R04",
+        "1r L2": "P001_L02_R05",
+        "2v L5": "P004_L_L05_R10",
+        "195r L4": "P196_R_L04_R07",
+        "72r L8": "P073_R_L08_R06",
+        "13v L2": "P015_L_L02_R01",
+      };
+      const spCrops = (sp.crops || []).map(c => {
+        const mLoc = String(c.label || "").match(/^(\d+[rv])\s+L(\d+)/i);
+        const spFol = mLoc ? mLoc[1].toLowerCase() : "";
+        const spLn = mLoc ? parseInt(mLoc[2], 10) : "";
+        const spKey = mLoc ? `${mLoc[1].toLowerCase()} L${parseInt(mLoc[2], 10)}` : "";
+        const spRid = SUSP_RAW_MAP[spKey] || "";
+        return `
+          <button type="button" class="inspect-token-btn space-y-0.5 text-left cursor-pointer group"
+            data-token-rawid="${escHtml(spRid)}" data-token-label="${escHtml(c.label)}" data-token-folio="${escHtml(spFol)}" data-token-line="${spLn}"
+            data-token-thumb="${escHtml(c.thumb || "")}" title="Click to inspect ${escHtml(c.label)} & its G## assignment">
+            <img src="${c.thumb}" alt="${escHtml(c.label)}" class="h-[60px] max-w-full object-contain rounded border border-[var(--warning)] group-hover:border-[var(--primary)] bg-white" />
+            <div class="font-mono text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]">${escHtml(c.label)}</div>
+          </button>
+        `;
+      }).join("");
 
       spSlot.innerHTML = `
         <div class="rounded-xl border p-3 space-y-2" style="border-color:color-mix(in srgb, var(--warning) 55%, var(--border)); background:color-mix(in srgb, var(--warning) 7%, var(--background));">
@@ -1559,8 +2030,22 @@
       }
     }
 
-    // Event delegation for verdicts, quest tabs, and notes
+    // Event delegation for verdicts, quest tabs, and clicked tokens
     document.body.addEventListener("click", (e) => {
+      const tokBtn = e.target.closest(".inspect-token-btn");
+      if (tokBtn) {
+        openTokenInspector({
+          rawId: tokBtn.dataset.tokenRawid || "",
+          label: tokBtn.dataset.tokenLabel || "",
+          folio: tokBtn.dataset.tokenFolio || "",
+          line: tokBtn.dataset.tokenLine ? parseInt(tokBtn.dataset.tokenLine, 10) : null,
+          candId: tokBtn.dataset.tokenCand || "",
+          closestG: tokBtn.dataset.tokenNear || "",
+          dist: tokBtn.dataset.tokenDist ? parseFloat(tokBtn.dataset.tokenDist) : null,
+          thumb: tokBtn.dataset.tokenThumb || "",
+        });
+        return;
+      }
       const vBtn = e.target.closest(".verdict-btn");
       if (vBtn) {
         const id = vBtn.dataset.verdictId;
@@ -1573,6 +2058,7 @@
         saveReviewState();
         renderHumanQueue();
         renderQuestBoard();
+        if (catQuery.trim()) renderCatalog();
         return;
       }
       const qBtn = e.target.closest(".quest-tab-btn");
@@ -1645,6 +2131,23 @@
     renderCatalog();
     renderHumanQueue();
     renderQuestBoard();
+
+    // Support deep-links: ?sign=G17 or ?q=NEW_01
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const qParam = urlParams.get("q");
+      const signParam = urlParams.get("sign");
+      if (signParam) {
+        const norm = normalizeSignIdQuery(signParam);
+        const target = (norm && CATALOG_MAP[norm.padded]) ? norm.padded : (CATALOG_MAP[signParam] ? signParam : null);
+        if (target) openSignInspector(target);
+      } else if (qParam) {
+        catQuery = qParam;
+        quickSearchEl.value = qParam;
+        catSearchEl.value = qParam;
+        switchTab("catalog");
+      }
+    } catch (_) {}
   </script>
 </body>
 </html>
