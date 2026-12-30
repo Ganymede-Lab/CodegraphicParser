@@ -204,6 +204,7 @@ def cluster_unseen_signs(top_k: int = 20, match_thresh: float = 0.20) -> None:
                 "closest_existing": nearest_g,
                 "median_dist_to_existing": med_d_old,
                 "medoid_raw_id": picked[0][0]["raw_id"],
+                "sample_raw_ids": [t["raw_id"] for t, _ in picked],
                 "sample_folios": ", ".join(f"{t['folio_guess']}:L{t['line_idx']}" for t, _ in picked),
             }
         )

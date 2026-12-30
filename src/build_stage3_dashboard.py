@@ -222,10 +222,11 @@ def _build_human_queue_and_quests(base: Path, stage2_manifest: dict) -> tuple[li
         idx_c = npz_ids.index(cid)
         sc, hc, la = npz_sc[idx_c], npz_hc[idx_c], float(npz_la[idx_c])
 
-        # Gather medoid + 3 diverse sample tokens matched strictly by centroid distance
+        # Gather medoid + 3 diverse sample tokens (prefer exact sample_raw_ids; otherwise skip medoid's folio:line)
         samples_out = []
         med = by_id.get(c["medoid_raw_id"])
         used_rids = set()
+        used_folios = set()
         if med:
             samples_out.append({
                 "label": f"{med['folio_guess']} L{med['line_idx']}",
@@ -234,12 +235,31 @@ def _build_human_queue_and_quests(base: Path, stage2_manifest: dict) -> tuple[li
                 "thumb": render_context_crop(med, box_rgb=(234, 88, 12)),
             })
             used_rids.add(med["raw_id"])
+            used_folios.add(med["folio_guess"])
+
+        exact_rids = c.get("sample_raw_ids") or []
+        for rid in exact_rids:
+            if len(samples_out) >= 4:
+                break
+            if rid in used_rids or rid not in by_id:
+                continue
+            t_ex = by_id[rid]
+            used_rids.add(rid)
+            used_folios.add(t_ex["folio_guess"])
+            samples_out.append({
+                "label": f"{t_ex['folio_guess']} L{t_ex['line_idx']}",
+                "raw_id": t_ex["raw_id"],
+                "is_medoid": False,
+                "thumb": render_context_crop(t_ex, box_rgb=(22, 163, 74)),
+            })
 
         for loc in [x.strip() for x in c["sample_folios"].split(",") if x.strip()]:
             if len(samples_out) >= 4:
                 break
             fol, lpart = loc.split(":L")
             ln = int(lpart)
+            if fol in used_folios:
+                continue
             pool = [t for t in by_fol_line.get((fol, ln), []) if t["raw_id"] not in used_rids]
             if not pool:
                 continue
@@ -251,9 +271,10 @@ def _build_human_queue_and_quests(base: Path, stage2_manifest: dict) -> tuple[li
                 d = float(0.55 * (1 - np.clip(sc @ sv, -1, 1)) + 0.35 * (1 - np.clip(hc @ hv, -1, 1)) + 0.10 * abs(la - tla))
                 if best is None or d < best[0]:
                     best = (d, t)
-            if best:
+            if best and best[0] <= 0.28:
                 t_best = best[1]
                 used_rids.add(t_best["raw_id"])
+                used_folios.add(fol)
                 samples_out.append({
                     "label": f"{t_best['folio_guess']} L{t_best['line_idx']}",
                     "raw_id": t_best["raw_id"],
